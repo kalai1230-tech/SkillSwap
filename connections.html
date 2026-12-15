@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSwap - My Connections</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6ff;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            color: #635bff;
+            text-align: center;
+        }
+
+        .connection-card {
+            background: #f5f6ff;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+
+        .user-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .online {
+            background: #22c55e;
+        }
+
+        .offline {
+            background: #9ca3af;
+        }
+
+        button {
+            padding: 10px 18px;
+            background: #635bff;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            margin: 5px 3px;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        .remove-btn {
+            background: #e53935;
+        }
+
+       .chat-btn {
+    background: #16a34a;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    margin-left: 6px;
+}
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>My Accepted Connections</h1>
+
+    <p id="unreadCount"
+       style="text-align:center; color:#635bff; font-weight:bold;">
+        Unread Messages: 0
+    </p>
+
+    <button onclick="window.location.href='dashboard.html'">
+        Back to Dashboard
+    </button>
+
+    <div id="connectionsContainer">
+        Loading connections...
+    </div>
+
+</div>
+
+<script>
+
+// Load Connections
+async function loadConnections() {
+
+    const loggedInUser = JSON.parse(
+        localStorage.getItem("skillSwapUser") || "null"
+    );
+
+    const container =
+        document.getElementById("connectionsContainer");
+
+    if (!loggedInUser || !loggedInUser.id) {
+        container.innerHTML = "<h3>Please login first!</h3>";
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            "http://localhost:8080/api/requests"
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to fetch requests");
+        }
+
+        const requests = await response.json();
+
+        const usersResponse = await fetch(
+            "http://localhost:8080/api/users"
+        );
+
+        if (!usersResponse.ok) {
+            throw new Error("Unable to fetch users");
+        }
+
+        const users = await usersResponse.json();
+
+        const acceptedRequests = requests.filter(request =>
+            Number(request.receiverId) === Number(loggedInUser.id) &&
+            request.status === "ACCEPTED"
+        );
+
+        const uniqueConnections = acceptedRequests.filter(
+            (request, index, self) =>
+                index === self.findIndex(item =>
+                    Number(item.senderId) === Number(request.senderId) &&
+                    (item.skillName || "").trim().toLowerCase() ===
+                    (request.skillName || "").trim().toLowerCase()
+                )
+        );
+
+        if (uniqueConnections.length === 0) {
+            container.innerHTML =
+                "<h3>No accepted connections yet!</h3>";
+            return;
+        }
+
+        container.innerHTML = "";
+
+        uniqueConnections.forEach(request => {
+            console.log("Request Sender ID:", request.senderId);
+console.log("Logged In User ID:", loggedInUser.id);
+
+            const sender = users.find(user =>
+                Number(user.id) === Number(request.senderId)
+            );
+
+            const senderName = sender
+                ? sender.name
+                : "Unknown User";
+
+            const isOnline = sender
+                ? sender.online
+                : false;
+
+            const statusText = isOnline
+                ? "Online"
+                : "Offline";
+
+            const statusClass = isOnline
+                ? "online"
+                : "offline";
+
+            container.innerHTML += `
+
+                <div class="connection-card">
+
+                    <h3>Connection</h3>
+
+                    <p>
+                        Requested By: ${senderName}
+                    </p>
+
+                    <p class="user-status">
+                        <span class="status-dot ${statusClass}"></span>
+                        ${statusText}
+                    </p>
+
+                    <p>Skill: ${request.skillName}</p>
+
+                    <p>Status: ${request.status}</p>
+
+                    <button onclick="viewSenderProfile(${request.senderId})">
+                        View Profile
+                    </button>
+
+                    <button class="remove-btn"
+                        onclick="removeConnection(${request.id})">
+                        Remove Connection
+                    </button>
+
+                   <button class="chat-btn"
+    style="background:green; color:white; padding:10px 20px; min-width:80px;"
+    onclick="openChat(${Number(request.senderId) === Number(loggedInUser.id) ? request.receiverId : request.senderId})">
+    Chat
+</button>
+
+                </div>
+
+            `;
+
+        });
+
+    } catch (error) {
+
+        console.error(error);
+
+        container.innerHTML =
+            "<h3>Unable to load connections!</h3>";
+
+    }
+
+}
+
+
+// Load Unread Message Count
+async function loadUnreadCount() {
+
+    const loggedInUser = JSON.parse(
+        localStorage.getItem("skillSwapUser") || "null"
+    );
+
+    if (!loggedInUser || !loggedInUser.id) {
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `http://localhost:8080/api/messages/unread-count?userId=${loggedInUser.id}`
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to fetch unread count");
+        }
+
+        const count = await response.json();
+
+        console.log("User ID:", loggedInUser.id);
+        console.log("Unread count:", count);
+
+        document.getElementById("unreadCount").innerText =
+            "Unread Messages: " + count;
+
+    } catch (error) {
+
+        console.error(error);
+
+    }
+
+}
+
+
+// Remove Connection
+async function removeConnection(requestId) {
+
+    const confirmDelete = confirm(
+        "Are you sure you want to remove this connection?"
+    );
+
+    if (!confirmDelete) {
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `http://localhost:8080/api/requests/${requestId}`,
+            {
+                method: "DELETE"
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to remove connection");
+        }
+
+        alert("Connection removed successfully!");
+
+        await loadConnections();
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Failed to remove connection!");
+
+    }
+
+}
+
+
+// Open Chat
+function openChat(userId) {
+
+    window.location.href =
+        "chat.html?receiverId=" + userId;
+
+}
+
+
+// View Sender Profile
+function viewSenderProfile(senderId) {
+
+    if (!senderId) {
+        alert("User ID not found!");
+        return;
+    }
+
+    window.location.href =
+        "view-profile.html?id=" +
+        encodeURIComponent(senderId);
+
+}
+
+
+// Initial Loading
+loadConnections();
+loadUnreadCount();
+
+
+// Refresh Online / Offline Status Every 5 Seconds
+setInterval(() => {
+    loadConnections();
+}, 5000);
+
+
+// Refresh Unread Count Every 5 Seconds
+setInterval(() => {
+    loadUnreadCount();
+}, 5000);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSwap - Explore Skills</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f8f9fc;
+            color: #172033;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 8%;
+            background: white;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #635bff;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 20px;
+        }
+
+        .heading {
+            text-align: center;
+            padding: 65px 20px;
+            background: #eef0ff;
+        }
+
+        .heading h1 {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .heading p {
+            color: #666;
+        }
+
+        .search {
+            text-align: center;
+            padding: 30px 8% 15px;
+        }
+
+        .search input {
+            width: 100%;
+            max-width: 600px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            padding: 15px 8% 30px;
+        }
+
+        .filters select {
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            min-width: 180px;
+            background: white;
+        }
+
+        .filters button {
+            padding: 13px 20px;
+            background: #172033;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .skills {
+            padding: 30px 8% 70px;
+        }
+
+        .section-title {
+            margin-bottom: 20px;
+            color: #172033;
+        }
+
+        .skill-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .card h3 {
+            color: #635bff;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 5px;
+        }
+
+        .card button {
+            margin-top: 20px;
+            margin-right: 8px;
+            padding: 11px 20px;
+            background: #635bff;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .card button:disabled {
+            background: #888;
+            cursor: not-allowed;
+        }
+
+        .no-results {
+            text-align: center;
+            color: #777;
+            padding: 25px;
+            grid-column: 1 / -1;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #172033;
+            color: white;
+        }
+
+        @media(max-width: 768px) {
+            .skill-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+        }
+
+        @media(max-width: 480px) {
+            .skill-container {
+                grid-template-columns: 1fr;
+            }
+
+            .filters select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">SkillSwap.</div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="profile.html">My Profile</a>
+        <a href="login.html">Login</a>
+    </nav>
+</header>
+
+<section class="heading">
+    <h1>Explore Skills</h1>
+    <p>Discover new skills and connect with people who can teach you.</p>
+</section>
+
+<!-- SEARCH -->
+
+<div class="search">
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search users by name or skill..."
+        oninput="searchUsers()"
+    >
+</div>
+
+<!-- FILTERS -->
+
+<div class="filters">
+
+    <select id="teachFilter" onchange="searchUsers()">
+        <option value="">All Teaching Skills</option>
+        <option value="java">Java</option>
+        <option value="python">Python</option>
+        <option value="english">English</option>
+        <option value="web development">Web Development</option>
+        <option value="graphic design">Graphic Design</option>
+        <option value="photography">Photography</option>
+    </select>
+
+    <select id="learnFilter" onchange="searchUsers()">
+        <option value="">All Learning Skills</option>
+        <option value="java">Java</option>
+        <option value="python">Python</option>
+        <option value="english">English</option>
+        <option value="web development">Web Development</option>
+        <option value="graphic design">Graphic Design</option>
+        <option value="photography">Photography</option>
+    </select>
+
+    <select id="levelFilter" onchange="searchUsers()">
+        <option value="">All Experience Levels</option>
+        <option value="beginner">Beginner</option>
+        <option value="intermediate">Intermediate</option>
+        <option value="advanced">Advanced</option>
+    </select>
+
+    <button onclick="clearFilters()">Clear Filters</button>
+
+</div>
+
+<!-- USER RESULTS -->
+
+<section class="skills">
+    <h2 class="section-title">Explore Members</h2>
+    <div class="skill-container" id="userContainer"></div>
+    <div id="pagination"
+     style="text-align:center; margin-top:25px;">
+</div>
+</section>
+
+<!-- STATIC SKILL CARDS -->
+
+<section class="skills">
+    <h2 class="section-title">Popular Skills</h2>
+
+    <div class="skill-container">
+
+        <div class="card">
+            <h3>Java Programming</h3>
+            <p>Learn Java fundamentals, OOP and backend development.</p>
+            <button onclick="connectUser(this)">Connect</button>
+        </div>
+
+        <div class="card">
+            <h3>Python</h3>
+            <p>Learn Python programming from beginner level.</p>
+            <button onclick="connectUser(this)">Connect</button>
+        </div>
+
+        <div class="card">
+            <h3>English Speaking</h3>
+            <p>Improve your English speaking and communication.</p>
+            <button onclick="connectUser(this)">Connect</button>
+        </div>
+
+        <div class="card">
+            <h3>Web Development</h3>
+            <p>Learn HTML, CSS, JavaScript and React.</p>
+            <button onclick="connectUser(this)">Connect</button>
+        </div>
+
+        <div class="card">
+            <h3>Graphic Design</h3>
+            <p>Explore creative design and visual communication.</p>
+            <button onclick="connectUser(this)">Connect</button>
+        </div>
+
+        <div class="card">
+            <h3>Photography</h3>
+            <p>Learn photography skills and editing techniques.</p>
+            <button onclick="connectUser(this)">Connect</button>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <p>SkillSwap - Learn. Teach. Grow Together.</p>
+</footer>
+
+<script>
+let currentPage = 1;
+const usersPerPage = 6;
+// SEARCH AND FILTER USERS
+
+async function searchUsers() {
+
+    const searchText = document.getElementById("searchInput")
+        .value.trim().toLowerCase();
+
+    const teachFilter = document.getElementById("teachFilter")
+        .value.toLowerCase();
+
+    const learnFilter = document.getElementById("learnFilter")
+        .value.toLowerCase();
+
+    const levelFilter = document.getElementById("levelFilter")
+        .value.toLowerCase();
+
+    const container = document.getElementById("userContainer");
+
+    try {
+
+        const response = await fetch(
+            "http://localhost:8080/api/users"
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to fetch users");
+        }
+
+        const users = await response.json();
+
+        const loggedInUser = JSON.parse(
+            localStorage.getItem("skillSwapUser") || "null"
+        );
+
+        const requestsResponse = await fetch(
+            "http://localhost:8080/api/requests"
+        );
+
+        if (!requestsResponse.ok) {
+            throw new Error("Unable to fetch requests");
+        }
+
+        const existingRequests = await requestsResponse.json();
+
+        const filteredUsers = users.filter(user => {
+
+            const name = (user.name || "").toLowerCase();
+            const teach = (user.teachSkills || "").toLowerCase();
+            const learn = (user.learnSkills || "").toLowerCase();
+            const level = (user.experienceLevel || "").toLowerCase();
+
+            const matchesSearch =
+                name.includes(searchText) ||
+                teach.includes(searchText) ||
+                learn.includes(searchText);
+
+            const matchesTeach =
+                teachFilter === "" || teach.includes(teachFilter);
+
+            const matchesLearn =
+                learnFilter === "" || learn.includes(learnFilter);
+
+            const matchesLevel =
+                levelFilter === "" || level === levelFilter;
+
+            const notCurrentUser =
+                Number(user.id) !== Number(loggedInUser?.id);
+
+            return notCurrentUser &&
+                matchesSearch &&
+                matchesTeach &&
+                matchesLearn &&
+                matchesLevel;
+
+        });
+
+        container.innerHTML = "";
+
+        if (filteredUsers.length === 0) {
+
+            container.innerHTML =
+                '<p class="no-results">No users found! Try different filters.</p>';
+
+            return;
+        }
+const startIndex = (currentPage - 1) * usersPerPage;
+
+const endIndex = startIndex + usersPerPage;
+
+const paginatedUsers = filteredUsers.slice(
+    startIndex,
+    endIndex
+);
+
+displayPagination(filteredUsers.length);
+       paginatedUsers.forEach(user => {
+            const card = document.createElement("div");
+            card.className = "card";
+
+            const heading = document.createElement("h3");
+            heading.textContent = user.name || "Unknown User";
+
+            const teachText = document.createElement("p");
+            teachText.textContent =
+                "Teaches: " + (user.teachSkills || "Not added");
+
+            const learnText = document.createElement("p");
+            learnText.textContent =
+                "Wants to learn: " + (user.learnSkills || "Not added");
+
+            const levelText = document.createElement("p");
+            levelText.textContent =
+                "Level: " + (user.experienceLevel || "Not set");
+
+            const profileButton = document.createElement("button");
+            profileButton.textContent = "View Profile";
+
+            profileButton.onclick = function() {
+                window.location.href =
+                    "view-profile.html?id=" + user.id;
+            };
+
+            const connectButton = document.createElement("button");
+
+            const alreadySent = existingRequests.some(request =>
+                Number(request.senderId) === Number(loggedInUser?.id) &&
+                Number(request.receiverId) === Number(user.id) &&
+                (request.status || "").toUpperCase() === "PENDING"
+            );
+
+            connectButton.innerText = alreadySent
+                ? "Request Sent"
+                : "Connect";
+
+            connectButton.disabled = alreadySent;
+
+            connectButton.onclick = function() {
+                connectSearchUser(
+                    user.id,
+                    user.teachSkills,
+                    connectButton
+                );
+            };
+
+            card.appendChild(heading);
+            card.appendChild(teachText);
+            card.appendChild(learnText);
+            card.appendChild(levelText);
+            card.appendChild(profileButton);
+            card.appendChild(connectButton);
+
+            container.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        console.error(error);
+document.getElementById("pagination").innerHTML = "";
+currentPage = 1;
+        container.innerHTML =
+            '<p class="no-results">Unable to search users! Check backend.</p>';
+
+    }
+}
+function displayPagination(totalUsers) {
+
+    const pagination = document.getElementById("pagination");
+
+    pagination.innerHTML = "";
+
+    const totalPages = Math.ceil(totalUsers / usersPerPage);
+
+    if (totalPages <= 1) {
+        return;
+    }
+
+    const previousButton = document.createElement("button");
+    previousButton.innerText = "Previous";
+    previousButton.disabled = currentPage === 1;
+
+    previousButton.onclick = function() {
+        currentPage--;
+        searchUsers();
+    };
+
+    pagination.appendChild(previousButton);
+
+    for (let i = 1; i <= totalPages; i++) {
+
+        const pageButton = document.createElement("button");
+
+        pageButton.innerText = i;
+        pageButton.style.margin = "5px";
+        pageButton.style.padding = "10px 15px";
+        pageButton.style.background =
+            currentPage === i ? "#635bff" : "#ddd";
+
+        pageButton.style.color =
+            currentPage === i ? "white" : "black";
+
+        pageButton.onclick = function() {
+            currentPage = i;
+            searchUsers();
+        };
+
+        pagination.appendChild(pageButton);
+    }
+
+    const nextButton = document.createElement("button");
+    nextButton.innerText = "Next";
+    nextButton.disabled = currentPage === totalPages;
+
+    nextButton.onclick = function() {
+        currentPage++;
+        searchUsers();
+    };
+
+    pagination.appendChild(nextButton);
+}
+
+// CLEAR ALL FILTERS
+
+function clearFilters() {
+
+    document.getElementById("searchInput").value = "";
+    document.getElementById("teachFilter").value = "";
+    document.getElementById("learnFilter").value = "";
+    document.getElementById("levelFilter").value = "";
+
+    searchUsers();
+}
+
+
+// CONNECT SEARCH RESULT USER
+
+async function connectSearchUser(receiverId, skill, button) {
+
+    const loggedInUser = JSON.parse(
+        localStorage.getItem("skillSwapUser") || "null"
+    );
+
+    if (!loggedInUser || !loggedInUser.id) {
+        alert("Please login first!");
+        window.location.href = "login.html";
+        return;
+    }
+
+    if (!skill) {
+        alert("This user has not added a teaching skill!");
+        return;
+    }
+
+    button.disabled = true;
+
+    try {
+
+        const response = await fetch(
+            "http://localhost:8080/api/requests"
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to fetch requests");
+        }
+
+        const existingRequests = await response.json();
+
+        const duplicate = existingRequests.some(request =>
+            Number(request.senderId) === Number(loggedInUser.id) &&
+            Number(request.receiverId) === Number(receiverId) &&
+            (request.skillName || "").toLowerCase() === skill.toLowerCase()
+        );
+
+        if (duplicate) {
+
+            alert("You have already sent a request!");
+
+            button.innerText = "Request Sent";
+            button.disabled = true;
+
+            return;
+        }
+
+        const requestResponse = await fetch(
+            "http://localhost:8080/api/requests",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    senderId: loggedInUser.id,
+                    receiverId: receiverId,
+                    skillName: skill,
+                    status: "PENDING"
+                })
+            }
+        );
+
+        if (!requestResponse.ok) {
+            throw new Error("Request failed");
+        }
+
+        alert("Connection request sent successfully!");
+
+        button.innerText = "Request Sent";
+        button.disabled = true;
+
+    } catch (error) {
+
+        console.error(error);
+        alert("Unable to send request!");
+
+        button.disabled = false;
+
+    }
+}
+
+
+// CONNECT POPULAR SKILL CARDS
+
+async function connectUser(button) {
+
+    const loggedInUser = JSON.parse(
+        localStorage.getItem("skillSwapUser") || "null"
+    );
+
+    if (!loggedInUser || !loggedInUser.id) {
+        alert("Please login first!");
+        window.location.href = "login.html";
+        return;
+    }
+
+    const skill = button.parentElement
+        .querySelector("h3")
+        .innerText;
+
+    const skillMap = {
+        "Java Programming": "Java",
+        "Python": "Python",
+        "English Speaking": "English",
+        "Web Development": "Web Development",
+        "Graphic Design": "Graphic Design",
+        "Photography": "Photography"
+    };
+
+    const requiredSkill = skillMap[skill].toLowerCase();
+
+    button.disabled = true;
+
+    try {
+
+        const response = await fetch(
+            "http://localhost:8080/api/users"
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to fetch users");
+        }
+
+        const users = await response.json();
+
+        const receiver = users.find(user =>
+            Number(user.id) !== Number(loggedInUser.id) &&
+            user.teachSkills &&
+            user.teachSkills.trim().toLowerCase() === requiredSkill
+        );
+
+        if (!receiver) {
+            alert("No teacher found for this skill yet!");
+            button.disabled = false;
+            return;
+        }
+
+        const requestsResponse = await fetch(
+            "http://localhost:8080/api/requests"
+        );
+
+        if (!requestsResponse.ok) {
+            throw new Error("Unable to fetch requests");
+        }
+
+        const existingRequests = await requestsResponse.json();
+
+        const duplicate = existingRequests.some(request =>
+            Number(request.senderId) === Number(loggedInUser.id) &&
+            Number(request.receiverId) === Number(receiver.id) &&
+            (request.skillName || "").toLowerCase() === skill.toLowerCase()
+        );
+
+        if (duplicate) {
+
+            alert("You have already sent a request for this skill!");
+
+            button.innerText = "Request Sent";
+            button.disabled = true;
+
+            return;
+        }
+
+        const requestResponse = await fetch(
+            "http://localhost:8080/api/requests",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    senderId: loggedInUser.id,
+                    receiverId: receiver.id,
+                    skillName: skill,
+                    status: "PENDING"
+                })
+            }
+        );
+
+        if (!requestResponse.ok) {
+            throw new Error("Request could not be saved");
+        }
+
+        alert("Connection request sent successfully!");
+
+        button.innerText = "Request Sent";
+        button.disabled = true;
+
+    } catch (error) {
+
+        console.error(error);
+        alert("Backend connection failed!");
+
+        button.disabled = false;
+
+    }
+}
+
+</script>
+
+</body>
+</html>

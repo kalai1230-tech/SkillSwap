@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSwap - My Profile</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f6ff;
+            padding: 40px 15px;
+        }
+
+        .profile-container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+        }
+
+        h1 {
+            color: #635bff;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: bold;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 14px;
+            background: #635bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:disabled {
+            background: #999;
+            cursor: not-allowed;
+        }
+
+        .remove-btn {
+            background: #e53935;
+            margin-top: 10px;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #635bff;
+            text-decoration: none;
+        }
+
+        #photoPreview {
+            width: 120px;
+            height: 120px;
+            display: none;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 15px auto;
+            border: 3px solid #635bff;
+        }
+
+        #removePhotoBtn {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="profile-container">
+
+    <h1>SkillSwap.</h1>
+    <p class="subtitle">Create Your Skill Profile</p>
+
+    <form id="profileForm">
+
+        <label>Profile Photo</label>
+
+        <input type="file" id="photoInput" accept="image/*">
+
+        <img id="photoPreview" alt="Profile Photo Preview">
+
+        <button type="button" class="remove-btn"
+                id="removePhotoBtn">
+            Remove Photo
+        </button>
+
+        <label>Full Name</label>
+        <input type="text" id="fullName"
+               placeholder="Enter your name" required>
+
+        <label>About Me</label>
+        <textarea id="aboutMe"
+                  placeholder="Tell us about yourself"></textarea>
+
+        <label>Skills I Can Teach</label>
+        <input type="text" id="teachSkills"
+               placeholder="Example: Java, Python, English">
+
+        <label>Skills I Want to Learn</label>
+        <input type="text" id="learnSkills"
+               placeholder="Example: React, UI Design">
+
+        <label>Experience Level</label>
+        <select id="experienceLevel" required>
+            <option value="">Select your level</option>
+            <option>Beginner</option>
+            <option>Intermediate</option>
+            <option>Advanced</option>
+        </select>
+
+        <button type="submit" id="saveBtn">Save Profile</button>
+
+    </form>
+<hr style="margin: 30px 0; border: 1px solid #eee;">
+
+<h2 style="text-align:center; color:#635bff;">
+    Change Password
+</h2>
+
+<div style="margin-top:20px;">
+
+    <label>Current Password</label>
+    <input type="password" id="currentPassword"
+           placeholder="Enter current password">
+
+    <label>New Password</label>
+    <input type="password" id="newPassword"
+           placeholder="Enter new password">
+
+    <label>Confirm New Password</label>
+    <input type="password" id="confirmPassword"
+           placeholder="Confirm new password">
+
+    <button type="button" id="changePasswordBtn">
+        Change Password
+    </button>
+
+</div>
+    <a class="back" href="index.html">Back to Home</a>
+
+</div>
+
+<script>
+
+let selectedPhoto = "";
+
+const profileForm = document.getElementById("profileForm");
+const photoInput = document.getElementById("photoInput");
+const photoPreview = document.getElementById("photoPreview");
+const removePhotoBtn = document.getElementById("removePhotoBtn");
+const saveBtn = document.getElementById("saveBtn");
+
+const registeredUser = JSON.parse(
+    localStorage.getItem("skillSwapUser") || "null"
+);
+
+if (!registeredUser) {
+
+    alert("Please login first!");
+    window.location.href = "login.html";
+
+} else {
+
+    const profileKey = "skillSwapProfile_" + registeredUser.id;
+
+    const savedProfile = JSON.parse(
+        localStorage.getItem(profileKey) || "null"
+    );
+
+    // Load saved profile information
+
+    document.getElementById("fullName").value =
+        savedProfile?.fullName || registeredUser.name || "";
+
+    if (savedProfile) {
+
+        document.getElementById("aboutMe").value =
+            savedProfile.aboutMe || "";
+
+        document.getElementById("teachSkills").value =
+            savedProfile.teachSkills || "";
+
+        document.getElementById("learnSkills").value =
+            savedProfile.learnSkills || "";
+
+        document.getElementById("experienceLevel").value =
+            savedProfile.experienceLevel || "";
+
+    }
+
+    // Load photo from MySQL
+
+    async function loadProfilePhoto() {
+
+        try {
+
+            const response = await fetch(
+                "http://localhost:8080/api/users"
+            );
+
+            if (!response.ok) {
+                throw new Error("Unable to load profile");
+            }
+
+            const users = await response.json();
+
+            const user = users.find(
+                item => Number(item.id) === Number(registeredUser.id)
+            );
+
+            if (user && user.photo) {
+                selectedPhoto = user.photo;
+                showPhoto(selectedPhoto);
+            }
+
+        } catch (error) {
+
+            console.error(error);
+
+        }
+
+    }
+
+    loadProfilePhoto();
+
+
+    // Display photo
+
+    function showPhoto(photo) {
+
+        if (photo) {
+
+            photoPreview.src = photo;
+            photoPreview.style.display = "block";
+            removePhotoBtn.style.display = "block";
+
+        } else {
+
+            photoPreview.src = "";
+            photoPreview.style.display = "none";
+            removePhotoBtn.style.display = "none";
+
+        }
+
+    }
+
+
+    // Upload and preview new photo
+
+    photoInput.addEventListener("change", function() {
+
+        const file = this.files[0];
+
+        if (!file) return;
+
+        if (!file.type.startsWith("image/")) {
+            alert("Please select an image file!");
+            this.value = "";
+            return;
+        }
+
+        if (file.size > 1024 * 1024) {
+
+            alert("Please select an image smaller than 1 MB!");
+
+            this.value = "";
+            return;
+
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function(event) {
+
+            selectedPhoto = event.target.result;
+
+            showPhoto(selectedPhoto);
+
+        };
+
+        reader.readAsDataURL(file);
+
+    });
+
+
+    // Remove photo
+
+    removePhotoBtn.addEventListener("click", function() {
+
+        const confirmRemove = confirm(
+            "Are you sure you want to remove your profile photo?"
+        );
+
+        if (confirmRemove) {
+
+            selectedPhoto = "";
+
+            photoInput.value = "";
+
+            showPhoto("");
+
+        }
+
+    });
+// Change Password
+
+const changePasswordBtn = document.getElementById("changePasswordBtn");
+
+changePasswordBtn.addEventListener("click", async function() {
+
+    const currentPassword =
+        document.getElementById("currentPassword").value;
+
+    const newPassword =
+        document.getElementById("newPassword").value;
+
+    const confirmPassword =
+        document.getElementById("confirmPassword").value;
+
+    if (!currentPassword || !newPassword || !confirmPassword) {
+        alert("Please fill all password fields!");
+        return;
+    }
+
+    if (newPassword.length < 8) {
+        alert("New password must contain at least 8 characters!");
+        return;
+    }
+
+    if (newPassword !== confirmPassword) {
+        alert("New password and Confirm Password do not match!");
+        return;
+    }
+
+    changePasswordBtn.disabled = true;
+    changePasswordBtn.innerText = "Updating...";
+
+    try {
+
+        const response = await fetch(
+            "http://localhost:8080/api/users/" +
+            registeredUser.id + "/change-password",
+            {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    currentPassword: currentPassword,
+                    newPassword: newPassword
+                })
+            }
+        );
+
+        const result = await response.text();
+
+        alert(result);
+
+        if (result === "Password changed successfully!") {
+            document.getElementById("currentPassword").value = "";
+            document.getElementById("newPassword").value = "";
+            document.getElementById("confirmPassword").value = "";
+        }
+
+    } catch (error) {
+
+        alert("Password update failed!");
+
+        console.error(error);
+
+    } finally {
+
+        changePasswordBtn.disabled = false;
+        changePasswordBtn.innerText = "Change Password";
+
+    }
+
+});
+
+    // Save profile
+
+    profileForm.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+// Form validation
+
+const name = document.getElementById("fullName").value.trim();
+const about = document.getElementById("aboutMe").value.trim();
+const teach = document.getElementById("teachSkills").value.trim();
+const learn = document.getElementById("learnSkills").value.trim();
+const experience = document.getElementById("experienceLevel").value;
+
+if (!name || !about || !teach || !learn || !experience) {
+    alert("Please fill all profile fields!");
+    return;
+}
+        saveBtn.disabled = true;
+        saveBtn.innerText = "Saving...";
+
+        const profile = {
+
+            name: document.getElementById("fullName").value,
+            aboutMe: document.getElementById("aboutMe").value,
+            teachSkills: document.getElementById("teachSkills").value,
+            learnSkills: document.getElementById("learnSkills").value,
+            experienceLevel: document.getElementById("experienceLevel").value,
+            photo: selectedPhoto
+
+        };
+
+        try {
+
+            const response = await fetch(
+                "http://localhost:8080/api/users/" + registeredUser.id,
+                {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(profile)
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Profile update failed");
+            }
+
+            // Save text details locally
+
+            localStorage.setItem(
+                profileKey,
+                JSON.stringify({
+
+                    userId: registeredUser.id,
+                    fullName: profile.name,
+                    aboutMe: profile.aboutMe,
+                    teachSkills: profile.teachSkills,
+                    learnSkills: profile.learnSkills,
+                    experienceLevel: profile.experienceLevel
+
+                })
+            );
+
+            // Update logged-in user name
+
+            registeredUser.name = profile.name;
+
+            localStorage.setItem(
+                "skillSwapUser",
+                JSON.stringify(registeredUser)
+            );
+
+            alert("Profile saved successfully!");
+
+        } catch (error) {
+
+            console.error(error);
+
+            alert("Profile save failed! Please check backend connection.");
+
+        } finally {
+
+            saveBtn.disabled = false;
+            saveBtn.innerText = "Save Profile";
+
+        }
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>

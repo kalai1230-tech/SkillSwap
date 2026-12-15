@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSwap - Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            background: #f5f6ff;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #635bff;
+        }
+
+        .welcome {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .card h3 {
+            color: #635bff;
+        }
+
+        .card p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #635bff;
+        }
+
+        a {
+            display: inline-block;
+            margin: 20px 15px 0 0;
+            color: #635bff;
+            text-decoration: none;
+        }
+        .notification-link {
+    position: relative;
+    font-size: 24px;
+    margin: 0 0 0 15px;
+    text-decoration: none;
+}
+
+.notification-badge {
+    position: absolute;
+    top: -10px;
+    right: -12px;
+    background: red;
+    color: white;
+    border-radius: 50%;
+    min-width: 20px;
+    height: 20px;
+    font-size: 12px;
+    text-align: center;
+    padding: 3px;
+    display: none;
+}
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>
+    SkillSwap Dashboard
+
+    <a href="connections.html" class="notification-link">
+        🔔
+        <span id="unreadCount" class="notification-badge">0</span>
+    </a>
+</h1>
+    <p class="welcome" id="welcomeMessage">
+        Welcome to SkillSwap!
+    </p>
+
+    <div class="dashboard-grid">
+
+        <div class="card">
+            <h3>My Profile</h3>
+            <p id="userName">Name</p>
+            <p id="experience">Experience</p>
+        </div>
+
+        <div class="card">
+            <h3>Skills I Can Teach</h3>
+            <p id="teachSkills">Not added</p>
+        </div>
+
+        <div class="card">
+            <h3>Skills I Want to Learn</h3>
+            <p id="learnSkills">Not added</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Requests</h3>
+            <p class="number" id="totalRequests">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Pending Requests</h3>
+            <p class="number" id="pendingRequests">0</p>
+        </div>
+
+    </div>
+<button onclick="logoutUser()">Logout</button>
+    <a href="profile.html">Edit Profile</a>
+    <a href="explore.html">Explore Skills</a>
+    <a href="matches.html">Find Matches</a>
+    <a href="requests.html">My Requests</a>
+    <a href="requests.html" class="request-notification">
+    Connection Requests
+    <span id="pendingRequestBadge">0</span>
+</a>
+    <a href="index.html">Home</a>
+
+</div>
+
+<script>
+async function loadUnreadCount() {
+
+    const loggedInUser = JSON.parse(
+        localStorage.getItem("skillSwapUser") || "null"
+    );
+
+    if (!loggedInUser || !loggedInUser.id) {
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `http://localhost:8080/api/messages/unread-count?userId=${loggedInUser.id}`
+        );
+
+        const count = await response.json();
+
+        const badge = document.getElementById("unreadCount");
+
+        badge.innerText = count;
+        badge.style.display = count > 0 ? "inline-block" : "none";
+
+    } catch (error) {
+        console.error("Unable to load unread count:", error);
+    }
+}
+async function loadDashboard() {
+    loadUnreadCount();
+
+setInterval(loadUnreadCount, 3000);
+
+    if (sessionStorage.getItem("isLoggedIn") !== "true") {
+        alert("Please login first!");
+        window.location.href = "login.html";
+        return;
+    }
+
+    const loggedInUser = JSON.parse(
+        localStorage.getItem("skillSwapUser") || "null"
+    );
+
+    if (!loggedInUser || !loggedInUser.id) {
+        alert("Please login again!");
+        window.location.href = "login.html";
+        return;
+    }
+
+    try {
+
+        // Get user details from MySQL backend
+        const response = await fetch(
+            "http://localhost:8080/api/users"
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to load user details");
+        }
+
+        const users = await response.json();
+
+        const user = users.find(
+            item => item.id === loggedInUser.id
+        );
+
+        if (!user) {
+            throw new Error("User not found");
+        }
+
+        document.getElementById("welcomeMessage").innerText =
+            "Welcome, " + user.name + "!";
+
+        document.getElementById("userName").innerText =
+            user.name || "";
+
+        document.getElementById("experience").innerText =
+            "Level: " + (user.experienceLevel || "Not set");
+
+        document.getElementById("teachSkills").innerText =
+            user.teachSkills || "Not set";
+
+        document.getElementById("learnSkills").innerText =
+            user.learnSkills || "Not set";
+
+        // Get requests from MySQL backend
+const requestResponse = await fetch(
+    "http://localhost:8080/api/requests"
+);
+
+if (!requestResponse.ok) {
+    throw new Error("Unable to load requests");
+}
+
+const allRequests = await requestResponse.json();
+
+const myRequests = allRequests.filter(request =>
+    Number(request.senderId) === Number(loggedInUser.id) ||
+    Number(request.receiverId) === Number(loggedInUser.id)
+);
+
+document.getElementById("totalRequests").innerText =
+    myRequests.length;
+
+const pending = myRequests.filter(request =>
+    request.status === "PENDING"
+);
+
+document.getElementById("pendingRequests").innerText =
+    pending.length;
+// Pending requests received by logged-in user
+const receivedPending = allRequests.filter(request =>
+    Number(request.receiverId) === Number(loggedInUser.id) &&
+    request.status === "PENDING"
+);
+
+const requestBadge = document.getElementById("pendingRequestBadge");
+
+requestBadge.innerText = receivedPending.length;
+
+requestBadge.style.display =
+    receivedPending.length > 0 ? "inline-block" : "none";
+    } catch (error) {
+
+        console.error(error);
+        alert("Unable to load dashboard. Please check backend!");
+
+    }
+}
+
+loadDashboard();
+
+async function logoutUser() {
+
+    const loggedInUser = JSON.parse(
+        localStorage.getItem("skillSwapUser") || "null"
+    );
+
+    try {
+
+        if (loggedInUser && loggedInUser.id) {
+
+            const response = await fetch(
+                `http://localhost:8080/api/users/${loggedInUser.id}/online?online=false`,
+                {
+                    method: "PUT"
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Unable to update offline status");
+            }
+        }
+
+        sessionStorage.removeItem("isLoggedIn");
+
+        localStorage.removeItem("skillSwapUser");
+
+        alert("Logged out successfully!");
+
+        window.location.href = "login.html";
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Logout failed. Please try again.");
+
+    }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSwap - Chat</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f4f6;
+            padding: 30px;
+        }
+
+        .chat-container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 10px #ddd;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        #messages {
+            height: 350px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .message {
+    width: fit-content;
+    max-width: 70%;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    border-radius: 15px;
+    font-size: 15px;
+    word-wrap: break-word;
+}
+.chat-avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
+.message strong {
+    font-size: 14px;
+    display: inline-block;
+    margin-bottom: 5px;
+}
+
+.message small {
+    display: block;
+    font-size: 11px;
+    color: #666;
+    margin-top: 5px;
+}
+
+.my-message {
+    background: #dcf8c6;
+    margin-left: auto;
+    text-align: right;
+    border-bottom-right-radius: 3px;
+}
+
+.other-message {
+    background: #ffffff;
+    margin-right: auto;
+    text-align: left;
+    border-bottom-left-radius: 3px;
+}
+
+        .chat-input {
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 12px 18px;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .chat-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #075e54;
+    color: white;
+    padding: 15px;
+    border-radius: 10px 10px 0 0;
+    margin-bottom: 15px;
+}
+
+.chat-header img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.chat-header h3 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.chat-header small {
+    font-size: 12px;
+    color: #d1e7e3;
+}
+    </style>
+</head>
+
+<body>
+
+    <div class="chat-container">
+        <div class="chat-header">
+    <img id="receiverPhoto"
+         src="https://placehold.co/45x45?text=User"
+         alt="Profile">
+
+    <div>
+        <h3 id="receiverName">Loading...</h3>
+        <small>SkillSwap Member</small>
+    </div>
+</div>
+
+        <div id="messages">
+            <p>No messages yet.</p>
+        </div>
+
+        <div class="chat-input">
+            <input type="text" id="messageInput"
+       placeholder="Type your message..."
+       onkeydown="if(event.key === 'Enter') sendMessage()">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+<script>
+
+const loggedInUser = JSON.parse(
+    localStorage.getItem("skillSwapUser") || "null"
+);
+
+const params = new URLSearchParams(window.location.search);
+const receiverId = Number(params.get("receiverId"));
+console.log("Logged In User:", loggedInUser);
+console.log("Receiver ID:", receiverId);
+
+const messagesContainer = document.getElementById("messages");
+
+async function loadMessages() {
+
+    if (!loggedInUser || !receiverId) {
+        messagesContainer.innerHTML = "User details missing!";
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `http://localhost:8080/api/messages?user1=${loggedInUser.id}&user2=${receiverId}`
+        );
+
+        const messages = await response.json();
+        // Mark received messages as read
+await fetch(
+    `http://localhost:8080/api/messages/mark-read?receiverId=${loggedInUser.id}&senderId=${receiverId}`,
+    
+    {
+        method: "PUT"
+    }
+);
+console.log("Mark read called:", loggedInUser.id, receiverId);
+
+
+        messagesContainer.innerHTML = "";
+
+        if (messages.length === 0) {
+            messagesContainer.innerHTML = "<p>No messages yet.</p>";
+            return;
+        }
+
+        messages.forEach(message => {
+
+            const div = document.createElement("div");
+         if (Number(message.senderId) === Number(loggedInUser.id)) {
+    div.className = "message my-message";
+} else {
+    div.className = "message other-message";
+}
+
+           const senderUser = usersList.find(
+    user => Number(user.id) === Number(message.senderId)
+);
+
+const sender = senderUser ? senderUser.name : "Unknown";
+
+            const messageTime = new Date(message.sentAt).toLocaleTimeString([], {
+    hour: "2-digit",
+    minute: "2-digit"
+});
+const avatar = document.createElement("img");
+avatar.className = "chat-avatar";
+
+if (senderUser && senderUser.photo) {
+    avatar.src = senderUser.photo;
+} else {
+    avatar.src = "https://placehold.co/40x40?text=User";
+}
+
+avatar.alt = sender;
+
+const nameElement = document.createElement("strong");
+nameElement.textContent = sender;
+
+const textElement = document.createElement("div");
+textElement.textContent = message.messageText;
+
+const timeElement = document.createElement("small");
+timeElement.textContent = messageTime;
+
+div.appendChild(avatar);
+div.appendChild(nameElement);
+div.appendChild(textElement);
+div.appendChild(timeElement);
+if (Number(message.senderId) === Number(loggedInUser.id)) {
+
+    const deleteButton = document.createElement("button");
+
+    deleteButton.textContent = "Delete";
+    deleteButton.style.marginTop = "5px";
+    deleteButton.style.background = "#ff4d4d";
+    deleteButton.style.color = "white";
+    deleteButton.style.border = "none";
+    deleteButton.style.padding = "5px 10px";
+    deleteButton.style.borderRadius = "5px";
+    deleteButton.style.cursor = "pointer";
+
+    deleteButton.onclick = () => deleteMessage(message.id);
+
+    div.appendChild(deleteButton);
+    const editButton = document.createElement("button");
+
+editButton.textContent = "Edit";
+editButton.style.marginTop = "5px";
+editButton.style.marginLeft = "5px";
+editButton.style.background = "#2196F3";
+editButton.style.color = "white";
+editButton.style.border = "none";
+editButton.style.padding = "5px 10px";
+editButton.style.borderRadius = "5px";
+editButton.style.cursor = "pointer";
+
+editButton.onclick = () => editMessage(message.id, message.messageText);
+
+div.appendChild(editButton);
+}
+        messagesContainer.appendChild(div);
+        });
+
+        messagesContainer.scrollTop =
+            messagesContainer.scrollHeight;
+
+    } catch (error) {
+        console.error(error);
+        messagesContainer.innerHTML = "Unable to load messages!";
+    }
+}
+async function deleteMessage(messageId) {
+
+    const confirmDelete = confirm("Are you sure you want to delete this message?");
+
+    if (!confirmDelete) {
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `http://localhost:8080/api/messages/${messageId}?senderId=${loggedInUser.id}`,
+            {
+                method: "DELETE"
+            }
+        );
+
+        if (response.ok) {
+            alert("Message deleted successfully!");
+            loadMessages();
+        } else {
+            alert("Unable to delete message!");
+        }
+
+    } catch (error) {
+        console.error(error);
+        alert("Something went wrong!");
+    }
+}
+async function editMessage(messageId, oldMessage) {
+
+    const newMessage = prompt("Edit your message:", oldMessage);
+
+    if (newMessage === null || newMessage.trim() === "") {
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `http://localhost:8080/api/messages/${messageId}?senderId=${loggedInUser.id}`,
+            {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    messageText: newMessage.trim()
+                })
+            }
+        );
+
+        if (response.ok) {
+            alert("Message updated successfully!");
+            loadMessages();
+        } else {
+            alert("Unable to edit message!");
+        }
+
+    } catch (error) {
+        console.error(error);
+        alert("Something went wrong!");
+    }
+}
+async function sendMessage() {
+
+    const input = document.getElementById("messageInput");
+    const messageText = input.value.trim();
+
+    if (!messageText) {
+        alert("Please type a message!");
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            "http://localhost:8080/api/messages",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    senderId: loggedInUser.id,
+                    receiverId: receiverId,
+                    messageText: messageText
+                })
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Message sending failed");
+        }
+
+        input.value = "";
+        loadMessages();
+
+    } catch (error) {
+        console.error(error);
+        alert("Unable to send message!");
+    }
+}
+let usersList = [];
+
+async function loadUsers() {
+    const response = await fetch("http://localhost:8080/api/users");
+    usersList = await response.json();
+
+    const receiverUser = usersList.find(
+        user => Number(user.id) === receiverId
+    );
+
+    if (receiverUser) {
+        document.getElementById("receiverName").textContent =
+            receiverUser.name;
+
+        document.getElementById("receiverPhoto").src =
+            receiverUser.photo || "https://placehold.co/45x45?text=User";
+    }
+}
+loadUsers().then(() => {
+    loadMessages();
+    setInterval(loadMessages, 3000);
+});
+</script>
+</body>
+</html>
+</body>
+</html>

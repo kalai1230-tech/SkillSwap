@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSwap - My Requests</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6ff;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            color: #635bff;
+            text-align: center;
+        }
+
+        .request-filters {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .request-filters button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #e5e7eb;
+            color: #333;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .request-filters button:hover {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .request-card {
+            background: #f5f6ff;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+
+        .status {
+            color: #d97706;
+            font-weight: bold;
+        }
+
+        .request-card button {
+            padding: 9px 15px;
+            margin: 5px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            background: #635bff;
+            color: white;
+        }
+
+        .request-card button:hover {
+            opacity: 0.85;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #635bff;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>My Connection Requests</h1>
+
+    <div class="request-filters">
+        <button onclick="filterRequests('ALL', event)">All</button>
+        <button onclick="filterRequests('PENDING', event)">Pending</button>
+        <button onclick="filterRequests('ACCEPTED', event)">Accepted</button>
+        <button onclick="filterRequests('REJECTED', event)">Rejected</button>
+    </div>
+
+    <div id="requestsContainer"></div>
+
+    <a href="dashboard.html">Back to Dashboard</a>
+    <a href="index.html">Back to Home</a>
+
+</div>
+
+<script>
+
+async function loadRequests() {
+
+    const loggedInUser = JSON.parse(
+        localStorage.getItem("skillSwapUser") || "null"
+    );
+
+    const container = document.getElementById("requestsContainer");
+
+    if (!loggedInUser || !loggedInUser.id) {
+        container.innerHTML = "<h3>Please login first!</h3>";
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            "http://localhost:8080/api/requests"
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to fetch requests");
+        }
+
+        const requests = await response.json();
+
+        const usersResponse = await fetch(
+            "http://localhost:8080/api/users"
+        );
+
+        if (!usersResponse.ok) {
+            throw new Error("Unable to fetch users");
+        }
+
+        const users = await usersResponse.json();
+
+        const myRequests = requests.filter(request =>
+            Number(request.receiverId) === Number(loggedInUser.id) ||
+            Number(request.senderId) === Number(loggedInUser.id)
+        );
+
+        if (myRequests.length === 0) {
+            container.innerHTML = "<h3>No requests found yet!</h3>";
+            return;
+        }
+
+        container.innerHTML = "";
+
+        myRequests.forEach(function(request) {
+
+            const isSender =
+                Number(request.senderId) === Number(loggedInUser.id);
+
+            const otherUserId = isSender
+                ? request.receiverId
+                : request.senderId;
+
+            const otherUser = users.find(user =>
+                Number(user.id) === Number(otherUserId)
+            );
+
+            const otherUserName = otherUser
+                ? otherUser.name
+                : "Unknown User";
+
+            container.innerHTML += `
+
+                <div class="request-card"
+                     data-status="${request.status}">
+
+                    <h3>Connection Request</h3>
+
+                    <p>
+                        ${isSender ? "Sent To" : "Received From"}:
+                        ${otherUserName}
+                    </p>
+
+                    <button onclick="viewUserProfile(${otherUserId})">
+                        View Profile
+                    </button>
+
+                    <p>Skill: ${request.skillName}</p>
+
+                    <p class="status">
+                        Status: ${request.status}
+                    </p>
+
+                    <p>Request ID: ${request.id}</p>
+                    ${
+    request.status === "ACCEPTED" ? `
+
+    <button onclick="openChat(${otherUserId})"
+        style="background:green;">
+        Chat
+    </button>
+
+    ` : ""
+}
+
+                    ${
+                        !isSender &&
+                        request.status === "PENDING" ? `
+
+                        <button onclick="updateRequestStatus(
+                            ${request.id}, 'ACCEPTED'
+                        )">
+                            Accept
+                        </button>
+
+                        <button onclick="updateRequestStatus(
+                            ${request.id}, 'REJECTED'
+                        )">
+                            Reject
+                        </button>
+
+                        ` : ""
+                    }
+
+                </div>
+
+            `;
+
+        });
+
+    } catch (error) {
+
+        console.error(error);
+
+        container.innerHTML =
+            "<h3>Unable to load requests. Check backend!</h3>";
+
+    }
+}
+
+
+// View opposite user's profile
+function viewUserProfile(userId) {
+
+    if (!userId) {
+        alert("User ID not found!");
+        return;
+    }
+
+    alert("Opening User ID: " + userId);
+
+    window.location.href =
+        "view-profile.html?id=" + encodeURIComponent(userId);
+
+}
+// Open Chat
+function openChat(userId) {
+
+    if (!userId || userId <= 0) {
+        alert("Invalid user ID!");
+        return;
+    }
+
+    window.location.href =
+        "chat.html?receiverId=" + userId;
+}
+
+// Filter requests
+function filterRequests(status, event) {
+
+    const cards = document.querySelectorAll(".request-card");
+
+    document.querySelectorAll(
+        ".request-filters button"
+    ).forEach(button => {
+
+        button.style.background = "#e5e7eb";
+        button.style.color = "#333";
+
+    });
+
+    event.target.style.background = "#4f46e5";
+    event.target.style.color = "white";
+
+    cards.forEach(card => {
+
+        if (
+            status === "ALL" ||
+            card.dataset.status === status
+        ) {
+            card.style.display = "block";
+        } else {
+            card.style.display = "none";
+        }
+
+    });
+
+}
+
+
+// Accept / Reject request
+async function updateRequestStatus(id, status) {
+
+    try {
+
+        const response = await fetch(
+            `http://localhost:8080/api/requests/${id}/status?status=${status}`,
+            {
+                method: "PUT"
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Status update failed");
+        }
+
+        alert("Request " + status + " successfully!");
+
+        await loadRequests();
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Unable to update request!");
+
+    }
+
+}
+
+
+loadRequests();
+
+</script>
+
+</body>
+</html>

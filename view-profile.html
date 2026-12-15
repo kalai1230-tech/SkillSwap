@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSwap - User Profile</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f6ff;
+            padding: 40px 15px;
+        }
+
+        .profile-card {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+        }
+
+        h1 {
+            color: #635bff;
+            margin-bottom: 20px;
+        }
+
+        .profile-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            margin-bottom: 10px;
+        }
+
+        .details {
+            text-align: left;
+            margin-top: 25px;
+        }
+
+        .details p {
+            margin: 15px 0;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #635bff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="profile-card">
+
+        <h1>SkillSwap.</h1>
+
+        <img id="profilePhoto" class="profile-photo"
+             src="" alt="Profile Photo" style="display:none;">
+
+        <h2 id="userName">User Name</h2>
+
+        <p>SkillSwap Member</p>
+
+        <div class="details">
+
+            <p><strong>About Me:</strong>
+                <span id="aboutMe"></span>
+            </p>
+
+            <p><strong>Skills I Can Teach:</strong>
+                <span id="teachSkills"></span>
+            </p>
+
+            <p><strong>Skills I Want to Learn:</strong>
+                <span id="learnSkills"></span>
+            </p>
+
+            <p><strong>Experience Level:</strong>
+                <span id="experienceLevel"></span>
+            </p>
+
+        </div>
+<a href="profile.html" class="back">
+    Edit Profile ✏️
+</a>
+        <a class="back" href="index.html">Back to Home</a>
+
+    </div>
+<script>
+
+async function loadUserProfile() {
+
+    const loggedInUser = JSON.parse(
+        localStorage.getItem("skillSwapUser") || "null"
+    );
+
+    if (!loggedInUser || !loggedInUser.id) {
+        alert("Please login first!");
+        window.location.href = "login.html";
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            "http://localhost:8080/api/users"
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to fetch user details");
+        }
+
+        const users = await response.json();
+
+       const urlParams = new URLSearchParams(window.location.search);
+
+const targetUserId = urlParams.get("id") || loggedInUser.id;
+
+const user = users.find(item =>
+    Number(item.id) === Number(targetUserId)
+);
+         if (!user) {
+            alert("User profile not found!");
+            return;
+        }
+        const profilePhoto = document.getElementById("profilePhoto");
+
+if (user.photo) {
+    profilePhoto.src = user.photo;
+    profilePhoto.style.display = "block";
+}
+
+
+        document.getElementById("userName").innerText =
+            user.name || "Not set";
+
+        document.getElementById("aboutMe").innerText =
+            user.aboutMe || "Not set";
+
+        document.getElementById("teachSkills").innerText =
+            user.teachSkills || "Not set";
+
+        document.getElementById("learnSkills").innerText =
+            user.learnSkills || "Not set";
+
+        document.getElementById("experienceLevel").innerText =
+            user.experienceLevel || "Not set";
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Unable to load profile. Check backend!");
+
+    }
+}
+
+loadUserProfile();
+
+</script>
+</body>
+</html>

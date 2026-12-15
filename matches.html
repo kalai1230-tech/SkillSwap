@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSwap - Find Matches</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f6ff;
+            padding: 35px 15px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #635bff;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .match-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .match-card h2 {
+            margin-bottom: 12px;
+        }
+
+        .match-card p {
+            margin: 10px 0;
+            color: #555;
+        }
+
+        button {
+            background: #635bff;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #635bff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>SkillSwap.</h1>
+
+        <p class="subtitle">
+            Find people who can exchange skills with you!
+        </p>
+
+        <div id="matchesContainer"></div>
+
+        <a class="back" href="index.html">
+            Back to Home
+        </a>
+
+    </div>
+
+<script>
+
+async function loadMatches() {
+
+    const container = document.getElementById("matchesContainer");
+
+    const loggedInUser = JSON.parse(
+        localStorage.getItem("skillSwapUser") || "null"
+    );
+
+    if (!loggedInUser || !loggedInUser.id) {
+        container.innerHTML = "<h2>Please login first!</h2>";
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            "http://localhost:8080/api/users"
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to fetch users");
+        }
+
+        const users = await response.json();
+
+        const myProfile = users.find(user =>
+            Number(user.id) === Number(loggedInUser.id)
+        );
+
+        if (!myProfile) {
+            container.innerHTML = "<h2>Please create your profile first!</h2>";
+            return;
+        }
+
+        const myTeach = (myProfile.teachSkills || "").toLowerCase().trim();
+        const myLearn = (myProfile.learnSkills || "").toLowerCase().trim();
+
+        let found = false;
+
+        container.innerHTML = "";
+
+        users.forEach(function(user) {
+
+            if (Number(user.id) === Number(myProfile.id)) {
+                return;
+            }
+
+            const userTeach = (user.teachSkills || "").toLowerCase().trim();
+            const userLearn = (user.learnSkills || "").toLowerCase().trim();
+
+            if (
+                myTeach &&
+                myLearn &&
+                userTeach &&
+                userLearn &&
+                myTeach === userLearn &&
+                myLearn === userTeach
+            ) {
+
+                found = true;
+
+                container.innerHTML += `
+                    <div class="match-card">
+
+                        <h2>${user.name}</h2>
+
+                        <p><strong>Can Teach:</strong> ${user.teachSkills}</p>
+
+                        <p><strong>Wants to Learn:</strong> ${user.learnSkills}</p>
+
+                        <p>Perfect Skill Match!</p>
+
+                    </div>
+                `;
+            }
+
+        });
+
+        if (!found) {
+            container.innerHTML =
+                "<h2>No matching users found yet!</h2>";
+        }
+
+    } catch (error) {
+
+        console.error(error);
+
+        container.innerHTML =
+            "<h2>Unable to load matches. Check backend!</h2>";
+
+    }
+}
+
+loadMatches();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillSwap - Admin Dashboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f6ff;
+    color: #252541;
+}
+
+.sidebar {
+    width: 230px;
+    height: 100vh;
+    background: #242342;
+    color: white;
+    position: fixed;
+    padding: 28px 20px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #a9a3ff;
+    margin-bottom: 40px;
+}
+
+.sidebar a {
+    display: block;
+    color: #ddd;
+    text-decoration: none;
+    padding: 14px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.sidebar a.active,
+.sidebar a:hover {
+    background: #635bff;
+    color: white;
+}
+
+.main {
+    margin-left: 230px;
+    padding: 30px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 28px;
+}
+
+.admin {
+    background: white;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+}
+
+.card p {
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.card h2 {
+    font-size: 32px;
+    color: #635bff;
+}
+
+.card span {
+    font-size: 27px;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.section {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    margin-top: 25px;
+}
+
+.section h2 {
+    margin-bottom: 20px;
+}
+
+.status {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+button {
+    background: #635bff;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #5148e5;
+}
+
+#message {
+    margin-top: 15px;
+    color: #635bff;
+}
+
+.search-box {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 15px;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background: #f4f3ff;
+    color: #5148e5;
+}
+
+.online {
+    color: green;
+    font-weight: bold;
+}
+
+.offline {
+    color: #888;
+    font-weight: bold;
+}
+
+.delete-btn {
+    background: #e53935;
+    padding: 8px 12px;
+}
+
+.delete-btn:hover {
+    background: #c62828;
+}
+
+.view-btn {
+    background: #635bff;
+    padding: 8px 12px;
+}
+
+#userMessage {
+    margin-top: 15px;
+    color: #5148e5;
+}
+
+@media(max-width: 800px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 500px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <div class="logo">SkillSwap.</div>
+    <a href="admin.html" class="active">Dashboard</a>
+    <a href="explore.html">Explore Skills</a>
+    <a href="connections.html">Connections</a>
+    <a href="requests.html">Requests</a>
+    <a href="#" onclick="adminLogout(); return false;">Logout</a>
+</div>
+
+<div class="main">
+
+    <div class="header">
+        <h1>Admin Dashboard</h1>
+        <div class="admin">Administrator</div>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <span>👥</span>
+            <p>Total Users</p>
+            <h2 id="totalUsers">0</h2>
+        </div>
+
+        <div class="card">
+            <span>🟢</span>
+            <p>Online Users</p>
+            <h2 id="onlineUsers">0</h2>
+        </div>
+
+        <div class="card">
+            <span>🤝</span>
+            <p>Total Connections</p>
+            <h2 id="totalConnections">0</h2>
+        </div>
+
+        <div class="card">
+            <span>⏳</span>
+            <p>Pending Requests</p>
+            <h2 id="pendingRequests">0</h2>
+        </div>
+
+        <div class="card">
+            <span>❌</span>
+            <p>Rejected Requests</p>
+            <h2 id="rejectedRequests">0</h2>
+        </div>
+
+        <div class="card">
+            <span>💬</span>
+            <p>Total Messages</p>
+            <h2 id="totalMessages">0</h2>
+        </div>
+
+    </div>
+
+    <div class="section">
+        <h2>Platform Overview</h2>
+
+        <div class="status">
+            <span>Platform Status</span>
+            <strong style="color:green;">Active</strong>
+        </div>
+
+        <div class="status">
+            <span>Backend API</span>
+            <strong id="apiStatus">Checking...</strong>
+        </div>
+
+        <div class="status">
+            <span>Last Updated</span>
+            <strong id="lastUpdated">-</strong>
+        </div>
+
+        <button onclick="loadDashboard()">Refresh Dashboard</button>
+        <p id="message"></p>
+    </div>
+
+    <div class="section">
+        <h2>User Management</h2>
+
+        <input
+            type="text"
+            id="searchInput"
+            class="search-box"
+            placeholder="Search by name or email..."
+            oninput="searchUsers()"
+        >
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Teach Skills</th>
+                        <th>Learn Skills</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="userTable">
+                    <tr>
+                        <td colspan="7">Loading users...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p id="userMessage"></p>
+    </div>
+
+</div>
+
+<script>
+
+// ADMIN LOGOUT
+async function adminLogout() {
+    try {
+        const response = await fetch(
+            "http://127.0.0.1:8080/api/admin/logout",
+            {
+                method: "POST",
+                credentials: "include"
+            }
+        );
+
+        if (response.ok) {
+            window.location.href = "admin-login.html";
+        } else {
+            alert("Logout failed!");
+        }
+
+    } catch (error) {
+        alert("Backend connection failed!");
+        console.error(error);
+    }
+}
+
+// CHECK ADMIN ACCESS
+async function checkAdminAccess() {
+    try {
+        const response = await fetch(
+            "http://127.0.0.1:8080/api/admin/stats",
+            {
+                credentials: "include"
+            }
+        );
+
+        if (response.status === 401) {
+            alert("Admin access required!");
+            window.location.href = "admin-login.html";
+            return false;
+        }
+
+        return response.ok;
+
+    } catch (error) {
+        alert("Backend connection failed!");
+        return false;
+    }
+}
+
+// LOAD DASHBOARD
+async function loadDashboard() {
+    try {
+        const response = await fetch(
+            "http://127.0.0.1:8080/api/admin/stats",
+            {
+                method: "GET",
+                credentials: "include"
+            }
+        );
+
+        if (response.status === 401) {
+            window.location.href = "admin-login.html";
+            return;
+        }
+
+        if (!response.ok) throw new Error("API failed");
+
+        const data = await response.json();
+
+        document.getElementById("totalUsers").innerText = data.totalUsers;
+        document.getElementById("onlineUsers").innerText = data.onlineUsers;
+        document.getElementById("totalConnections").innerText = data.totalConnections;
+        document.getElementById("pendingRequests").innerText = data.pendingRequests;
+        document.getElementById("rejectedRequests").innerText = data.rejectedRequests;
+        document.getElementById("totalMessages").innerText = data.totalMessages;
+
+        document.getElementById("apiStatus").innerText = "Connected";
+        document.getElementById("apiStatus").style.color = "green";
+
+        document.getElementById("lastUpdated").innerText =
+            new Date().toLocaleTimeString();
+
+        document.getElementById("message").innerText =
+            "Dashboard updated successfully!";
+
+    } catch (error) {
+        document.getElementById("apiStatus").innerText = "Disconnected";
+        document.getElementById("apiStatus").style.color = "red";
+        document.getElementById("message").innerText =
+            "Unable to connect to backend!";
+        console.error(error);
+    }
+}
+
+// LOAD USERS
+async function loadUsers() {
+    try {
+        const response = await fetch(
+            "http://127.0.0.1:8080/api/admin/users",
+            {
+                credentials: "include"
+            }
+        );
+
+        if (response.status === 401) {
+            window.location.href = "admin-login.html";
+            return;
+        }
+
+        if (!response.ok) throw new Error("Unable to load users");
+
+        const users = await response.json();
+        displayUsers(users);
+
+    } catch (error) {
+        document.getElementById("userTable").innerHTML =
+            `<tr><td colspan="7">Unable to load users</td></tr>`;
+        console.error(error);
+    }
+}
+
+// DISPLAY USERS
+function displayUsers(users) {
+    const table = document.getElementById("userTable");
+    table.innerHTML = "";
+
+    if (users.length === 0) {
+        table.innerHTML =
+            `<tr><td colspan="7">No users found</td></tr>`;
+        return;
+    }
+
+    users.forEach(user => {
+        const row = document.createElement("tr");
+
+        const values = [
+            user.id,
+            user.name || "-",
+            user.email || "-",
+            user.teachSkills || "-",
+            user.learnSkills || "-"
+        ];
+
+        values.forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+
+        const statusCell = document.createElement("td");
+        statusCell.textContent = user.online ? "Online" : "Offline";
+        statusCell.className = user.online ? "online" : "offline";
+        row.appendChild(statusCell);
+
+        const actionCell = document.createElement("td");
+
+        const viewButton = document.createElement("button");
+        viewButton.textContent = "View";
+        viewButton.className = "view-btn";
+        viewButton.onclick = () => viewUser(user.id);
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+        deleteButton.className = "delete-btn";
+        deleteButton.style.marginLeft = "6px";
+        deleteButton.onclick = () => deleteUser(user.id, user.name);
+
+        actionCell.appendChild(viewButton);
+        actionCell.appendChild(deleteButton);
+
+        row.appendChild(actionCell);
+        table.appendChild(row);
+    });
+}
+
+// SEARCH USERS
+async function searchUsers() {
+    const keyword = document.getElementById("searchInput").value.trim();
+
+    if (keyword === "") {
+        loadUsers();
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            "http://127.0.0.1:8080/api/admin/users/search?keyword=" +
+            encodeURIComponent(keyword),
+            {
+                method: "GET",
+                credentials: "include"
+            }
+        );
+
+        if (response.status === 401) {
+            window.location.href = "admin-login.html";
+            return;
+        }
+
+        if (!response.ok) throw new Error("Search failed");
+
+        const users = await response.json();
+        displayUsers(users);
+
+    } catch (error) {
+        document.getElementById("userMessage").innerText =
+            "Search failed!";
+        console.error(error);
+    }
+}
+
+// VIEW USER
+async function viewUser(id) {
+    try {
+        const response = await fetch(
+            "http://127.0.0.1:8080/api/admin/users",
+            {
+                credentials: "include"
+            }
+        );
+
+        if (response.status === 401) {
+            window.location.href = "admin-login.html";
+            return;
+        }
+
+        const users = await response.json();
+        const user = users.find(item => item.id === id);
+
+        if (user) {
+            alert(
+                "User Details\n\n" +
+                "Name: " + user.name + "\n" +
+                "Email: " + user.email + "\n" +
+                "About: " + (user.aboutMe || "-") + "\n" +
+                "Teach Skills: " + (user.teachSkills || "-") + "\n" +
+                "Learn Skills: " + (user.learnSkills || "-") + "\n" +
+                "Experience: " + (user.experienceLevel || "-") + "\n" +
+                "Status: " + (user.online ? "Online" : "Offline")
+            );
+        }
+
+    } catch (error) {
+        alert("Unable to view user details");
+    }
+}
+// DELETE USER
+async function deleteUser(id, name) {
+
+    const confirmDelete = confirm(
+        "Are you sure you want to delete " + name + "?"
+    );
+
+    if (!confirmDelete) return;
+
+    try {
+        const response = await fetch(
+            "http://127.0.0.1:8080/api/admin/users/" + id,
+            {
+                method: "DELETE",
+                credentials: "include"
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Delete failed");
+        }
+
+        document.getElementById("userMessage").innerText =
+            result.message;
+
+        await loadUsers();
+        await loadDashboard();
+
+    } catch (error) {
+        document.getElementById("userMessage").innerText =
+            "Unable to delete user!";
+
+        console.error(error);
+    }
+}
+// INITIALIZE ADMIN PAGE
+async function initializeAdminPage() {
+    const allowed = await checkAdminAccess();
+
+    if (allowed) {
+        await loadDashboard();
+        await loadUsers();
+        setInterval(loadDashboard, 10000);
+    }
+}
+
+initializeAdminPage();
+
+</script>
+
+</body>
+</html>

@@ -119,8 +119,7 @@
 
         <img id="photoPreview" alt="Profile Photo Preview">
 
-        <button type="button" class="remove-btn"
-                id="removePhotoBtn">
+        <button type="button" class="remove-btn" id="removePhotoBtn">
             Remove Photo
         </button>
 
@@ -151,36 +150,40 @@
         <button type="submit" id="saveBtn">Save Profile</button>
 
     </form>
-<hr style="margin: 30px 0; border: 1px solid #eee;">
 
-<h2 style="text-align:center; color:#635bff;">
-    Change Password
-</h2>
+    <hr style="margin: 30px 0; border: 1px solid #eee;">
 
-<div style="margin-top:20px;">
-
-    <label>Current Password</label>
-    <input type="password" id="currentPassword"
-           placeholder="Enter current password">
-
-    <label>New Password</label>
-    <input type="password" id="newPassword"
-           placeholder="Enter new password">
-
-    <label>Confirm New Password</label>
-    <input type="password" id="confirmPassword"
-           placeholder="Confirm new password">
-
-    <button type="button" id="changePasswordBtn">
+    <h2 style="text-align:center; color:#635bff;">
         Change Password
-    </button>
+    </h2>
 
-</div>
+    <div style="margin-top:20px;">
+
+        <label>Current Password</label>
+        <input type="password" id="currentPassword"
+               placeholder="Enter current password">
+
+        <label>New Password</label>
+        <input type="password" id="newPassword"
+               placeholder="Enter new password">
+
+        <label>Confirm New Password</label>
+        <input type="password" id="confirmPassword"
+               placeholder="Confirm new password">
+
+        <button type="button" id="changePasswordBtn">
+            Change Password
+        </button>
+
+    </div>
+
     <a class="back" href="index.html">Back to Home</a>
 
 </div>
 
 <script>
+
+const API_BASE_URL = "https://skillswap-backend-app.onrender.com";
 
 let selectedPhoto = "";
 
@@ -207,8 +210,6 @@ if (!registeredUser) {
         localStorage.getItem(profileKey) || "null"
     );
 
-    // Load saved profile information
-
     document.getElementById("fullName").value =
         savedProfile?.fullName || registeredUser.name || "";
 
@@ -228,14 +229,14 @@ if (!registeredUser) {
 
     }
 
-    // Load photo from MySQL
+    // Load saved profile photo
 
     async function loadProfilePhoto() {
 
         try {
 
             const response = await fetch(
-                "http://localhost:8080/api/users"
+                `${API_BASE_URL}/api/users`
             );
 
             if (!response.ok) {
@@ -263,7 +264,6 @@ if (!registeredUser) {
 
     loadProfilePhoto();
 
-
     // Display photo
 
     function showPhoto(photo) {
@@ -284,7 +284,6 @@ if (!registeredUser) {
 
     }
 
-
     // Upload and preview new photo
 
     photoInput.addEventListener("change", function() {
@@ -300,12 +299,9 @@ if (!registeredUser) {
         }
 
         if (file.size > 1024 * 1024) {
-
             alert("Please select an image smaller than 1 MB!");
-
             this.value = "";
             return;
-
         }
 
         const reader = new FileReader();
@@ -313,7 +309,6 @@ if (!registeredUser) {
         reader.onload = function(event) {
 
             selectedPhoto = event.target.result;
-
             showPhoto(selectedPhoto);
 
         };
@@ -321,7 +316,6 @@ if (!registeredUser) {
         reader.readAsDataURL(file);
 
     });
-
 
     // Remove photo
 
@@ -334,116 +328,113 @@ if (!registeredUser) {
         if (confirmRemove) {
 
             selectedPhoto = "";
-
             photoInput.value = "";
-
             showPhoto("");
 
         }
 
     });
-// Change Password
 
-const changePasswordBtn = document.getElementById("changePasswordBtn");
+    // Change Password
 
-changePasswordBtn.addEventListener("click", async function() {
+    const changePasswordBtn = document.getElementById("changePasswordBtn");
 
-    const currentPassword =
-        document.getElementById("currentPassword").value;
+    changePasswordBtn.addEventListener("click", async function() {
 
-    const newPassword =
-        document.getElementById("newPassword").value;
+        const currentPassword =
+            document.getElementById("currentPassword").value;
 
-    const confirmPassword =
-        document.getElementById("confirmPassword").value;
+        const newPassword =
+            document.getElementById("newPassword").value;
 
-    if (!currentPassword || !newPassword || !confirmPassword) {
-        alert("Please fill all password fields!");
-        return;
-    }
+        const confirmPassword =
+            document.getElementById("confirmPassword").value;
 
-    if (newPassword.length < 8) {
-        alert("New password must contain at least 8 characters!");
-        return;
-    }
-
-    if (newPassword !== confirmPassword) {
-        alert("New password and Confirm Password do not match!");
-        return;
-    }
-
-    changePasswordBtn.disabled = true;
-    changePasswordBtn.innerText = "Updating...";
-
-    try {
-
-        const response = await fetch(
-            "http://localhost:8080/api/users/" +
-            registeredUser.id + "/change-password",
-            {
-                method: "PUT",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    currentPassword: currentPassword,
-                    newPassword: newPassword
-                })
-            }
-        );
-
-        const result = await response.text();
-
-        alert(result);
-
-        if (result === "Password changed successfully!") {
-            document.getElementById("currentPassword").value = "";
-            document.getElementById("newPassword").value = "";
-            document.getElementById("confirmPassword").value = "";
+        if (!currentPassword || !newPassword || !confirmPassword) {
+            alert("Please fill all password fields!");
+            return;
         }
 
-    } catch (error) {
+        if (newPassword.length < 8) {
+            alert("New password must contain at least 8 characters!");
+            return;
+        }
 
-        alert("Password update failed!");
+        if (newPassword !== confirmPassword) {
+            alert("New password and Confirm Password do not match!");
+            return;
+        }
 
-        console.error(error);
+        changePasswordBtn.disabled = true;
+        changePasswordBtn.innerText = "Updating...";
 
-    } finally {
+        try {
 
-        changePasswordBtn.disabled = false;
-        changePasswordBtn.innerText = "Change Password";
+            const response = await fetch(
+                `${API_BASE_URL}/api/users/${registeredUser.id}/change-password`,
+                {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        currentPassword: currentPassword,
+                        newPassword: newPassword
+                    })
+                }
+            );
 
-    }
+            const result = await response.text();
 
-});
+            alert(result);
+
+            if (response.ok && result === "Password changed successfully!") {
+                document.getElementById("currentPassword").value = "";
+                document.getElementById("newPassword").value = "";
+                document.getElementById("confirmPassword").value = "";
+            }
+
+        } catch (error) {
+
+            alert("Password update failed!");
+            console.error(error);
+
+        } finally {
+
+            changePasswordBtn.disabled = false;
+            changePasswordBtn.innerText = "Change Password";
+
+        }
+
+    });
 
     // Save profile
 
     profileForm.addEventListener("submit", async function(event) {
 
         event.preventDefault();
-// Form validation
 
-const name = document.getElementById("fullName").value.trim();
-const about = document.getElementById("aboutMe").value.trim();
-const teach = document.getElementById("teachSkills").value.trim();
-const learn = document.getElementById("learnSkills").value.trim();
-const experience = document.getElementById("experienceLevel").value;
+        const name = document.getElementById("fullName").value.trim();
+        const about = document.getElementById("aboutMe").value.trim();
+        const teach = document.getElementById("teachSkills").value.trim();
+        const learn = document.getElementById("learnSkills").value.trim();
+        const experience = document.getElementById("experienceLevel").value;
 
-if (!name || !about || !teach || !learn || !experience) {
-    alert("Please fill all profile fields!");
-    return;
-}
+        if (!name || !about || !teach || !learn || !experience) {
+            alert("Please fill all profile fields!");
+            return;
+        }
+
         saveBtn.disabled = true;
         saveBtn.innerText = "Saving...";
 
         const profile = {
 
-            name: document.getElementById("fullName").value,
-            aboutMe: document.getElementById("aboutMe").value,
-            teachSkills: document.getElementById("teachSkills").value,
-            learnSkills: document.getElementById("learnSkills").value,
-            experienceLevel: document.getElementById("experienceLevel").value,
+            name: name,
+            aboutMe: about,
+            teachSkills: teach,
+            learnSkills: learn,
+            experienceLevel: experience,
             photo: selectedPhoto
 
         };
@@ -451,7 +442,7 @@ if (!name || !about || !teach || !learn || !experience) {
         try {
 
             const response = await fetch(
-                "http://localhost:8080/api/users/" + registeredUser.id,
+                `${API_BASE_URL}/api/users/${registeredUser.id}`,
                 {
                     method: "PUT",
                     headers: {
@@ -464,8 +455,6 @@ if (!name || !about || !teach || !learn || !experience) {
             if (!response.ok) {
                 throw new Error("Profile update failed");
             }
-
-            // Save text details locally
 
             localStorage.setItem(
                 profileKey,
@@ -481,8 +470,6 @@ if (!name || !about || !teach || !learn || !experience) {
                 })
             );
 
-            // Update logged-in user name
-
             registeredUser.name = profile.name;
 
             localStorage.setItem(
@@ -495,7 +482,6 @@ if (!name || !about || !teach || !learn || !experience) {
         } catch (error) {
 
             console.error(error);
-
             alert("Profile save failed! Please check backend connection.");
 
         } finally {

@@ -78,6 +78,8 @@
 </div>
 
 <script>
+const API_BASE_URL = "https://skillswap-backend-app.onrender.com";
+
 document.getElementById("adminForm").addEventListener("submit",
 async function(event) {
 
@@ -89,7 +91,7 @@ async function(event) {
 
     try {
         const response = await fetch(
-            "http://127.0.0.1:8080/api/admin/login",
+            `${API_BASE_URL}/api/admin/login`,
             {
                 method: "POST",
                 credentials: "include",
@@ -103,15 +105,15 @@ async function(event) {
             }
         );
 
-       const result = await response.json();
+        const result = await response.json();
 
-console.log("Login response:", response.status, result);
+        console.log("Login response:", response.status, result);
 
-if (!response.ok) {
-    message.style.color = "red";
-    message.innerText = result.message;
-    return;
-}
+        if (!response.ok) {
+            message.style.color = "red";
+            message.innerText = result.message || "Admin login failed!";
+            return;
+        }
 
         message.style.color = "green";
         message.innerText = "Login Successful!";

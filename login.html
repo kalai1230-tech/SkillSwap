@@ -121,6 +121,8 @@
 
 <script>
 
+const API_BASE_URL = "https://skillswap-backend-app.onrender.com";
+
 const loginForm = document.getElementById("loginForm");
 
 loginForm.addEventListener("submit", async function(event) {
@@ -133,8 +135,9 @@ loginForm.addEventListener("submit", async function(event) {
     try {
 
         // BCrypt Login API
+
         const response = await fetch(
-            "http://localhost:8080/api/users/login",
+            `${API_BASE_URL}/api/users/login`,
             {
                 method: "POST",
 
@@ -160,8 +163,9 @@ loginForm.addEventListener("submit", async function(event) {
         const loggedInUser = result;
 
         // Update online status
+
         const onlineResponse = await fetch(
-            `http://localhost:8080/api/users/${loggedInUser.id}/online?online=true`,
+            `${API_BASE_URL}/api/users/${loggedInUser.id}/online?online=true`,
             {
                 method: "PUT"
             }

@@ -104,6 +104,8 @@
 
 <script>
 
+const API_BASE_URL = "https://skillswap-backend-app.onrender.com";
+
 async function loadRequests() {
 
     const loggedInUser = JSON.parse(
@@ -120,7 +122,7 @@ async function loadRequests() {
     try {
 
         const response = await fetch(
-            "http://localhost:8080/api/requests"
+            `${API_BASE_URL}/api/requests`
         );
 
         if (!response.ok) {
@@ -130,7 +132,7 @@ async function loadRequests() {
         const requests = await response.json();
 
         const usersResponse = await fetch(
-            "http://localhost:8080/api/users"
+            `${API_BASE_URL}/api/users`
         );
 
         if (!usersResponse.ok) {
@@ -191,16 +193,17 @@ async function loadRequests() {
                     </p>
 
                     <p>Request ID: ${request.id}</p>
+
                     ${
-    request.status === "ACCEPTED" ? `
+                        request.status === "ACCEPTED" ? `
 
-    <button onclick="openChat(${otherUserId})"
-        style="background:green;">
-        Chat
-    </button>
+                        <button onclick="openChat(${otherUserId})"
+                            style="background:green;">
+                            Chat
+                        </button>
 
-    ` : ""
-}
+                        ` : ""
+                    }
 
                     ${
                         !isSender &&
@@ -252,6 +255,8 @@ function viewUserProfile(userId) {
         "view-profile.html?id=" + encodeURIComponent(userId);
 
 }
+
+
 // Open Chat
 function openChat(userId) {
 
@@ -263,6 +268,7 @@ function openChat(userId) {
     window.location.href =
         "chat.html?receiverId=" + userId;
 }
+
 
 // Filter requests
 function filterRequests(status, event) {
@@ -303,7 +309,7 @@ async function updateRequestStatus(id, status) {
     try {
 
         const response = await fetch(
-            `http://localhost:8080/api/requests/${id}/status?status=${status}`,
+            `${API_BASE_URL}/api/requests/${id}/status?status=${status}`,
             {
                 method: "PUT"
             }

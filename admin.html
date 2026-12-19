@@ -341,11 +341,13 @@ th {
 
 <script>
 
+const API_BASE_URL = "https://skillswap-backend-app.onrender.com";
+
 // ADMIN LOGOUT
 async function adminLogout() {
     try {
         const response = await fetch(
-            "http://127.0.0.1:8080/api/admin/logout",
+            `${API_BASE_URL}/api/admin/logout`,
             {
                 method: "POST",
                 credentials: "include"
@@ -368,7 +370,7 @@ async function adminLogout() {
 async function checkAdminAccess() {
     try {
         const response = await fetch(
-            "http://127.0.0.1:8080/api/admin/stats",
+            `${API_BASE_URL}/api/admin/stats`,
             {
                 credentials: "include"
             }
@@ -392,7 +394,7 @@ async function checkAdminAccess() {
 async function loadDashboard() {
     try {
         const response = await fetch(
-            "http://127.0.0.1:8080/api/admin/stats",
+            `${API_BASE_URL}/api/admin/stats`,
             {
                 method: "GET",
                 credentials: "include"
@@ -437,7 +439,7 @@ async function loadDashboard() {
 async function loadUsers() {
     try {
         const response = await fetch(
-            "http://127.0.0.1:8080/api/admin/users",
+            `${API_BASE_URL}/api/admin/users`,
             {
                 credentials: "include"
             }
@@ -525,7 +527,7 @@ async function searchUsers() {
 
     try {
         const response = await fetch(
-            "http://127.0.0.1:8080/api/admin/users/search?keyword=" +
+            `${API_BASE_URL}/api/admin/users/search?keyword=` +
             encodeURIComponent(keyword),
             {
                 method: "GET",
@@ -554,7 +556,7 @@ async function searchUsers() {
 async function viewUser(id) {
     try {
         const response = await fetch(
-            "http://127.0.0.1:8080/api/admin/users",
+            `${API_BASE_URL}/api/admin/users`,
             {
                 credentials: "include"
             }
@@ -564,6 +566,8 @@ async function viewUser(id) {
             window.location.href = "admin-login.html";
             return;
         }
+
+        if (!response.ok) throw new Error("Unable to load user details");
 
         const users = await response.json();
         const user = users.find(item => item.id === id);
@@ -583,8 +587,10 @@ async function viewUser(id) {
 
     } catch (error) {
         alert("Unable to view user details");
+        console.error(error);
     }
 }
+
 // DELETE USER
 async function deleteUser(id, name) {
 
@@ -596,7 +602,7 @@ async function deleteUser(id, name) {
 
     try {
         const response = await fetch(
-            "http://127.0.0.1:8080/api/admin/users/" + id,
+            `${API_BASE_URL}/api/admin/users/` + id,
             {
                 method: "DELETE",
                 credentials: "include"
@@ -622,6 +628,7 @@ async function deleteUser(id, name) {
         console.error(error);
     }
 }
+
 // INITIALIZE ADMIN PAGE
 async function initializeAdminPage() {
     const allowed = await checkAdminAccess();

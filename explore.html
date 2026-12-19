@@ -246,10 +246,10 @@
 
 <section class="skills">
     <h2 class="section-title">Explore Members</h2>
+
     <div class="skill-container" id="userContainer"></div>
-    <div id="pagination"
-     style="text-align:center; margin-top:25px;">
-</div>
+
+    <div id="pagination" style="text-align:center; margin-top:25px;"></div>
 </section>
 
 <!-- STATIC SKILL CARDS -->
@@ -303,8 +303,14 @@
 </footer>
 
 <script>
+
+// Render Backend URL
+const API_BASE_URL = "https://skillswap-backend-app.onrender.com";
+
 let currentPage = 1;
 const usersPerPage = 6;
+
+
 // SEARCH AND FILTER USERS
 
 async function searchUsers() {
@@ -326,7 +332,7 @@ async function searchUsers() {
     try {
 
         const response = await fetch(
-            "http://localhost:8080/api/users"
+            `${API_BASE_URL}/api/users`
         );
 
         if (!response.ok) {
@@ -340,7 +346,7 @@ async function searchUsers() {
         );
 
         const requestsResponse = await fetch(
-            "http://localhost:8080/api/requests"
+            `${API_BASE_URL}/api/requests`
         );
 
         if (!requestsResponse.ok) {
@@ -385,22 +391,26 @@ async function searchUsers() {
 
         if (filteredUsers.length === 0) {
 
+            document.getElementById("pagination").innerHTML = "";
+
             container.innerHTML =
                 '<p class="no-results">No users found! Try different filters.</p>';
 
             return;
         }
-const startIndex = (currentPage - 1) * usersPerPage;
 
-const endIndex = startIndex + usersPerPage;
+        const startIndex = (currentPage - 1) * usersPerPage;
+        const endIndex = startIndex + usersPerPage;
 
-const paginatedUsers = filteredUsers.slice(
-    startIndex,
-    endIndex
-);
+        const paginatedUsers = filteredUsers.slice(
+            startIndex,
+            endIndex
+        );
 
-displayPagination(filteredUsers.length);
-       paginatedUsers.forEach(user => {
+        displayPagination(filteredUsers.length);
+
+        paginatedUsers.forEach(user => {
+
             const card = document.createElement("div");
             card.className = "card";
 
@@ -463,13 +473,19 @@ displayPagination(filteredUsers.length);
     } catch (error) {
 
         console.error(error);
-document.getElementById("pagination").innerHTML = "";
-currentPage = 1;
+
+        document.getElementById("pagination").innerHTML = "";
+        currentPage = 1;
+
         container.innerHTML =
             '<p class="no-results">Unable to search users! Check backend.</p>';
 
     }
 }
+
+
+// PAGINATION
+
 function displayPagination(totalUsers) {
 
     const pagination = document.getElementById("pagination");
@@ -500,6 +516,7 @@ function displayPagination(totalUsers) {
         pageButton.innerText = i;
         pageButton.style.margin = "5px";
         pageButton.style.padding = "10px 15px";
+
         pageButton.style.background =
             currentPage === i ? "#635bff" : "#ddd";
 
@@ -526,6 +543,7 @@ function displayPagination(totalUsers) {
     pagination.appendChild(nextButton);
 }
 
+
 // CLEAR ALL FILTERS
 
 function clearFilters() {
@@ -535,6 +553,7 @@ function clearFilters() {
     document.getElementById("learnFilter").value = "";
     document.getElementById("levelFilter").value = "";
 
+    currentPage = 1;
     searchUsers();
 }
 
@@ -563,7 +582,7 @@ async function connectSearchUser(receiverId, skill, button) {
     try {
 
         const response = await fetch(
-            "http://localhost:8080/api/requests"
+            `${API_BASE_URL}/api/requests`
         );
 
         if (!response.ok) {
@@ -589,7 +608,7 @@ async function connectSearchUser(receiverId, skill, button) {
         }
 
         const requestResponse = await fetch(
-            "http://localhost:8080/api/requests",
+            `${API_BASE_URL}/api/requests`,
             {
                 method: "POST",
                 headers: {
@@ -658,7 +677,7 @@ async function connectUser(button) {
     try {
 
         const response = await fetch(
-            "http://localhost:8080/api/users"
+            `${API_BASE_URL}/api/users`
         );
 
         if (!response.ok) {
@@ -680,7 +699,7 @@ async function connectUser(button) {
         }
 
         const requestsResponse = await fetch(
-            "http://localhost:8080/api/requests"
+            `${API_BASE_URL}/api/requests`
         );
 
         if (!requestsResponse.ok) {
@@ -706,7 +725,7 @@ async function connectUser(button) {
         }
 
         const requestResponse = await fetch(
-            "http://localhost:8080/api/requests",
+            `${API_BASE_URL}/api/requests`,
             {
                 method: "POST",
                 headers: {
@@ -739,6 +758,11 @@ async function connectUser(button) {
 
     }
 }
+
+
+// LOAD USERS WHEN PAGE OPENS
+
+searchUsers();
 
 </script>
 

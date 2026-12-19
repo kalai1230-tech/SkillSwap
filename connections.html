@@ -73,16 +73,16 @@
             background: #e53935;
         }
 
-       .chat-btn {
-    background: #16a34a;
-    color: white;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 6px;
-    font-size: 14px;
-    cursor: pointer;
-    margin-left: 6px;
-}
+        .chat-btn {
+            background: #16a34a;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            margin-left: 6px;
+        }
     </style>
 </head>
 
@@ -109,6 +109,8 @@
 
 <script>
 
+const API_BASE_URL = "https://skillswap-backend-app.onrender.com";
+
 // Load Connections
 async function loadConnections() {
 
@@ -127,7 +129,7 @@ async function loadConnections() {
     try {
 
         const response = await fetch(
-            "http://localhost:8080/api/requests"
+            `${API_BASE_URL}/api/requests`
         );
 
         if (!response.ok) {
@@ -137,7 +139,7 @@ async function loadConnections() {
         const requests = await response.json();
 
         const usersResponse = await fetch(
-            "http://localhost:8080/api/users"
+            `${API_BASE_URL}/api/users`
         );
 
         if (!usersResponse.ok) {
@@ -169,8 +171,9 @@ async function loadConnections() {
         container.innerHTML = "";
 
         uniqueConnections.forEach(request => {
+
             console.log("Request Sender ID:", request.senderId);
-console.log("Logged In User ID:", loggedInUser.id);
+            console.log("Logged In User ID:", loggedInUser.id);
 
             const sender = users.find(user =>
                 Number(user.id) === Number(request.senderId)
@@ -220,11 +223,11 @@ console.log("Logged In User ID:", loggedInUser.id);
                         Remove Connection
                     </button>
 
-                   <button class="chat-btn"
-    style="background:green; color:white; padding:10px 20px; min-width:80px;"
-    onclick="openChat(${Number(request.senderId) === Number(loggedInUser.id) ? request.receiverId : request.senderId})">
-    Chat
-</button>
+                    <button class="chat-btn"
+                        style="background:green; color:white; padding:10px 20px; min-width:80px;"
+                        onclick="openChat(${Number(request.senderId) === Number(loggedInUser.id) ? request.receiverId : request.senderId})">
+                        Chat
+                    </button>
 
                 </div>
 
@@ -258,7 +261,7 @@ async function loadUnreadCount() {
     try {
 
         const response = await fetch(
-            `http://localhost:8080/api/messages/unread-count?userId=${loggedInUser.id}`
+            `${API_BASE_URL}/api/messages/unread-count?userId=${loggedInUser.id}`
         );
 
         if (!response.ok) {
@@ -296,7 +299,7 @@ async function removeConnection(requestId) {
     try {
 
         const response = await fetch(
-            `http://localhost:8080/api/requests/${requestId}`,
+            `${API_BASE_URL}/api/requests/${requestId}`,
             {
                 method: "DELETE"
             }

@@ -138,6 +138,8 @@
 
 <script>
 
+const API_BASE_URL = "https://skillswap-backend-app.onrender.com";
+
 const registerForm = document.getElementById("registerForm");
 
 registerForm.addEventListener("submit", async function(event) {
@@ -176,7 +178,7 @@ registerForm.addEventListener("submit", async function(event) {
     try {
 
         const response = await fetch(
-            "http://localhost:8080/api/users",
+            `${API_BASE_URL}/api/users`,
             {
                 method: "POST",
                 headers: {
@@ -187,10 +189,19 @@ registerForm.addEventListener("submit", async function(event) {
         );
 
         if (!response.ok) {
-    const errorData = await response.json();
-    alert(errorData.message || "Registration failed!");
-    return;
-}
+
+            let errorMessage = "Registration failed!";
+
+            try {
+                const errorData = await response.json();
+                errorMessage = errorData.message || errorMessage;
+            } catch (e) {
+                // Keep default error message
+            }
+
+            throw new Error(errorMessage);
+        }
+
         const savedUser = await response.json();
 
         localStorage.setItem(
@@ -206,7 +217,9 @@ registerForm.addEventListener("submit", async function(event) {
 
         console.error(error);
 
-        alert("Registration failed! Please check your details and backend.");
+        alert("Registration failed! " + error.message);
+
+    } finally {
 
         button.disabled = false;
         button.innerText = "Create Account";

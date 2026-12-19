@@ -65,27 +65,28 @@
             color: #635bff;
             text-decoration: none;
         }
-        .notification-link {
-    position: relative;
-    font-size: 24px;
-    margin: 0 0 0 15px;
-    text-decoration: none;
-}
 
-.notification-badge {
-    position: absolute;
-    top: -10px;
-    right: -12px;
-    background: red;
-    color: white;
-    border-radius: 50%;
-    min-width: 20px;
-    height: 20px;
-    font-size: 12px;
-    text-align: center;
-    padding: 3px;
-    display: none;
-}
+        .notification-link {
+            position: relative;
+            font-size: 24px;
+            margin: 0 0 0 15px;
+            text-decoration: none;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -10px;
+            right: -12px;
+            background: red;
+            color: white;
+            border-radius: 50%;
+            min-width: 20px;
+            height: 20px;
+            font-size: 12px;
+            text-align: center;
+            padding: 3px;
+            display: none;
+        }
     </style>
 </head>
 
@@ -94,13 +95,14 @@
 <div class="container">
 
     <h1>
-    SkillSwap Dashboard
+        SkillSwap Dashboard
 
-    <a href="connections.html" class="notification-link">
-        🔔
-        <span id="unreadCount" class="notification-badge">0</span>
-    </a>
-</h1>
+        <a href="connections.html" class="notification-link">
+            🔔
+            <span id="unreadCount" class="notification-badge">0</span>
+        </a>
+    </h1>
+
     <p class="welcome" id="welcomeMessage">
         Welcome to SkillSwap!
     </p>
@@ -134,20 +136,28 @@
         </div>
 
     </div>
-<button onclick="logoutUser()">Logout</button>
+
+    <button onclick="logoutUser()">Logout</button>
+
     <a href="profile.html">Edit Profile</a>
     <a href="explore.html">Explore Skills</a>
     <a href="matches.html">Find Matches</a>
     <a href="requests.html">My Requests</a>
+
     <a href="requests.html" class="request-notification">
-    Connection Requests
-    <span id="pendingRequestBadge">0</span>
-</a>
+        Connection Requests
+        <span id="pendingRequestBadge">0</span>
+    </a>
+
     <a href="index.html">Home</a>
 
 </div>
 
 <script>
+
+// Render Backend URL
+const API_BASE_URL = "https://skillswap-backend-app.onrender.com";
+
 async function loadUnreadCount() {
 
     const loggedInUser = JSON.parse(
@@ -159,8 +169,9 @@ async function loadUnreadCount() {
     }
 
     try {
+
         const response = await fetch(
-            `http://localhost:8080/api/messages/unread-count?userId=${loggedInUser.id}`
+            `${API_BASE_URL}/api/messages/unread-count?userId=${loggedInUser.id}`
         );
 
         const count = await response.json();
@@ -171,18 +182,25 @@ async function loadUnreadCount() {
         badge.style.display = count > 0 ? "inline-block" : "none";
 
     } catch (error) {
+
         console.error("Unable to load unread count:", error);
+
     }
 }
+
+
 async function loadDashboard() {
+
     loadUnreadCount();
 
-setInterval(loadUnreadCount, 3000);
+    setInterval(loadUnreadCount, 3000);
 
     if (sessionStorage.getItem("isLoggedIn") !== "true") {
+
         alert("Please login first!");
         window.location.href = "login.html";
         return;
+
     }
 
     const loggedInUser = JSON.parse(
@@ -190,16 +208,18 @@ setInterval(loadUnreadCount, 3000);
     );
 
     if (!loggedInUser || !loggedInUser.id) {
+
         alert("Please login again!");
         window.location.href = "login.html";
         return;
+
     }
 
     try {
 
-        // Get user details from MySQL backend
+        // Get user details from backend
         const response = await fetch(
-            "http://localhost:8080/api/users"
+            `${API_BASE_URL}/api/users`
         );
 
         if (!response.ok) {
@@ -231,52 +251,59 @@ setInterval(loadUnreadCount, 3000);
         document.getElementById("learnSkills").innerText =
             user.learnSkills || "Not set";
 
-        // Get requests from MySQL backend
-const requestResponse = await fetch(
-    "http://localhost:8080/api/requests"
-);
 
-if (!requestResponse.ok) {
-    throw new Error("Unable to load requests");
-}
+        // Get requests from backend
+        const requestResponse = await fetch(
+            `${API_BASE_URL}/api/requests`
+        );
 
-const allRequests = await requestResponse.json();
+        if (!requestResponse.ok) {
+            throw new Error("Unable to load requests");
+        }
 
-const myRequests = allRequests.filter(request =>
-    Number(request.senderId) === Number(loggedInUser.id) ||
-    Number(request.receiverId) === Number(loggedInUser.id)
-);
+        const allRequests = await requestResponse.json();
 
-document.getElementById("totalRequests").innerText =
-    myRequests.length;
+        const myRequests = allRequests.filter(request =>
+            Number(request.senderId) === Number(loggedInUser.id) ||
+            Number(request.receiverId) === Number(loggedInUser.id)
+        );
 
-const pending = myRequests.filter(request =>
-    request.status === "PENDING"
-);
+        document.getElementById("totalRequests").innerText =
+            myRequests.length;
 
-document.getElementById("pendingRequests").innerText =
-    pending.length;
-// Pending requests received by logged-in user
-const receivedPending = allRequests.filter(request =>
-    Number(request.receiverId) === Number(loggedInUser.id) &&
-    request.status === "PENDING"
-);
+        const pending = myRequests.filter(request =>
+            request.status === "PENDING"
+        );
 
-const requestBadge = document.getElementById("pendingRequestBadge");
+        document.getElementById("pendingRequests").innerText =
+            pending.length;
 
-requestBadge.innerText = receivedPending.length;
 
-requestBadge.style.display =
-    receivedPending.length > 0 ? "inline-block" : "none";
+        // Pending requests received by logged-in user
+        const receivedPending = allRequests.filter(request =>
+            Number(request.receiverId) === Number(loggedInUser.id) &&
+            request.status === "PENDING"
+        );
+
+        const requestBadge = document.getElementById("pendingRequestBadge");
+
+        requestBadge.innerText = receivedPending.length;
+
+        requestBadge.style.display =
+            receivedPending.length > 0 ? "inline-block" : "none";
+
     } catch (error) {
 
         console.error(error);
+
         alert("Unable to load dashboard. Please check backend!");
 
     }
 }
 
+
 loadDashboard();
+
 
 async function logoutUser() {
 
@@ -289,7 +316,7 @@ async function logoutUser() {
         if (loggedInUser && loggedInUser.id) {
 
             const response = await fetch(
-                `http://localhost:8080/api/users/${loggedInUser.id}/online?online=false`,
+                `${API_BASE_URL}/api/users/${loggedInUser.id}/online?online=false`,
                 {
                     method: "PUT"
                 }
@@ -298,6 +325,7 @@ async function logoutUser() {
             if (!response.ok) {
                 throw new Error("Unable to update offline status");
             }
+
         }
 
         sessionStorage.removeItem("isLoggedIn");
@@ -316,6 +344,8 @@ async function logoutUser() {
 
     }
 }
+
 </script>
+
 </body>
 </html>

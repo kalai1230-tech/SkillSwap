@@ -97,13 +97,18 @@
             </p>
 
         </div>
-<a href="profile.html" class="back">
-    Edit Profile ✏️
-</a>
+
+        <a href="profile.html" class="back">
+            Edit Profile ✏️
+        </a>
+
         <a class="back" href="index.html">Back to Home</a>
 
     </div>
+
 <script>
+
+const API_BASE_URL = "https://skillswap-backend-app.onrender.com";
 
 async function loadUserProfile() {
 
@@ -120,7 +125,7 @@ async function loadUserProfile() {
     try {
 
         const response = await fetch(
-            "http://localhost:8080/api/users"
+            `${API_BASE_URL}/api/users`
         );
 
         if (!response.ok) {
@@ -129,24 +134,25 @@ async function loadUserProfile() {
 
         const users = await response.json();
 
-       const urlParams = new URLSearchParams(window.location.search);
+        const urlParams = new URLSearchParams(window.location.search);
 
-const targetUserId = urlParams.get("id") || loggedInUser.id;
+        const targetUserId = urlParams.get("id") || loggedInUser.id;
 
-const user = users.find(item =>
-    Number(item.id) === Number(targetUserId)
-);
-         if (!user) {
+        const user = users.find(item =>
+            Number(item.id) === Number(targetUserId)
+        );
+
+        if (!user) {
             alert("User profile not found!");
             return;
         }
+
         const profilePhoto = document.getElementById("profilePhoto");
 
-if (user.photo) {
-    profilePhoto.src = user.photo;
-    profilePhoto.style.display = "block";
-}
-
+        if (user.photo) {
+            profilePhoto.src = user.photo;
+            profilePhoto.style.display = "block";
+        }
 
         document.getElementById("userName").innerText =
             user.name || "Not set";
@@ -175,5 +181,6 @@ if (user.photo) {
 loadUserProfile();
 
 </script>
+
 </body>
 </html>

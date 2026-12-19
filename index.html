@@ -1,4 +1,4 @@
-                                           <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -33,10 +33,24 @@
             color: #635bff;
         }
 
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
         nav a {
             text-decoration: none;
             color: #333;
-            margin: 0 15px;
+            margin: 0 5px;
+            white-space: nowrap;
+            font-size: 14px;
+            transition: 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #635bff;
         }
 
         button {
@@ -47,6 +61,12 @@
             border-radius: 8px;
             cursor: pointer;
             font-weight: bold;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(99, 91, 255, 0.25);
         }
 
         .hero {
@@ -83,8 +103,7 @@
             text-align: center;
         }
 
-        .skills h2,
-        .about h2 {
+        .skills h2 {
             font-size: 35px;
             margin-bottom: 40px;
         }
@@ -92,24 +111,27 @@
         .skill-container {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 22px;
+            gap: 25px;
+            margin-top: 35px;
         }
 
         .skill-card {
             background: white;
-            padding: 35px 20px;
-            border-radius: 15px;
-            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
-            transition: 0.3s;
+            padding: 30px 20px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+            transition: 0.3s ease;
+            text-align: center;
         }
 
         .skill-card:hover {
-            transform: translateY(-8px);
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(99,91,255,0.15);
         }
 
         .skill-card h3 {
             color: #635bff;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
         }
 
         .skill-card p {
@@ -117,28 +139,124 @@
             line-height: 1.6;
         }
 
+        .skill-icon {
+            font-size: 42px;
+            margin-bottom: 18px;
+            display: inline-block;
+            transition: 0.3s ease;
+        }
+
+        .skill-card:hover .skill-icon {
+            transform: scale(1.2);
+        }
+
         .about {
             padding: 80px 8%;
             text-align: center;
-            background: #eef0ff;
+            background: #f5f6ff;
         }
 
-        .about p {
-            margin: 18px;
-            color: #555;
-            font-size: 17px;
+        .about h2 {
+            font-size: 32px;
+            color: #24243e;
+            margin-bottom: 12px;
         }
 
-        footer {
-            background: #172033;
+        .about-subtitle {
+            color: #777;
+            margin-bottom: 40px;
+            font-size: 16px;
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .step-card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+            transition: 0.3s ease;
+        }
+
+        .step-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(99,91,255,0.15);
+        }
+
+        .step-number {
+            width: 55px;
+            height: 55px;
+            line-height: 55px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: #635bff;
             color: white;
-            text-align: center;
-            padding: 35px;
+            font-size: 20px;
+            font-weight: bold;
         }
 
-        footer p {
-            margin-top: 10px;
-            color: #ccc;
+        .step-card h3 {
+            color: #635bff;
+            margin-bottom: 12px;
+        }
+
+        .step-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .footer {
+            background: #17172e;
+            color: white;
+            padding: 55px 8% 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 35px;
+        }
+
+        .footer-brand h2 {
+            color: #8b83ff;
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .footer-brand p {
+            color: #c5c5d5;
+            line-height: 1.8;
+        }
+
+        .footer-links h3 {
+            margin-bottom: 18px;
+            color: white;
+        }
+
+        .footer-links a {
+            display: block;
+            color: #c5c5d5;
+            text-decoration: none;
+            margin-bottom: 12px;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #8b83ff;
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #393952;
+            padding-top: 20px;
+            text-align: center;
+            color: #aaaabe;
+            line-height: 1.8;
         }
 
         @media (max-width: 768px) {
@@ -151,226 +269,30 @@
                 font-size: 38px;
             }
 
-            .skill-container {
+            .skill-container,
+            .steps-container {
                 grid-template-columns: repeat(2, 1fr);
             }
         }
 
-        @media (max-width: 480px) {
-            .skill-container {
+        @media (max-width: 600px) {
+            .footer-content {
                 grid-template-columns: 1fr;
             }
         }
-        nav {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: nowwrap;
-}
 
-nav a {
-    white-space: nowrap;
-    font-size: 14px;
-}
-nav a {
-    transition: 0.3s ease;
-}
-
-nav a:hover {
-    color: #635bff;
-}
-
-button {
-    transition: 0.3s ease;
-}
-
-button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(99, 91, 255, 0.25);
-}
-.skill-container {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 25px;
-    margin-top: 35px;
-}
-
-.skill-card {
-    background: white;
-    padding: 30px 20px;
-    border-radius: 16px;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.06);
-    transition: 0.3s ease;
-    text-align: center;
-}
-
-.skill-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 15px 35px rgba(99,91,255,0.15);
-}
-
-.skill-card h3 {
-    color: #635bff;
-    margin-bottom: 12px;
-}
-
-.skill-card p {
-    color: #666;
-    line-height: 1.6;
-}
-
-@media (max-width: 768px) {
-    .skill-container {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 480px) {
-    .skill-container {
-        grid-template-columns: 1fr;
-    }
-}
-.skill-icon {
-    font-size: 42px;
-    margin-bottom: 18px;
-    display: inline-block;
-    transition: 0.3s ease;
-}
-
-.skill-card:hover .skill-icon {
-    transform: scale(1.2);
-}
-.about {
-    padding: 80px 8%;
-    text-align: center;
-    background: #f5f6ff;
-}
-
-.about h2 {
-    font-size: 32px;
-    color: #24243e;
-    margin-bottom: 12px;
-}
-
-.about-subtitle {
-    color: #777;
-    margin-bottom: 40px;
-    font-size: 16px;
-}
-
-.steps-container {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 22px;
-}
-
-.step-card {
-    background: white;
-    padding: 30px 20px;
-    border-radius: 16px;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.05);
-    transition: 0.3s ease;
-}
-
-.step-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 12px 30px rgba(99,91,255,0.15);
-}
-
-.step-number {
-    width: 55px;
-    height: 55px;
-    line-height: 55px;
-    margin: 0 auto 20px;
-    border-radius: 50%;
-    background: #635bff;
-    color: white;
-    font-size: 20px;
-    font-weight: bold;
-}
-
-.step-card h3 {
-    color: #635bff;
-    margin-bottom: 12px;
-}
-
-.step-card p {
-    color: #666;
-    line-height: 1.6;
-}
-
-@media (max-width: 768px) {
-    .steps-container {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 480px) {
-    .steps-container {
-        grid-template-columns: 1fr;
-    }
-}
-.footer {
-    background: #17172e;
-    color: white;
-    padding: 55px 8% 20px;
-}
-
-.footer-content {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: 40px;
-    padding-bottom: 35px;
-}
-
-.footer-brand h2 {
-    color: #8b83ff;
-    font-size: 30px;
-    margin-bottom: 15px;
-}
-
-.footer-brand p {
-    color: #c5c5d5;
-    line-height: 1.8;
-}
-
-.footer-links h3 {
-    margin-bottom: 18px;
-    color: white;
-}
-
-.footer-links a {
-    display: block;
-    color: #c5c5d5;
-    text-decoration: none;
-    margin-bottom: 12px;
-    transition: 0.3s;
-}
-
-.footer-links a:hover {
-    color: #8b83ff;
-    padding-left: 5px;
-}
-
-.footer-bottom {
-    border-top: 1px solid #393952;
-    padding-top: 20px;
-    text-align: center;
-    color: #aaaabe;
-    line-height: 1.8;
-}
-
-@media (max-width: 600px) {
-    .footer-content {
-        grid-template-columns: 1fr;
-    }
-}
+        @media (max-width: 480px) {
+            .skill-container,
+            .steps-container {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 
 <body>
 
-    <header>
+<header>
     <div class="logo">SkillSwap.</div>
 
     <nav>
@@ -389,55 +311,60 @@ button:hover {
     </a>
 </header>
 
-    <section class="hero" id="home">
-        <h1>Learn. <span>Teach.</span> Grow.</h1>
+<section class="hero" id="home">
 
-        <p>
-            Share what you know. Discover what you don't.<br>
-            Connect with learners around the world.
-        </p>
+    <h1>Learn. <span>Teach.</span> Grow.</h1>
+
+    <p>
+        Share what you know. Discover what you don't.<br>
+        Connect with learners around the world.
+    </p>
 
     <a href="#skills">
-    <button>Explore Skills</button>
-</a>
+        <button>Explore Skills</button>
+    </a>
 
-<a href="register.html">
-    <button class="secondary">Join Now</button>
-</a>
+    <a href="register.html">
+        <button class="secondary">Join Now</button>
+    </a>
 
-    <section class="skills" id="skills">
-        <h2>Explore Popular Skills</h2>
+</section>
 
-        <div class="skill-container">
+<section class="skills" id="skills">
 
-            <div class="skill-card">
-                <div class="skill-icon">💻</div>
-                <h3>Programming</h3>
-                <p>Learn Java, Python and Web Development.</p>
-            </div>
+    <h2>Explore Popular Skills</h2>
 
-            <div class="skill-card">
-                <div class="skill-icon">🗣️</div>
-                <h3>English Speaking</h3>
-                <p>Improve your communication skills.</p>
-            </div>
+    <div class="skill-container">
 
-            <div class="skill-card">
-                <div class="skill-icon">🎨</div>
-                <h3>Graphic Design</h3>
-                <p>Learn creative design and editing.</p>
-            </div>
-
-            <div class="skill-card">
-                <div class="skill-icon">📸</div>
-                <h3>Photography</h3>
-                <p>Discover photography techniques.</p>
-            </div>
-
+        <div class="skill-card">
+            <div class="skill-icon">💻</div>
+            <h3>Programming</h3>
+            <p>Learn Java, Python and Web Development.</p>
         </div>
-    </section>
 
-    <section class="about" id="about">
+        <div class="skill-card">
+            <div class="skill-icon">🗣️</div>
+            <h3>English Speaking</h3>
+            <p>Improve your communication skills.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">🎨</div>
+            <h3>Graphic Design</h3>
+            <p>Learn creative design and editing.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">📸</div>
+            <h3>Photography</h3>
+            <p>Discover photography techniques.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="about" id="about">
 
     <h2>How SkillSwap Works</h2>
 
@@ -474,6 +401,7 @@ button:hover {
     </div>
 
 </section>
+
 <footer class="footer">
 
     <div class="footer-content">
@@ -510,4 +438,4 @@ button:hover {
 </footer>
 
 </body>
-</html>                                                             
+</html>

@@ -1,163 +1,312 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SkillSwap - My Profile</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillSwap - My Profile</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
 
-        body {
-            background: #f5f6ff;
-            padding: 40px 15px;
-        }
+body {
+    background: #f5f6ff;
+    color: #252545;
+    min-height: 100vh;
+}
 
-        .profile-container {
-            max-width: 600px;
-            margin: auto;
-            background: white;
-            padding: 35px;
-            border-radius: 18px;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.07);
-        }
+.navbar {
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+}
 
-        h1 {
-            color: #635bff;
-            text-align: center;
-            margin-bottom: 10px;
-        }
+.logo {
+    color: #635bff;
+    font-size: 25px;
+    font-weight: bold;
+}
 
-        .subtitle {
-            text-align: center;
-            color: #777;
-            margin-bottom: 30px;
-        }
+.navbar a {
+    text-decoration: none;
+    color: #635bff;
+    font-weight: bold;
+}
 
-        label {
-            display: block;
-            margin: 18px 0 8px;
-            font-weight: bold;
-        }
+.container {
+    max-width: 950px;
+    margin: 35px auto;
+    padding: 0 15px;
+}
 
-        input, textarea, select {
-            width: 100%;
-            padding: 13px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            outline: none;
-        }
+.header {
+    background: linear-gradient(135deg, #635bff, #928cff);
+    color: white;
+    padding: 35px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+}
 
-        textarea {
-            resize: vertical;
-            min-height: 90px;
-        }
+.header h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
 
-        button {
-            width: 100%;
-            margin-top: 20px;
-            padding: 14px;
-            background: #635bff;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 16px;
-        }
+.header p {
+    opacity: 0.9;
+    line-height: 1.6;
+}
 
-        button:disabled {
-            background: #999;
-            cursor: not-allowed;
-        }
+.profile-card, .password-card {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+    margin-bottom: 25px;
+}
 
-        .remove-btn {
-            background: #e53935;
-            margin-top: 10px;
-        }
+.section-title {
+    color: #635bff;
+    font-size: 21px;
+    margin-bottom: 22px;
+}
 
-        .back {
-            display: block;
-            text-align: center;
-            margin-top: 20px;
-            color: #635bff;
-            text-decoration: none;
-        }
+.photo-section {
+    text-align: center;
+    padding: 10px 0 25px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 20px;
+}
 
-        #photoPreview {
-            width: 120px;
-            height: 120px;
-            display: none;
-            border-radius: 50%;
-            object-fit: cover;
-            margin: 15px auto;
-            border: 3px solid #635bff;
-        }
+#photoPreview {
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: none;
+    margin: 15px auto;
+    border: 4px solid #635bff;
+}
 
-        #removePhotoBtn {
-            display: none;
-        }
-    </style>
+.photo-placeholder {
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    background: #eeedff;
+    color: #635bff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    font-weight: bold;
+    margin: 15px auto;
+}
+
+.photo-section p {
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    outline: none;
+    font-size: 14px;
+    background: #fff;
+    transition: 0.2s;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: #635bff;
+    box-shadow: 0 0 0 3px rgba(99,91,255,0.1);
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 20px 0 9px;
+    color: #333;
+    font-size: 14px;
+}
+
+.file-input {
+    max-width: 300px;
+    margin: auto;
+}
+
+button {
+    border: none;
+    border-radius: 10px;
+    padding: 14px 20px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.primary-btn {
+    background: #635bff;
+    color: white;
+    width: 100%;
+    margin-top: 25px;
+}
+
+.primary-btn:hover {
+    background: #5148e5;
+}
+
+.remove-btn {
+    background: #fff0f0;
+    color: #e53935;
+    padding: 10px 18px;
+    margin-top: 5px;
+}
+
+.remove-btn:hover {
+    background: #ffe0e0;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.divider {
+    border: none;
+    border-top: 1px solid #eee;
+    margin: 25px 0;
+}
+
+.password-card p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin: 25px 0;
+    color: #635bff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+@media(max-width:600px) {
+    .navbar {
+        padding: 16px 5%;
+    }
+
+    .container {
+        margin-top: 20px;
+    }
+
+    .header {
+        padding: 25px;
+    }
+
+    .header h1 {
+        font-size: 25px;
+    }
+
+    .profile-card, .password-card {
+        padding: 22px 17px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-<div class="profile-container">
+<nav class="navbar">
+    <div class="logo">SkillSwap.</div>
+    <a href="dashboard.html">Dashboard</a>
+</nav>
 
-    <h1>SkillSwap.</h1>
-    <p class="subtitle">Create Your Skill Profile</p>
+<div class="container">
 
-    <form id="profileForm">
+    <div class="header">
+        <h1>My Profile</h1>
+        <p>Build your profile, share your skills and connect with learners.</p>
+    </div>
 
-        <label>Profile Photo</label>
+    <div class="profile-card">
 
-        <input type="file" id="photoInput" accept="image/*">
+        <h2 class="section-title">Personal Information</h2>
 
-        <img id="photoPreview" alt="Profile Photo Preview">
+        <form id="profileForm">
 
-        <button type="button" class="remove-btn" id="removePhotoBtn">
-            Remove Photo
-        </button>
+            <div class="photo-section">
 
-        <label>Full Name</label>
-        <input type="text" id="fullName"
-               placeholder="Enter your name" required>
+                <div class="photo-placeholder" id="photoPlaceholder">U</div>
 
-        <label>About Me</label>
-        <textarea id="aboutMe"
-                  placeholder="Tell us about yourself"></textarea>
+                <img id="photoPreview" alt="Profile Photo">
 
-        <label>Skills I Can Teach</label>
-        <input type="text" id="teachSkills"
-               placeholder="Example: Java, Python, English">
+                <p>Upload a profile photo (Maximum 1 MB)</p>
 
-        <label>Skills I Want to Learn</label>
-        <input type="text" id="learnSkills"
-               placeholder="Example: React, UI Design">
+                <input type="file" id="photoInput"
+                       class="file-input" accept="image/*">
 
-        <label>Experience Level</label>
-        <select id="experienceLevel" required>
-            <option value="">Select your level</option>
-            <option>Beginner</option>
-            <option>Intermediate</option>
-            <option>Advanced</option>
-        </select>
+                <button type="button" class="remove-btn"
+                        id="removePhotoBtn" style="display:none;">
+                    Remove Photo
+                </button>
 
-        <button type="submit" id="saveBtn">Save Profile</button>
+            </div>
 
-    </form>
+            <label>Full Name</label>
+            <input type="text" id="fullName"
+                   placeholder="Enter your full name" required>
 
-    <hr style="margin: 30px 0; border: 1px solid #eee;">
+            <label>About Me</label>
+            <textarea id="aboutMe"
+                      placeholder="Tell us about yourself" required></textarea>
 
-    <h2 style="text-align:center; color:#635bff;">
-        Change Password
-    </h2>
+            <label>Skills I Can Teach</label>
+            <input type="text" id="teachSkills"
+                   placeholder="Example: Java, Python" required>
 
-    <div style="margin-top:20px;">
+            <label>Skills I Want to Learn</label>
+            <input type="text" id="learnSkills"
+                   placeholder="Example: React, UI Design" required>
+
+            <label>Experience Level</label>
+            <select id="experienceLevel" required>
+                <option value="">Select your level</option>
+                <option>Beginner</option>
+                <option>Intermediate</option>
+                <option>Advanced</option>
+            </select>
+
+            <button type="submit" class="primary-btn" id="saveBtn">
+                Save Profile
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="password-card">
+
+        <h2 class="section-title">Security Settings</h2>
+
+        <p>Update your account password to keep your account secure.</p>
 
         <label>Current Password</label>
         <input type="password" id="currentPassword"
@@ -171,18 +320,20 @@
         <input type="password" id="confirmPassword"
                placeholder="Confirm new password">
 
-        <button type="button" id="changePasswordBtn">
+        <button type="button" class="primary-btn"
+                id="changePasswordBtn">
             Change Password
         </button>
 
     </div>
 
-    <a class="back" href="index.html">Back to Home</a>
+    <a href="dashboard.html" class="back-link">
+        ← Back to Dashboard
+    </a>
 
 </div>
 
 <script>
-
 const API_BASE_URL = "https://skillswap-backend-app.onrender.com";
 
 let selectedPhoto = "";
@@ -190,6 +341,7 @@ let selectedPhoto = "";
 const profileForm = document.getElementById("profileForm");
 const photoInput = document.getElementById("photoInput");
 const photoPreview = document.getElementById("photoPreview");
+const photoPlaceholder = document.getElementById("photoPlaceholder");
 const removePhotoBtn = document.getElementById("removePhotoBtn");
 const saveBtn = document.getElementById("saveBtn");
 
@@ -198,10 +350,8 @@ const registeredUser = JSON.parse(
 );
 
 if (!registeredUser) {
-
     alert("Please login first!");
     window.location.href = "login.html";
-
 } else {
 
     const profileKey = "skillSwapProfile_" + registeredUser.id;
@@ -214,7 +364,6 @@ if (!registeredUser) {
         savedProfile?.fullName || registeredUser.name || "";
 
     if (savedProfile) {
-
         document.getElementById("aboutMe").value =
             savedProfile.aboutMe || "";
 
@@ -226,18 +375,27 @@ if (!registeredUser) {
 
         document.getElementById("experienceLevel").value =
             savedProfile.experienceLevel || "";
-
     }
 
-    // Load saved profile photo
+    function showPhoto(photo) {
+        if (photo) {
+            photoPreview.src = photo;
+            photoPreview.style.display = "block";
+            photoPlaceholder.style.display = "none";
+            removePhotoBtn.style.display = "inline-block";
+        } else {
+            photoPreview.src = "";
+            photoPreview.style.display = "none";
+            photoPlaceholder.style.display = "flex";
+            photoPlaceholder.innerText =
+                (document.getElementById("fullName").value.trim()[0] || "U").toUpperCase();
+            removePhotoBtn.style.display = "none";
+        }
+    }
 
     async function loadProfilePhoto() {
-
         try {
-
-            const response = await fetch(
-                `${API_BASE_URL}/api/users`
-            );
+            const response = await fetch(`${API_BASE_URL}/api/users`);
 
             if (!response.ok) {
                 throw new Error("Unable to load profile");
@@ -252,42 +410,19 @@ if (!registeredUser) {
             if (user && user.photo) {
                 selectedPhoto = user.photo;
                 showPhoto(selectedPhoto);
+            } else {
+                showPhoto("");
             }
 
         } catch (error) {
-
             console.error(error);
-
+            showPhoto("");
         }
-
     }
 
     loadProfilePhoto();
 
-    // Display photo
-
-    function showPhoto(photo) {
-
-        if (photo) {
-
-            photoPreview.src = photo;
-            photoPreview.style.display = "block";
-            removePhotoBtn.style.display = "block";
-
-        } else {
-
-            photoPreview.src = "";
-            photoPreview.style.display = "none";
-            removePhotoBtn.style.display = "none";
-
-        }
-
-    }
-
-    // Upload and preview new photo
-
     photoInput.addEventListener("change", function() {
-
         const file = this.files[0];
 
         if (!file) return;
@@ -307,37 +442,30 @@ if (!registeredUser) {
         const reader = new FileReader();
 
         reader.onload = function(event) {
-
             selectedPhoto = event.target.result;
             showPhoto(selectedPhoto);
-
         };
 
         reader.readAsDataURL(file);
-
     });
 
-    // Remove photo
-
     removePhotoBtn.addEventListener("click", function() {
-
-        const confirmRemove = confirm(
-            "Are you sure you want to remove your profile photo?"
-        );
-
-        if (confirmRemove) {
-
+        if (confirm("Are you sure you want to remove your profile photo?")) {
             selectedPhoto = "";
             photoInput.value = "";
             showPhoto("");
-
         }
-
     });
 
-    // Change Password
+    document.getElementById("fullName").addEventListener("input", function() {
+        if (!selectedPhoto) {
+            photoPlaceholder.innerText =
+                (this.value.trim()[0] || "U").toUpperCase();
+        }
+    });
 
-    const changePasswordBtn = document.getElementById("changePasswordBtn");
+    const changePasswordBtn =
+        document.getElementById("changePasswordBtn");
 
     changePasswordBtn.addEventListener("click", async function() {
 
@@ -369,7 +497,6 @@ if (!registeredUser) {
         changePasswordBtn.innerText = "Updating...";
 
         try {
-
             const response = await fetch(
                 `${API_BASE_URL}/api/users/${registeredUser.id}/change-password`,
                 {
@@ -395,23 +522,15 @@ if (!registeredUser) {
             }
 
         } catch (error) {
-
             alert("Password update failed!");
             console.error(error);
-
         } finally {
-
             changePasswordBtn.disabled = false;
             changePasswordBtn.innerText = "Change Password";
-
         }
-
     });
 
-    // Save profile
-
     profileForm.addEventListener("submit", async function(event) {
-
         event.preventDefault();
 
         const name = document.getElementById("fullName").value.trim();
@@ -429,18 +548,15 @@ if (!registeredUser) {
         saveBtn.innerText = "Saving...";
 
         const profile = {
-
             name: name,
             aboutMe: about,
             teachSkills: teach,
             learnSkills: learn,
             experienceLevel: experience,
             photo: selectedPhoto
-
         };
 
         try {
-
             const response = await fetch(
                 `${API_BASE_URL}/api/users/${registeredUser.id}`,
                 {
@@ -459,14 +575,12 @@ if (!registeredUser) {
             localStorage.setItem(
                 profileKey,
                 JSON.stringify({
-
                     userId: registeredUser.id,
                     fullName: profile.name,
                     aboutMe: profile.aboutMe,
                     teachSkills: profile.teachSkills,
                     learnSkills: profile.learnSkills,
                     experienceLevel: profile.experienceLevel
-
                 })
             );
 
@@ -480,21 +594,14 @@ if (!registeredUser) {
             alert("Profile saved successfully!");
 
         } catch (error) {
-
             console.error(error);
             alert("Profile save failed! Please check backend connection.");
-
         } finally {
-
             saveBtn.disabled = false;
             saveBtn.innerText = "Save Profile";
-
         }
-
     });
-
 }
-
 </script>
 
 </body>

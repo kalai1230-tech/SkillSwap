@@ -150,7 +150,7 @@ loginForm.addEventListener("submit", async function(event) {
         );
 
         const result = await response.json();
-
+console.log("API RESPONSE:", result);
         if (!response.ok) {
             throw new Error(
                 result.message || "Invalid email or password"

@@ -1,162 +1,502 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SkillSwap - Dashboard</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillSwap | Dashboard</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
 
-        body {
-            margin: 0;
-            padding: 30px 15px;
-            background: #f5f6ff;
-        }
+body {
+    background: #f5f6ff;
+    color: #20213a;
+    min-height: 100vh;
+}
 
-        .container {
-            max-width: 900px;
-            margin: auto;
-        }
+/* NAVBAR */
 
-        h1 {
-            color: #635bff;
-        }
+.navbar {
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
 
-        .welcome {
-            color: #666;
-            margin-bottom: 25px;
-        }
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: #635bff;
+}
 
-        .dashboard-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-        }
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
 
-        .card {
-            background: white;
-            padding: 25px;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-        }
+.nav-right a {
+    text-decoration: none;
+    color: #555;
+    font-weight: 600;
+    font-size: 14px;
+}
 
-        .card h3 {
-            color: #635bff;
-        }
+.nav-right a:hover {
+    color: #635bff;
+}
 
-        .card p {
-            color: #555;
-            line-height: 1.6;
-        }
+.notification-link {
+    position: relative;
+    font-size: 23px !important;
+}
 
-        .number {
-            font-size: 32px;
-            font-weight: bold;
-            color: #635bff;
-        }
+.notification-badge {
+    position: absolute;
+    top: -10px;
+    right: -12px;
+    background: #ff4d6d;
+    color: white;
+    border-radius: 50%;
+    min-width: 19px;
+    height: 19px;
+    font-size: 11px;
+    display: none;
+    text-align: center;
+    padding: 2px;
+}
 
-        a {
-            display: inline-block;
-            margin: 20px 15px 0 0;
-            color: #635bff;
-            text-decoration: none;
-        }
+/* MAIN */
 
-        .notification-link {
-            position: relative;
-            font-size: 24px;
-            margin: 0 0 0 15px;
-            text-decoration: none;
-        }
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 35px 20px;
+}
 
-        .notification-badge {
-            position: absolute;
-            top: -10px;
-            right: -12px;
-            background: red;
-            color: white;
-            border-radius: 50%;
-            min-width: 20px;
-            height: 20px;
-            font-size: 12px;
-            text-align: center;
-            padding: 3px;
-            display: none;
-        }
-    </style>
+/* HERO */
+
+.hero {
+    background: linear-gradient(120deg, #635bff, #8b5cf6, #a855f7);
+    padding: 42px;
+    border-radius: 24px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 12px 30px rgba(99,91,255,0.2);
+}
+
+.hero h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #eeecff;
+    line-height: 1.7;
+}
+
+.hero-tag {
+    background: rgba(255,255,255,0.18);
+    padding: 13px 18px;
+    border-radius: 30px;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+/* SECTION TITLE */
+
+.section-title {
+    margin: 35px 0 18px;
+    font-size: 21px;
+    font-weight: 750;
+}
+
+/* STATS */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+    transition: 0.3s;
+    border: 1px solid #eeeefe;
+}
+
+.stat-card:hover,
+.info-card:hover,
+.action-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(99,91,255,0.10);
+}
+
+.stat-icon {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.stat-card p {
+    color: #777;
+    font-size: 14px;
+}
+
+.stat-card h2 {
+    color: #635bff;
+    font-size: 32px;
+    margin-top: 8px;
+}
+
+/* PROFILE AND SKILLS */
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.info-card {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    border: 1px solid #eeeefe;
+    transition: 0.3s;
+}
+
+.info-icon {
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.info-card h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+    color: #635bff;
+}
+
+.info-card p {
+    color: #666;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* QUICK ACTIONS */
+
+.action-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.action-card {
+    background: white;
+    padding: 24px 15px;
+    border-radius: 17px;
+    text-align: center;
+    text-decoration: none;
+    color: #333;
+    border: 1px solid #eeeefe;
+    transition: 0.3s;
+}
+
+.action-card span {
+    font-size: 30px;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.action-card h3 {
+    font-size: 15px;
+}
+
+.action-card p {
+    font-size: 12px;
+    color: #888;
+    margin-top: 7px;
+}
+
+/* LOGOUT */
+
+.logout-section {
+    margin-top: 35px;
+    text-align: center;
+}
+
+.logout-btn {
+    background: #fff0f2;
+    color: #e63950;
+    border: none;
+    padding: 13px 35px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background: #e63950;
+    color: white;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #999;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 800px) {
+    .stats-grid,
+    .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .action-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nav-right {
+        gap: 12px;
+    }
+}
+
+@media(max-width: 550px) {
+    .navbar {
+        padding: 16px 5%;
+    }
+
+    .nav-right a:not(.notification-link) {
+        display: none;
+    }
+
+    .hero {
+        padding: 28px 22px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .hero-tag {
+        white-space: normal;
+    }
+
+    .stats-grid,
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 25px 15px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-<div class="container">
+<nav class="navbar">
 
-    <h1>
-        SkillSwap Dashboard
+    <div class="logo">SkillSwap.</div>
+
+    <div class="nav-right">
+
+        <a href="index.html">Home</a>
+        <a href="profile.html">Profile</a>
 
         <a href="connections.html" class="notification-link">
             🔔
             <span id="unreadCount" class="notification-badge">0</span>
         </a>
-    </h1>
-
-    <p class="welcome" id="welcomeMessage">
-        Welcome to SkillSwap!
-    </p>
-
-    <div class="dashboard-grid">
-
-        <div class="card">
-            <h3>My Profile</h3>
-            <p id="userName">Name</p>
-            <p id="experience">Experience</p>
-        </div>
-
-        <div class="card">
-            <h3>Skills I Can Teach</h3>
-            <p id="teachSkills">Not added</p>
-        </div>
-
-        <div class="card">
-            <h3>Skills I Want to Learn</h3>
-            <p id="learnSkills">Not added</p>
-        </div>
-
-        <div class="card">
-            <h3>Total Requests</h3>
-            <p class="number" id="totalRequests">0</p>
-        </div>
-
-        <div class="card">
-            <h3>Pending Requests</h3>
-            <p class="number" id="pendingRequests">0</p>
-        </div>
 
     </div>
 
-    <button onclick="logoutUser()">Logout</button>
+</nav>
 
-    <a href="profile.html">Edit Profile</a>
-    <a href="explore.html">Explore Skills</a>
-    <a href="matches.html">Find Matches</a>
-    <a href="requests.html">My Requests</a>
 
-    <a href="requests.html" class="request-notification">
-        Connection Requests
-        <span id="pendingRequestBadge">0</span>
-    </a>
+<main class="container">
 
-    <a href="index.html">Home</a>
+    <!-- HERO -->
 
-</div>
+    <section class="hero">
+
+        <div>
+            <h1 id="welcomeMessage">Welcome to SkillSwap!</h1>
+
+            <p>
+                Learn something new. Share your knowledge.
+                Connect with people and grow together.
+            </p>
+        </div>
+
+        <div class="hero-tag">
+            ✨ Learn. Teach. Grow.
+        </div>
+
+    </section>
+
+
+    <!-- STATISTICS -->
+
+    <h2 class="section-title">Your Activity</h2>
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon">📨</div>
+            <p>Total Requests</p>
+            <h2 id="totalRequests">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">⏳</div>
+            <p>Pending Requests</p>
+            <h2 id="pendingRequests">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🔔</div>
+            <p>Received Requests</p>
+            <h2 id="receivedRequests">0</h2>
+        </div>
+
+    </section>
+
+
+    <!-- PROFILE -->
+
+    <h2 class="section-title">Your Profile & Skills</h2>
+
+    <section class="info-grid">
+
+        <div class="info-card">
+            <div class="info-icon">👤</div>
+            <h3>My Profile</h3>
+            <p id="userName">Loading...</p>
+            <p id="experience">Experience</p>
+        </div>
+
+        <div class="info-card">
+            <div class="info-icon">🎯</div>
+            <h3>Skills I Can Teach</h3>
+            <p id="teachSkills">Loading...</p>
+        </div>
+
+        <div class="info-card">
+            <div class="info-icon">📚</div>
+            <h3>Skills I Want to Learn</h3>
+            <p id="learnSkills">Loading...</p>
+        </div>
+
+    </section>
+
+
+    <!-- QUICK ACTIONS -->
+
+    <h2 class="section-title">Quick Actions</h2>
+
+    <section class="action-grid">
+
+        <a href="profile.html" class="action-card">
+            <span>👤</span>
+            <h3>Edit Profile</h3>
+            <p>Update your details</p>
+        </a>
+
+        <a href="explore.html" class="action-card">
+            <span>🔍</span>
+            <h3>Explore Skills</h3>
+            <p>Discover new people</p>
+        </a>
+
+        <a href="matches.html" class="action-card">
+            <span>🤝</span>
+            <h3>Find Matches</h3>
+            <p>Find learning partners</p>
+        </a>
+
+        <a href="requests.html" class="action-card">
+            <span>📩</span>
+            <h3>My Requests</h3>
+            <p>Manage requests</p>
+        </a>
+
+        <a href="connections.html" class="action-card">
+            <span>🌐</span>
+            <h3>Connections</h3>
+            <p>View your connections</p>
+        </a>
+
+        <a href="chat.html" class="action-card">
+            <span>💬</span>
+            <h3>Messages</h3>
+            <p>Chat with learners</p>
+        </a>
+
+        <a href="requests.html" class="action-card">
+            <span>🔔</span>
+            <h3>Connection Requests</h3>
+            <p>
+                Received:
+                <strong id="pendingRequestBadge">0</strong>
+            </p>
+        </a>
+
+        <a href="index.html" class="action-card">
+            <span>🏠</span>
+            <h3>Home</h3>
+            <p>Back to homepage</p>
+        </a>
+
+    </section>
+
+
+    <!-- LOGOUT -->
+
+    <div class="logout-section">
+
+        <button class="logout-btn" onclick="logoutUser()">
+            Logout
+        </button>
+
+    </div>
+
+</main>
+
+
+<footer>
+    © 2026 SkillSwap. Learn. Teach. Grow.
+</footer>
+
 
 <script>
 
-// Render Backend URL
-const API_BASE_URL = "https://skillswap-backend-app.onrender.com";
+const API_BASE_URL =
+    "https://skillswap-backend-app.onrender.com";
+
 
 async function loadUnreadCount() {
 
@@ -174,31 +514,34 @@ async function loadUnreadCount() {
             `${API_BASE_URL}/api/messages/unread-count?userId=${loggedInUser.id}`
         );
 
+        if (!response.ok) return;
+
         const count = await response.json();
 
         const badge = document.getElementById("unreadCount");
 
         badge.innerText = count;
-        badge.style.display = count > 0 ? "inline-block" : "none";
+
+        badge.style.display =
+            count > 0 ? "inline-block" : "none";
 
     } catch (error) {
 
         console.error("Unable to load unread count:", error);
 
     }
+
 }
 
 
 async function loadDashboard() {
 
-    loadUnreadCount();
-
-    setInterval(loadUnreadCount, 3000);
-
     if (sessionStorage.getItem("isLoggedIn") !== "true") {
 
         alert("Please login first!");
+
         window.location.href = "login.html";
+
         return;
 
     }
@@ -210,14 +553,21 @@ async function loadDashboard() {
     if (!loggedInUser || !loggedInUser.id) {
 
         alert("Please login again!");
+
         window.location.href = "login.html";
+
         return;
 
     }
 
+    loadUnreadCount();
+
+    setInterval(loadUnreadCount, 3000);
+
     try {
 
-        // Get user details from backend
+        // LOAD USER DETAILS
+
         const response = await fetch(
             `${API_BASE_URL}/api/users`
         );
@@ -228,8 +578,8 @@ async function loadDashboard() {
 
         const users = await response.json();
 
-        const user = users.find(
-            item => item.id === loggedInUser.id
+        const user = users.find(item =>
+            Number(item.id) === Number(loggedInUser.id)
         );
 
         if (!user) {
@@ -240,19 +590,20 @@ async function loadDashboard() {
             "Welcome, " + user.name + "!";
 
         document.getElementById("userName").innerText =
-            user.name || "";
+            user.name || "Not set";
 
         document.getElementById("experience").innerText =
             "Level: " + (user.experienceLevel || "Not set");
 
         document.getElementById("teachSkills").innerText =
-            user.teachSkills || "Not set";
+            user.teachSkills || "Not added";
 
         document.getElementById("learnSkills").innerText =
-            user.learnSkills || "Not set";
+            user.learnSkills || "Not added";
 
 
-        // Get requests from backend
+        // LOAD REQUESTS
+
         const requestResponse = await fetch(
             `${API_BASE_URL}/api/requests`
         );
@@ -279,18 +630,20 @@ async function loadDashboard() {
             pending.length;
 
 
-        // Pending requests received by logged-in user
+        // RECEIVED REQUESTS
+
         const receivedPending = allRequests.filter(request =>
             Number(request.receiverId) === Number(loggedInUser.id) &&
             request.status === "PENDING"
         );
 
-        const requestBadge = document.getElementById("pendingRequestBadge");
+        document.getElementById("receivedRequests").innerText =
+            receivedPending.length;
+
+        const requestBadge =
+            document.getElementById("pendingRequestBadge");
 
         requestBadge.innerText = receivedPending.length;
-
-        requestBadge.style.display =
-            receivedPending.length > 0 ? "inline-block" : "none";
 
     } catch (error) {
 
@@ -299,6 +652,7 @@ async function loadDashboard() {
         alert("Unable to load dashboard. Please check backend!");
 
     }
+
 }
 
 
@@ -315,34 +669,29 @@ async function logoutUser() {
 
         if (loggedInUser && loggedInUser.id) {
 
-            const response = await fetch(
+            await fetch(
                 `${API_BASE_URL}/api/users/${loggedInUser.id}/online?online=false`,
                 {
                     method: "PUT"
                 }
             );
 
-            if (!response.ok) {
-                throw new Error("Unable to update offline status");
-            }
-
         }
-
-        sessionStorage.removeItem("isLoggedIn");
-
-        localStorage.removeItem("skillSwapUser");
-
-        alert("Logged out successfully!");
-
-        window.location.href = "login.html";
 
     } catch (error) {
 
-        console.error(error);
-
-        alert("Logout failed. Please try again.");
+        console.error("Unable to update offline status:", error);
 
     }
+
+    sessionStorage.removeItem("isLoggedIn");
+
+    localStorage.removeItem("skillSwapUser");
+
+    alert("Logged out successfully!");
+
+    window.location.href = "login.html";
+
 }
 
 </script>

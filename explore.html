@@ -43,7 +43,6 @@ body::before {
     top: -180px;
     left: -180px;
     z-index: -1;
-    pointer-events: none;
 }
 
 body::after {
@@ -57,7 +56,6 @@ body::after {
     bottom: -180px;
     right: -150px;
     z-index: -1;
-    pointer-events: none;
 }
 
 /* NAVBAR */
@@ -370,25 +368,11 @@ body::after {
     margin-top: 5px;
 }
 
-.skill-card:nth-child(1) {
-    background: linear-gradient(145deg,#251b4d,#151b30);
-}
-
-.skill-card:nth-child(2) {
-    background: linear-gradient(145deg,#48203e,#151b30);
-}
-
-.skill-card:nth-child(3) {
-    background: linear-gradient(145deg,#173b51,#151b30);
-}
-
-.skill-card:nth-child(4) {
-    background: linear-gradient(145deg,#49321b,#151b30);
-}
-
-.skill-card:nth-child(5) {
-    background: linear-gradient(145deg,#183c37,#151b30);
-}
+.skill-card:nth-child(1) {background: linear-gradient(145deg,#251b4d,#151b30);}
+.skill-card:nth-child(2) {background: linear-gradient(145deg,#48203e,#151b30);}
+.skill-card:nth-child(3) {background: linear-gradient(145deg,#173b51,#151b30);}
+.skill-card:nth-child(4) {background: linear-gradient(145deg,#49321b,#151b30);}
+.skill-card:nth-child(5) {background: linear-gradient(145deg,#183c37,#151b30);}
 
 /* SEARCH AND FILTER */
 
@@ -718,8 +702,6 @@ body::after {
     color: #fca5a5;
 }
 
-/* FOOTER */
-
 footer {
     padding: 28px 15px;
     text-align: center;
@@ -856,10 +838,7 @@ footer {
 
 <section class="hero">
     <div class="hero-content">
-
-        <div class="hero-label">
-            ✦ DISCOVER • CONNECT • GROW ✦
-        </div>
+        <div class="hero-label">✦ DISCOVER • CONNECT • GROW ✦</div>
 
         <h1>
             Find Your Next
@@ -870,433 +849,405 @@ footer {
             Discover amazing people, exchange knowledge and build<br>
             something extraordinary together.
         </p>
-
-    </div>
-</section>
-<!-- DISCOVER MEMBERS SECTION -->
-<section class="discover-section" id="discover">
-    <div class="section-heading">
-        <span class="section-tag">✦ OUR COMMUNITY</span>
-        <h2>Discover <span>Members</span></h2>
-        <p>Meet learners and share knowledge with talented people.</p>
-    </div>
-
-    <div class="members-circle-wrapper">
-        <div class="members-circle-header">
-            <h3>🌟 Members Circle</h3>
-            <span id="memberCount">0 Members</span>
-        </div>
-
-        <div class="members-circle" id="membersCircle">
-            <div class="loading-text">Loading members...</div>
-        </div>
     </div>
 </section>
 
+<!-- DISCOVER MEMBERS -->
 
-<!-- POPULAR SKILLS SECTION -->
-<section class="popular-section" id="popularSkills">
+<section class="section">
+    <div class="discover-panel">
+
+        <div class="section-heading">
+            <h2>Discover <span>Members</span> ✨</h2>
+            <p>Meet talented learners and explore your next skill partner.</p>
+
+            <div class="member-count">
+                👥 Community Members:
+                <span id="memberCount">0</span>
+            </div>
+        </div>
+
+        <div class="members-circle-container" id="membersCircle">
+            <div class="message-box">
+                <span class="big-icon">✨</span>
+                Loading community members...
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- POPULAR SKILLS -->
+
+<section class="section">
     <div class="section-heading">
-        <span class="section-tag">✦ EXPLORE & LEARN</span>
-        <h2>Popular <span>Skills</span></h2>
-        <p>Find people who can help you learn something new.</p>
+        <h2>Explore <span>Popular Skills</span> 🚀</h2>
+        <p>Find people who can teach the skills you want to learn.</p>
     </div>
 
-    <div class="popular-skills-grid">
+    <div class="skills-grid">
 
-        <div class="popular-skill-card purple-card"
-             onclick="selectPopularSkill('Java')">
+        <div class="skill-card" onclick="selectPopularSkill('Java')">
             <div class="skill-icon">☕</div>
-            <h3>Java</h3>
-            <p>Programming</p>
-            <span>Explore Members →</span>
+            <h3>Java Programming</h3>
+            <p>Explore Java learners</p>
         </div>
 
-        <div class="popular-skill-card pink-card"
-             onclick="selectPopularSkill('Python')">
+        <div class="skill-card" onclick="selectPopularSkill('Python')">
             <div class="skill-icon">🐍</div>
             <h3>Python</h3>
-            <p>Programming</p>
-            <span>Explore Members →</span>
+            <p>Explore Python learners</p>
         </div>
 
-        <div class="popular-skill-card blue-card"
-             onclick="selectPopularSkill('Web Development')">
+        <div class="skill-card" onclick="selectPopularSkill('Web Development')">
             <div class="skill-icon">💻</div>
             <h3>Web Development</h3>
-            <p>Development</p>
-            <span>Explore Members →</span>
+            <p>Explore web developers</p>
         </div>
 
-        <div class="popular-skill-card orange-card"
-             onclick="selectPopularSkill('UI UX Design')">
+        <div class="skill-card" onclick="selectPopularSkill('UI/UX')">
             <div class="skill-icon">🎨</div>
-            <h3>UI/UX Design</h3>
-            <p>Design</p>
-            <span>Explore Members →</span>
+            <h3>UI / UX Design</h3>
+            <p>Explore designers</p>
         </div>
 
-        <div class="popular-skill-card green-card"
-             onclick="selectPopularSkill('SQL')">
-            <div class="skill-icon">🗄️</div>
-            <h3>SQL</h3>
-            <p>Database</p>
-            <span>Explore Members →</span>
-        </div>
-
-        <div class="popular-skill-card violet-card"
-             onclick="selectPopularSkill('React')">
-            <div class="skill-icon">⚛️</div>
-            <h3>React</h3>
-            <p>Frontend</p>
-            <span>Explore Members →</span>
+        <div class="skill-card" onclick="selectPopularSkill('English')">
+            <div class="skill-icon">🌍</div>
+            <h3>English</h3>
+            <p>Explore English learners</p>
         </div>
 
     </div>
 </section>
 
+<!-- SEARCH MEMBERS -->
 
-<!-- SEARCH MEMBERS SECTION -->
-<section class="search-members-section" id="allMembers">
+<section class="section" id="allMembers">
 
     <div class="section-heading">
-        <span class="section-tag">✦ FIND YOUR PARTNER</span>
-        <h2>Explore All <span>Members</span></h2>
-        <p>Search, filter and connect with your next skill partner.</p>
+        <h2>Find Your <span>Perfect Match</span> 💜</h2>
+        <p>Search members, filter skills and connect with people.</p>
     </div>
 
-    <!-- SEARCH BOX -->
-    <div class="search-box">
-        <span class="search-icon">🔍</span>
+    <div class="explore-toolbar">
 
-        <input
-            type="text"
-            id="searchInput"
-            placeholder="Search by name or skill..."
-            oninput="filterChanged()">
-    </div>
+        <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search name or skills..."
+                oninput="filterChanged()"
+            >
+        </div>
 
-    <!-- FILTERS -->
-    <div class="filter-container">
-
-        <select id="teachFilter" onchange="filterChanged()">
-            <option value="">All Teaching Skills</option>
-            <option value="Java">Java</option>
-            <option value="Python">Python</option>
-            <option value="HTML">HTML</option>
-            <option value="CSS">CSS</option>
-            <option value="JavaScript">JavaScript</option>
-            <option value="React">React</option>
-            <option value="SQL">SQL</option>
-            <option value="Web Development">Web Development</option>
+        <select class="filter-select" id="teachFilter" onchange="filterChanged()">
+            <option value="">Teaching Skill</option>
+            <option value="java">Java</option>
+            <option value="python">Python</option>
+            <option value="web development">Web Development</option>
+            <option value="html">HTML</option>
+            <option value="css">CSS</option>
+            <option value="javascript">JavaScript</option>
+            <option value="english">English</option>
+            <option value="ui/ux">UI/UX</option>
         </select>
 
-        <select id="learnFilter" onchange="filterChanged()">
-            <option value="">All Learning Skills</option>
-            <option value="Java">Java</option>
-            <option value="Python">Python</option>
-            <option value="HTML">HTML</option>
-            <option value="CSS">CSS</option>
-            <option value="JavaScript">JavaScript</option>
-            <option value="React">React</option>
-            <option value="SQL">SQL</option>
-            <option value="Web Development">Web Development</option>
+        <select class="filter-select" id="learnFilter" onchange="filterChanged()">
+            <option value="">Learning Skill</option>
+            <option value="java">Java</option>
+            <option value="python">Python</option>
+            <option value="web development">Web Development</option>
+            <option value="html">HTML</option>
+            <option value="css">CSS</option>
+            <option value="javascript">JavaScript</option>
+            <option value="english">English</option>
+            <option value="ui/ux">UI/UX</option>
         </select>
 
-        <select id="levelFilter" onchange="filterChanged()">
-            <option value="">All Experience Levels</option>
-            <option value="Beginner">Beginner</option>
-            <option value="Intermediate">Intermediate</option>
-            <option value="Advanced">Advanced</option>
+        <select class="filter-select" id="levelFilter" onchange="filterChanged()">
+            <option value="">Experience Level</option>
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="advanced">Advanced</option>
         </select>
 
-        <button class="clear-filter-btn" onclick="clearFilters()">
-            ✕ Clear Filters
+        <button class="clear-btn" onclick="clearFilters()">
+            ✕ Clear
         </button>
 
     </div>
 
-    <!-- MEMBER CARDS -->
-    <div class="user-container" id="userContainer">
-        <div class="loading-text">Loading members...</div>
+    <div class="user-grid" id="userContainer">
+        <div class="message-box">
+            <span class="big-icon">⏳</span>
+            Loading members...
+        </div>
     </div>
 
-    <!-- PAGINATION -->
     <div class="pagination" id="pagination"></div>
 
 </section>
 
-
-<!-- FOOTER -->
-<footer class="footer">
-    <div class="footer-content">
-
-        <div class="footer-brand">
-            <h2>Skill<span>Swap</span></h2>
-            <p>Discover skills. Share knowledge. Grow together.</p>
-        </div>
-
-        <div class="footer-links">
-            <a href="index.html">Home</a>
-            <a href="dashboard.html">Dashboard</a>
-            <a href="explore.html">Explore</a>
-            <a href="profile.html">My Profile</a>
-        </div>
-
-    </div>
-
-    <div class="footer-bottom">
-        <p>© 2026 SkillSwap. Learn Together. Grow Together.</p>
-    </div>
+<footer>
+    © 2026 SkillSwap. Learn Together. Grow Together. 💜
 </footer>
+
 <script>
+
+/* API CONFIGURATION */
+
 const API_BASE_URL = "https://skillswap-backend-app.onrender.com";
 
-let loggedInUser = null;
 let allUsers = [];
-let existingRequests = [];
 let filteredUsers = [];
+let existingRequests = [];
+
+let loggedInUser = null;
 let currentPage = 1;
+const usersPerPage = 6;
 
-const USERS_PER_PAGE = 6;
 
+/* GET LOGGED-IN USER */
 
-// GET LOGGED-IN USER
 try {
     loggedInUser = JSON.parse(
         localStorage.getItem("skillSwapUser")
     );
 } catch (error) {
-    console.error("User data error:", error);
+    loggedInUser = null;
 }
 
 
-// TOGGLE MOBILE MENU
+/* NAVBAR MENU */
+
 function toggleMenu() {
-    const navLinks = document.getElementById("navLinks");
-
-    if (navLinks) {
-        navLinks.classList.toggle("show");
-    }
+    document.getElementById("navLinks").classList.toggle("show");
 }
 
 
-// NORMALIZE TEXT
+/* NORMALIZE SKILLS */
+
 function normalize(value) {
     return String(value || "").trim().toLowerCase();
 }
 
 
-// ESCAPE HTML
-function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, function(char) {
-        return {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-        }[char];
-    });
-}
+/* LOAD USERS */
 
-
-// GET PROFILE PHOTO
-function getUserPhoto(user) {
-    if (user && user.photo) {
-        return escapeHTML(user.photo);
-    }
-
-    return "";
-}
-
-
-// LOAD MEMBERS AND REQUESTS
 async function searchUsers() {
-    const membersCircle = document.getElementById("membersCircle");
-    const userContainer = document.getElementById("userContainer");
+
+    const container = document.getElementById("userContainer");
+
+    container.innerHTML = `
+        <div class="message-box">
+            <span class="big-icon">⏳</span>
+            Loading members...
+        </div>
+    `;
 
     try {
+
         const [usersResponse, requestsResponse] = await Promise.all([
             fetch(`${API_BASE_URL}/api/users`),
             fetch(`${API_BASE_URL}/api/requests`)
         ]);
 
         if (!usersResponse.ok) {
-            throw new Error("Unable to load users.");
-        }
-
-        if (!requestsResponse.ok) {
-            throw new Error("Unable to load requests.");
+            throw new Error("Unable to load users");
         }
 
         allUsers = await usersResponse.json();
-        existingRequests = await requestsResponse.json();
 
-        if (!Array.isArray(allUsers)) {
-            allUsers = [];
+        if (requestsResponse.ok) {
+            existingRequests = await requestsResponse.json();
+        } else {
+            existingRequests = [];
         }
 
-        if (!Array.isArray(existingRequests)) {
-            existingRequests = [];
+        if (!Array.isArray(allUsers)) {
+            throw new Error("Invalid users response");
         }
 
         const otherUsers = allUsers.filter(user =>
             !loggedInUser ||
-            String(user.id) !== String(loggedInUser.id)
+            Number(user.id) !== Number(loggedInUser.id)
         );
 
-        const memberCount = document.getElementById("memberCount");
-
-        if (memberCount) {
-            memberCount.textContent =
-                `${otherUsers.length} Members`;
-        }
+        document.getElementById("memberCount").textContent =
+            otherUsers.length;
 
         renderMemberCircles(otherUsers);
+
         applyFilters();
 
     } catch (error) {
+
         console.error("Explore loading error:", error);
 
-        if (membersCircle) {
-            membersCircle.innerHTML =
-                `<p class="loading-text">Unable to load members. Please refresh the page.</p>`;
-        }
+        document.getElementById("membersCircle").innerHTML = `
+            <div class="message-box error-text">
+                Unable to load community members.
+            </div>
+        `;
 
-        if (userContainer) {
-            userContainer.innerHTML =
-                `<p class="loading-text">Unable to load members. Please try again later.</p>`;
-        }
+        container.innerHTML = `
+            <div class="message-box error-text">
+                <span class="big-icon">⚠️</span>
+                Unable to load members. Please refresh the page.
+            </div>
+        `;
     }
 }
 
 
-// DISCOVER MEMBERS CIRCLE
+/* DISCOVER MEMBERS CIRCLES */
+
 function renderMemberCircles(users) {
+
     const container = document.getElementById("membersCircle");
 
-    if (!container) return;
+    container.innerHTML = "";
 
-    if (!users.length) {
-        container.innerHTML =
-            `<p class="loading-text">No members available yet.</p>`;
+    if (users.length === 0) {
+
+        container.innerHTML = `
+            <div class="message-box">
+                <span class="big-icon">👥</span>
+                No members available yet.
+            </div>
+        `;
+
         return;
     }
 
-    container.innerHTML = users.slice(0, 12).map(user => {
-        const name = escapeHTML(user.name || "Member");
-        const photo = getUserPhoto(user);
-        const initial = escapeHTML(
-            (user.name || "M").charAt(0).toUpperCase()
-        );
+    users.forEach(user => {
+
+        const name = user.name || "Member";
+        const initial = name.charAt(0).toUpperCase();
+
+        const avatar = user.photo
+            ? `<img src="${escapeHTML(user.photo)}" alt="${escapeHTML(name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+               <span class="initial" style="display:none">${escapeHTML(initial)}</span>`
+            : `<span class="initial">${escapeHTML(initial)}</span>`;
 
         const online = user.online === true;
 
-        const avatar = photo
-            ? `<img src="${photo}" alt="${name}">`
-            : `<span>${initial}</span>`;
+        const circle = document.createElement("div");
+        circle.className = "member-circle";
 
-        return `
-            <div class="member-circle-card">
-                <div class="circle-avatar ${online ? "online" : "offline"}">
+        circle.innerHTML = `
+            <div class="avatar-ring">
+                <div class="avatar-inner">
                     ${avatar}
-                    <span class="status-dot"></span>
                 </div>
-
-                <h4>${name}</h4>
-
-                <p>${escapeHTML(user.teachSkills || "Learning")}</p>
-
-                <small>${escapeHTML(user.experienceLevel || "Beginner")}</small>
+                <span class="online-dot ${online ? "" : "offline-dot"}"></span>
             </div>
+
+            <h3>${escapeHTML(name)}</h3>
+            <p>${escapeHTML(user.teachSkills || "Skill explorer")}</p>
+
+            <span class="circle-level">
+                ${escapeHTML(user.experienceLevel || "Learner")}
+            </span>
         `;
-    }).join("");
+
+        container.appendChild(circle);
+    });
 }
 
 
-// APPLY SEARCH AND FILTERS
+/* ESCAPE HTML */
+
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+
+/* FILTER USERS */
+
 function applyFilters() {
-    const searchInput = normalize(
-        document.getElementById("searchInput")?.value
+
+    const search = normalize(
+        document.getElementById("searchInput").value
     );
 
-    const teachFilter = normalize(
-        document.getElementById("teachFilter")?.value
+    const teach = normalize(
+        document.getElementById("teachFilter").value
     );
 
-    const learnFilter = normalize(
-        document.getElementById("learnFilter")?.value
+    const learn = normalize(
+        document.getElementById("learnFilter").value
     );
 
-    const levelFilter = normalize(
-        document.getElementById("levelFilter")?.value
+    const level = normalize(
+        document.getElementById("levelFilter").value
     );
 
     filteredUsers = allUsers.filter(user => {
 
-        // Exclude logged-in user
         if (
             loggedInUser &&
-            String(user.id) === String(loggedInUser.id)
+            Number(user.id) === Number(loggedInUser.id)
         ) {
             return false;
         }
 
         const name = normalize(user.name);
-        const teach = normalize(user.teachSkills);
-        const learn = normalize(user.learnSkills);
-        const level = normalize(user.experienceLevel);
+        const teachSkills = normalize(user.teachSkills);
+        const learnSkills = normalize(user.learnSkills);
+        const experience = normalize(user.experienceLevel);
 
-        const matchesSearch =
-            !searchInput ||
-            name.includes(searchInput) ||
-            teach.includes(searchInput) ||
-            learn.includes(searchInput);
+        const searchMatch =
+            !search ||
+            name.includes(search) ||
+            teachSkills.includes(search) ||
+            learnSkills.includes(search);
 
-        const matchesTeach =
-            !teachFilter ||
-            teach.includes(teachFilter);
+        const teachMatch =
+            !teach || teachSkills.includes(teach);
 
-        const matchesLearn =
-            !learnFilter ||
-            learn.includes(learnFilter);
+        const learnMatch =
+            !learn || learnSkills.includes(learn);
 
-        const matchesLevel =
-            !levelFilter ||
-            level === levelFilter;
+        const levelMatch =
+            !level || experience === level;
 
-        return (
-            matchesSearch &&
-            matchesTeach &&
-            matchesLearn &&
-            matchesLevel
-        );
+        return searchMatch &&
+               teachMatch &&
+               learnMatch &&
+               levelMatch;
     });
 
-    currentPage = 1;
     renderUsers();
 }
 
 
-// FILTER CHANGE
+/* FILTER CHANGE */
+
 function filterChanged() {
     currentPage = 1;
     applyFilters();
 }
 
 
-// POPULAR SKILL CLICK
-function selectPopularSkill(skill) {
-    const searchInput = document.getElementById("searchInput");
+/* POPULAR SKILLS */
 
-    if (searchInput) {
-        searchInput.value = skill;
-    }
+function selectPopularSkill(skill) {
+
+    document.getElementById("searchInput").value = skill;
 
     document.getElementById("teachFilter").value = "";
     document.getElementById("learnFilter").value = "";
-    document.getElementById("levelFilter").value = "";
+
+    currentPage = 1;
 
     applyFilters();
 
@@ -1306,68 +1257,85 @@ function selectPopularSkill(skill) {
 }
 
 
-// CLEAR FILTERS
+/* CLEAR FILTERS */
+
 function clearFilters() {
+
     document.getElementById("searchInput").value = "";
     document.getElementById("teachFilter").value = "";
     document.getElementById("learnFilter").value = "";
     document.getElementById("levelFilter").value = "";
 
     currentPage = 1;
+
     applyFilters();
 }
 
 
-// GET REQUEST STATUS
+/* CHECK REQUEST STATUS */
+
 function getRequestStatus(receiverId) {
+
     if (!loggedInUser) return "";
 
-    const request = existingRequests.find(item =>
-        String(item.senderId) === String(loggedInUser.id) &&
-        String(item.receiverId) === String(receiverId)
-    );
+    const request = existingRequests.find(req => {
 
-    return normalize(request?.status);
+        return Number(req.senderId) === Number(loggedInUser.id) &&
+               Number(req.receiverId) === Number(receiverId);
+    });
+
+    return request ? normalize(request.status) : "";
 }
 
 
-// RENDER MEMBER CARDS
+/* DISPLAY USER CARDS */
+
 function renderUsers() {
+
     const container = document.getElementById("userContainer");
 
-    if (!container) return;
+    container.innerHTML = "";
 
-    if (!filteredUsers.length) {
+    if (filteredUsers.length === 0) {
+
         container.innerHTML = `
-            <div class="empty-state">
-                <h3>🔍 No Members Found</h3>
-                <p>Try another search or clear your filters.</p>
+            <div class="message-box">
+                <span class="big-icon">💜</span>
+                No members found. Try different filters!
             </div>
         `;
 
         document.getElementById("pagination").innerHTML = "";
+
         return;
     }
 
-    const startIndex = (currentPage - 1) * USERS_PER_PAGE;
-    const pageUsers = filteredUsers.slice(
-        startIndex,
-        startIndex + USERS_PER_PAGE
+    const totalPages = Math.ceil(
+        filteredUsers.length / usersPerPage
     );
 
-    container.innerHTML = pageUsers.map(user => {
-        const name = escapeHTML(user.name || "Member");
-        const photo = getUserPhoto(user);
+    if (currentPage > totalPages) {
+        currentPage = totalPages;
+    }
 
-        const initial = escapeHTML(
-            (user.name || "M").charAt(0).toUpperCase()
-        );
+    const startIndex = (currentPage - 1) * usersPerPage;
 
-        const avatar = photo
-            ? `<img src="${photo}" alt="${name}">`
-            : `<span>${initial}</span>`;
+    const paginatedUsers = filteredUsers.slice(
+        startIndex,
+        startIndex + usersPerPage
+    );
+
+    paginatedUsers.forEach(user => {
+
+        const name = user.name || "Member";
+        const initial = name.charAt(0).toUpperCase();
 
         const online = user.online === true;
+
+        const avatar = user.photo
+            ? `<img src="${escapeHTML(user.photo)}" alt="${escapeHTML(name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+               <span class="initial" style="display:none">${escapeHTML(initial)}</span>`
+            : `<span class="initial">${escapeHTML(initial)}</span>`;
 
         const status = getRequestStatus(user.id);
 
@@ -1375,186 +1343,202 @@ function renderUsers() {
         let buttonDisabled = false;
 
         if (status === "pending") {
-            buttonText = "Request Sent";
+            buttonText = "Request Sent ✓";
             buttonDisabled = true;
         } else if (status === "accepted") {
             buttonText = "Connected ✓";
             buttonDisabled = true;
         }
 
-        return `
-            <div class="user-card">
+        const card = document.createElement("div");
 
-                <div class="user-card-top">
-                    <div class="user-avatar ${online ? "online" : "offline"}">
-                        ${avatar}
-                    </div>
+        card.className = "user-card";
 
-                    <span class="user-status ${online ? "online-text" : "offline-text"}">
-                        <span class="status-dot"></span>
+        card.innerHTML = `
+            <div class="user-top">
+
+                <div class="user-avatar">
+                    ${avatar}
+                </div>
+
+                <div class="user-info">
+                    <h3>${escapeHTML(name)}</h3>
+                    <p>SkillSwap Member</p>
+
+                    <span class="status ${online ? "online" : ""}">
                         ${online ? "Online" : "Offline"}
                     </span>
                 </div>
 
-                <h3>${name}</h3>
+            </div>
 
-                <p class="experience-level">
-                    ${escapeHTML(user.experienceLevel || "Beginner")}
-                </p>
+            <div class="user-divider"></div>
 
-                <div class="skill-info">
-                    <h4>📚 Teaching Skills</h4>
-                    <div class="skill-tags">
-                        ${renderSkillTags(user.teachSkills, false)}
-                    </div>
-                </div>
+            <div class="skill-label">TEACHING SKILLS</div>
 
-                <div class="skill-info">
-                    <h4>🎯 Learning Skills</h4>
-                    <div class="skill-tags">
-                        ${renderSkillTags(user.learnSkills, true)}
-                    </div>
-                </div>
+            <div class="skill-tags">
+                ${renderSkillTags(user.teachSkills, false)}
+            </div>
 
-                <div class="user-card-actions">
-                    <a
-                        class="view-profile-btn"
-                        href="view-profile.html?id=${encodeURIComponent(user.id)}">
-                        View Profile
-                    </a>
+            <div class="skill-label">LEARNING SKILLS</div>
 
-                    <button
-                        class="connect-btn"
-                        ${buttonDisabled ? "disabled" : ""}
-                        onclick="connectSearchUser(${JSON.stringify(String(user.id))}, this)">
-                        ${buttonText}
-                    </button>
-                </div>
+            <div class="skill-tags">
+                ${renderSkillTags(user.learnSkills, true)}
+            </div>
+
+            <span class="level-tag">
+                ✦ ${escapeHTML(user.experienceLevel || "Beginner")}
+            </span>
+
+            <div class="card-actions">
+
+                <a class="view-btn"
+                   href="view-profile.html?id=${encodeURIComponent(user.id)}">
+                   View Profile
+                </a>
+
+                <button
+                    class="connect-btn"
+                    ${buttonDisabled ? "disabled" : ""}
+                    onclick="connectSearchUser(${Number(user.id)}, this)">
+                    ${buttonText}
+                </button>
 
             </div>
         `;
-    }).join("");
+
+        container.appendChild(card);
+    });
 
     displayPagination();
 }
 
 
-// RENDER SKILL TAGS
+/* RENDER SKILL TAGS */
+
 function renderSkillTags(skills, isLearn) {
+
     if (!skills || !String(skills).trim()) {
         return `<span class="skill-tag">Not specified</span>`;
     }
+
+    const className = isLearn
+        ? "skill-tag learn-tag"
+        : "skill-tag";
 
     return String(skills)
         .split(",")
         .map(skill => skill.trim())
         .filter(Boolean)
         .slice(0, 4)
-        .map(skill => `
-            <span class="skill-tag ${isLearn ? "learn-tag" : "teach-tag"}">
-                ${escapeHTML(skill)}
-            </span>
-        `)
+        .map(skill =>
+            `<span class="${className}">${escapeHTML(skill)}</span>`
+        )
         .join("");
 }
 
 
-// PAGINATION
+/* PAGINATION */
+
 function displayPagination() {
+
     const pagination = document.getElementById("pagination");
 
-    if (!pagination) return;
+    pagination.innerHTML = "";
 
     const totalPages = Math.ceil(
-        filteredUsers.length / USERS_PER_PAGE
+        filteredUsers.length / usersPerPage
     );
 
-    if (totalPages <= 1) {
-        pagination.innerHTML = "";
-        return;
-    }
+    if (totalPages <= 1) return;
 
-    let html = `
-        <button
-            onclick="changePage(${currentPage - 1})"
-            ${currentPage === 1 ? "disabled" : ""}>
-            ← Previous
-        </button>
-    `;
+    const previous = document.createElement("button");
+
+    previous.textContent = "‹";
+    previous.disabled = currentPage === 1;
+
+    previous.onclick = () => {
+        currentPage--;
+        renderUsers();
+    };
+
+    pagination.appendChild(previous);
 
     for (let i = 1; i <= totalPages; i++) {
-        html += `
-            <button
-                class="${currentPage === i ? "active" : ""}"
-                onclick="changePage(${i})">
-                ${i}
-            </button>
-        `;
+
+        const button = document.createElement("button");
+
+        button.textContent = i;
+
+        if (i === currentPage) {
+            button.classList.add("active");
+        }
+
+        button.onclick = () => {
+            currentPage = i;
+            renderUsers();
+        };
+
+        pagination.appendChild(button);
     }
 
-    html += `
-        <button
-            onclick="changePage(${currentPage + 1})"
-            ${currentPage === totalPages ? "disabled" : ""}>
-            Next →
-        </button>
-    `;
+    const next = document.createElement("button");
 
-    pagination.innerHTML = html;
+    next.textContent = "›";
+    next.disabled = currentPage === totalPages;
+
+    next.onclick = () => {
+        currentPage++;
+        renderUsers();
+    };
+
+    pagination.appendChild(next);
 }
 
 
-// CHANGE PAGE
-function changePage(page) {
-    const totalPages = Math.ceil(
-        filteredUsers.length / USERS_PER_PAGE
-    );
+/* CONNECT SEARCH USER */
 
-    if (page < 1 || page > totalPages) return;
-
-    currentPage = page;
-    renderUsers();
-
-    document.getElementById("allMembers").scrollIntoView({
-        behavior: "smooth"
-    });
-}
-
-
-// CONNECT MEMBER
 async function connectSearchUser(receiverId, button) {
+
     if (!loggedInUser) {
+
         alert("Please login to send a connection request.");
+
         window.location.href = "login.html";
+
         return;
     }
 
-    if (String(loggedInUser.id) === String(receiverId)) {
-        alert("You cannot connect with yourself.");
+    if (Number(loggedInUser.id) === Number(receiverId)) {
         return;
     }
 
-    const status = getRequestStatus(receiverId);
+    const alreadySent = existingRequests.some(req => {
 
-    if (status === "pending" || status === "accepted") {
-        alert("A request already exists with this member.");
+        return Number(req.senderId) === Number(loggedInUser.id) &&
+               Number(req.receiverId) === Number(receiverId) &&
+               ["pending", "accepted"].includes(normalize(req.status));
+    });
+
+    if (alreadySent) {
+
+        alert("You already have a request or connection with this member.");
+
         return;
     }
 
-    const receiver = allUsers.find(user =>
-        String(user.id) === String(receiverId)
+    const receiver = allUsers.find(
+        user => Number(user.id) === Number(receiverId)
     );
 
-    if (!receiver) {
-        alert("Member not found.");
-        return;
-    }
+    if (!receiver) return;
 
-    const originalText = button.textContent;
+    const skill = receiver.teachSkills || "Skill Exchange";
+
+    button.disabled = true;
+    button.textContent = "Sending...";
 
     try {
-        button.disabled = true;
-        button.textContent = "Sending...";
 
         const response = await fetch(
             `${API_BASE_URL}/api/requests`,
@@ -1564,58 +1548,61 @@ async function connectSearchUser(receiverId, button) {
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    senderId: loggedInUser.id,
-                    receiverId: receiver.id,
-                    skillName: receiver.teachSkills || "Skill Exchange"
+                    senderId: Number(loggedInUser.id),
+                    receiverId: Number(receiverId),
+                    skillName: skill
                 })
             }
         );
 
         if (!response.ok) {
-            throw new Error("Request could not be sent.");
+            throw new Error("Request failed");
         }
 
-        alert("Connection request sent successfully!");
+        button.textContent = "Request Sent ✓";
+
+        alert("Connection request sent successfully! 💜");
 
         await refreshRequests();
 
     } catch (error) {
-        console.error("Connection request error:", error);
 
-        alert("Unable to send request. Please try again.");
+        console.error("Connect error:", error);
 
         button.disabled = false;
-        button.textContent = originalText;
+        button.textContent = "Connect";
+
+        alert("Unable to send request. Please try again.");
     }
 }
 
 
-// REFRESH REQUESTS
+/* REFRESH REQUESTS */
+
 async function refreshRequests() {
+
     try {
+
         const response = await fetch(
             `${API_BASE_URL}/api/requests`
         );
 
-        if (!response.ok) {
-            throw new Error("Unable to refresh requests.");
+        if (response.ok) {
+
+            existingRequests = await response.json();
+
+            renderUsers();
         }
-
-        existingRequests = await response.json();
-
-        if (!Array.isArray(existingRequests)) {
-            existingRequests = [];
-        }
-
-        renderUsers();
 
     } catch (error) {
+
         console.error("Request refresh error:", error);
     }
 }
 
 
-// INITIAL LOAD
+/* INITIAL LOAD */
+
 searchUsers();
 
 </script>

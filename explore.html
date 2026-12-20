@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -17,8 +18,6 @@ body {
     background: #f5f6ff;
     color: #20213a;
 }
-
-/* NAVBAR */
 
 header {
     background: white;
@@ -51,8 +50,6 @@ nav a:hover {
     color: #635bff;
 }
 
-/* HERO */
-
 .hero {
     background: linear-gradient(120deg, #635bff, #895cf6, #a855f7);
     padding: 65px 20px;
@@ -71,15 +68,11 @@ nav a:hover {
     line-height: 1.7;
 }
 
-/* MAIN */
-
 .main-container {
     max-width: 1150px;
     margin: auto;
     padding: 35px 20px 65px;
 }
-
-/* SEARCH */
 
 .search-box {
     background: white;
@@ -105,8 +98,6 @@ nav a:hover {
     font-size: 16px;
     padding: 12px;
 }
-
-/* FILTERS */
 
 .filter-panel {
     background: white;
@@ -147,8 +138,6 @@ nav a:hover {
     font-weight: bold;
 }
 
-/* SECTION */
-
 .section-heading {
     display: flex;
     justify-content: space-between;
@@ -164,8 +153,6 @@ nav a:hover {
     color: #888;
     font-size: 13px;
 }
-
-/* USER CARDS */
 
 .skill-container {
     display: grid;
@@ -324,8 +311,6 @@ nav a:hover {
     color: #777;
 }
 
-/* PAGINATION */
-
 #pagination {
     display: flex;
     justify-content: center;
@@ -352,8 +337,6 @@ nav a:hover {
     opacity: 0.5;
     cursor: not-allowed;
 }
-
-/* POPULAR SKILLS */
 
 .popular-grid {
     display: grid;
@@ -399,8 +382,6 @@ nav a:hover {
     cursor: pointer;
 }
 
-/* FOOTER */
-
 footer {
     background: #20213a;
     color: #ddd;
@@ -408,8 +389,6 @@ footer {
     padding: 27px;
     font-size: 13px;
 }
-
-/* RESPONSIVE */
 
 @media(max-width: 850px) {
     .skill-container,
@@ -535,9 +514,6 @@ footer {
 
     <div id="pagination"></div>
 
-
-    <!-- POPULAR SKILLS -->
-
     <div class="section-heading">
         <h2>Popular Skills</h2>
         <p>Explore something new today</p>
@@ -594,7 +570,6 @@ footer {
 <footer>
     SkillSwap © 2026 | Learn. Teach. Grow Together.
 </footer>
-
 
 <script>
 
@@ -957,55 +932,210 @@ function clearFilters() {
 
 }
 
-// CONNECT SEARCH USER
 
-async function connectSearchUser(receiverId, skillName) {
+// CONNECT USER
 
-    const currentUser = JSON.parse(localStorage.getItem("skillSwapUser"));
+async function connectSearchUser(receiverId, skill, button) {
 
-    if (!currentUser) {
+    if (!loggedInUser || !loggedInUser.id) {
+
         alert("Please login first!");
+        window.location.href = "login.html";
         return;
+
     }
+
+    if (!skill || !skill.trim()) {
+
+        alert("This user has not added a teaching skill!");
+        return;
+
+    }
+
+    button.disabled = true;
 
     try {
-        const response = await fetch(`${API_BASE_URL}/api/requests`);
 
-        const requests = await response.json();
-
-        const alreadySent = requests.some(request =>
-            request.senderId == currentUser.id &&
-            request.receiverId == receiverId &&
-            request.status === "PENDING"
+        const duplicate = existingRequests.some(request =>
+            Number(request.senderId) === Number(loggedInUser.id) &&
+            Number(request.receiverId) === Number(receiverId) &&
+            (request.skillName || "").toLowerCase() === skill.toLowerCase() &&
+            (request.status || "").toUpperCase() === "PENDING"
         );
 
-        if (alreadySent) {
-            alert("Request already sent!");
+        if (duplicate) {
+
+            alert("You have already sent a request!");
+
+            button.textContent = "Request Sent";
             return;
+
         }
 
-        const requestResponse = await fetch(`${API_BASE_URL}/api/requests`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                senderId: currentUser.id,
-                receiverId: receiverId,
-                skillName: skillName,
-                status: "PENDING"
-            })
+        const response = await fetch(
+            `${API_BASE_URL}/api/requests`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    senderId: loggedInUser.id,
+                    receiverId: receiverId,
+                    skillName: skill,
+                    status: "PENDING"
+                })
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Request failed");
+        }
+
+        alert("Connection request sent successfully!");
+
+        button.textContent = "Request Sent";
+
+        existingRequests.push({
+            senderId: loggedInUser.id,
+            receiverId: receiverId,
+            skillName: skill,
+            status: "PENDING"
         });
 
-        if (requestResponse.ok) {
-            alert("Connection request sent successfully!");
-            searchUsers();
-        } else {
-            alert("Unable to send request. Try again!");
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Unable to send request!");
+
+        button.disabled = false;
+
+    }
+
+}
+
+
+// POPULAR SKILL CONNECTION
+
+async function connectUser(button) {
+
+    if (!loggedInUser || !loggedInUser.id) {
+
+        alert("Please login first!");
+        window.location.href = "login.html";
+        return;
+
+    }
+
+    const skill =
+        button.parentElement.querySelector("h3").innerText;
+
+    const skillMap = {
+        "Java Programming": "java",
+        "Python": "python",
+        "English Speaking": "english",
+        "Web Development": "web development",
+        "Graphic Design": "graphic design",
+        "Photography": "photography"
+    };
+
+    const requiredSkill = skillMap[skill];
+
+    button.disabled = true;
+
+    try {
+
+        const response = await fetch(
+            `${API_BASE_URL}/api/users`
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to fetch users");
         }
 
+        const users = await response.json();
+
+        const receiver = users.find(user =>
+            Number(user.id) !== Number(loggedInUser.id) &&
+            (user.teachSkills || "").toLowerCase()
+                .includes(requiredSkill)
+        );
+
+        if (!receiver) {
+
+            alert("No teacher found for this skill yet!");
+
+            button.disabled = false;
+            return;
+
+        }
+
+        const duplicate = existingRequests.some(request =>
+            Number(request.senderId) === Number(loggedInUser.id) &&
+            Number(request.receiverId) === Number(receiver.id) &&
+            (request.skillName || "").toLowerCase() === requiredSkill &&
+            (request.status || "").toUpperCase() === "PENDING"
+        );
+
+        if (duplicate) {
+
+            alert("You have already sent a request!");
+
+            button.textContent = "Request Sent";
+            return;
+
+        }
+
+        const requestResponse = await fetch(
+            `${API_BASE_URL}/api/requests`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    senderId: loggedInUser.id,
+                    receiverId: receiver.id,
+                    skillName: requiredSkill,
+                    status: "PENDING"
+                })
+            }
+        );
+
+        if (!requestResponse.ok) {
+            throw new Error("Unable to send request");
+        }
+
+        alert("Connection request sent successfully!");
+
+        button.textContent = "Request Sent";
+
+        existingRequests.push({
+            senderId: loggedInUser.id,
+            receiverId: receiver.id,
+            skillName: requiredSkill,
+            status: "PENDING"
+        });
+
     } catch (error) {
+
         console.error(error);
-        alert("Server connection error!");
+
+        alert("Unable to send connection request!");
+
+        button.disabled = false;
+
     }
+
 }
+
+
+// INITIAL LOAD
+
+searchUsers();
+
+</script>
+
+</body>
+</html>

@@ -3,84 +3,77 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SkillSwap | Connection Hub</title>
+
+<title>SkillSwap | Connections</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
 <style>
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', Arial, sans-serif;
 }
 
 :root {
-    --bg: #090b1a;
-    --panel: #13162b;
-    --purple: #8b5cf6;
-    --cyan: #22d3ee;
-    --pink: #ec4899;
-    --text: #f5f3ff;
-    --muted: #969bb8;
+    --gold: #d6b36a;
+    --gold-light: #f3d99b;
+    --gold-dark: #9c793d;
+    --black: #090909;
+    --panel: #151515;
+    --muted: #a5a5a5;
+    --white: #f8f5ed;
 }
 
 body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
     min-height: 100vh;
-    background:
-        radial-gradient(circle at 10% 10%, #33205c 0, transparent 30%),
-        radial-gradient(circle at 90% 40%, #102d50 0, transparent 30%),
-        var(--bg);
-    color: var(--text);
     overflow-x: hidden;
 }
 
-/* BACKGROUND EFFECTS */
+/* BACKGROUND */
 
-.background-glow {
+body::before {
+    content: "";
     position: fixed;
-    width: 350px;
-    height: 350px;
-    border-radius: 50%;
-    filter: blur(120px);
-    opacity: 0.15;
+    inset: 0;
+    background:
+        radial-gradient(circle at 10% 15%, rgba(214,179,106,0.10), transparent 30%),
+        radial-gradient(circle at 90% 80%, rgba(156,121,61,0.09), transparent 30%);
     pointer-events: none;
     z-index: -1;
-}
-
-.glow-one {
-    background: var(--purple);
-    top: 10%;
-    left: -150px;
-}
-
-.glow-two {
-    background: var(--cyan);
-    right: -150px;
-    bottom: 5%;
 }
 
 /* NAVBAR */
 
 .navbar {
-    min-height: 75px;
+    min-height: 78px;
     padding: 0 7%;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    background: rgba(13, 15, 35, 0.88);
-    border-bottom: 1px solid rgba(255,255,255,0.08);
-    backdrop-filter: blur(15px);
+    justify-content: space-between;
+    background: rgba(10,10,10,0.94);
+    border-bottom: 1px solid rgba(214,179,106,0.25);
     position: sticky;
     top: 0;
     z-index: 100;
+    backdrop-filter: blur(15px);
 }
 
 .logo {
-    font-size: 25px;
-    font-weight: 800;
-    letter-spacing: -1px;
-    background: linear-gradient(90deg,#a78bfa,#22d3ee);
-    -webkit-background-clip: text;
-    color: transparent;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--gold-light);
+}
+
+.logo span {
+    color: white;
 }
 
 .nav-links {
@@ -90,30 +83,30 @@ body {
 }
 
 .nav-links a {
-    color: #b8bad0;
+    color: #b9b9b9;
     text-decoration: none;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
     transition: 0.3s;
 }
 
 .nav-links a:hover {
-    color: var(--cyan);
+    color: var(--gold-light);
 }
 
 .back-link {
+    border: 1px solid var(--gold-dark);
+    color: var(--gold-light) !important;
     padding: 10px 17px;
-    border: 1px solid rgba(139,92,246,0.4);
-    border-radius: 10px;
-    color: #c4b5fd !important;
+    border-radius: 5px;
 }
 
-/* MAIN CONTAINER */
+/* MAIN */
 
 .main {
     max-width: 1250px;
     margin: auto;
-    padding: 35px 25px 70px;
+    padding: 38px 25px 70px;
 }
 
 /* HERO */
@@ -121,58 +114,80 @@ body {
 .hero {
     position: relative;
     overflow: hidden;
-    padding: 42px;
-    border-radius: 25px;
+    padding: 55px 45px;
+    border-radius: 15px;
     background:
-        linear-gradient(115deg,
-        rgba(91,55,180,0.95),
-        rgba(31,48,110,0.95),
-        rgba(12,130,155,0.85));
-    border: 1px solid rgba(255,255,255,0.15);
-    box-shadow: 0 15px 50px rgba(70,50,180,0.2);
-    margin-bottom: 30px;
+        linear-gradient(110deg,
+        rgba(28,25,19,0.98),
+        rgba(54,42,24,0.94),
+        rgba(19,19,17,0.98));
+    border: 1px solid rgba(214,179,106,0.4);
+    box-shadow: 0 15px 45px rgba(0,0,0,0.4);
+    margin-bottom: 35px;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 330px;
+    height: 330px;
+    border: 1px solid rgba(214,179,106,0.16);
+    border-radius: 50%;
+    right: -80px;
+    top: -150px;
+    box-shadow:
+        0 0 0 25px rgba(214,179,106,0.025),
+        0 0 0 55px rgba(214,179,106,0.025);
 }
 
 .hero::after {
     content: "✦";
     position: absolute;
-    right: 8%;
-    top: -45px;
-    font-size: 210px;
-    color: rgba(255,255,255,0.08);
+    right: 12%;
+    top: 22%;
+    font-size: 100px;
+    color: rgba(214,179,106,0.16);
 }
 
 .hero-content {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     max-width: 650px;
 }
 
 .hero-label {
-    display: inline-block;
-    padding: 8px 13px;
-    background: rgba(255,255,255,0.13);
-    border: 1px solid rgba(255,255,255,0.2);
-    border-radius: 30px;
+    color: var(--gold-light);
     font-size: 11px;
-    letter-spacing: 2px;
-    margin-bottom: 18px;
+    letter-spacing: 4px;
+    font-weight: 700;
+    margin-bottom: 20px;
 }
 
 .hero h1 {
-    font-size: clamp(28px, 4vw, 42px);
-    margin-bottom: 13px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 49px);
+    line-height: 1.2;
+    margin-bottom: 16px;
 }
 
 .hero h1 span {
-    color: #a5f3fc;
+    color: var(--gold-light);
 }
 
 .hero p {
-    color: #e1e7ff;
-    line-height: 1.8;
-    font-size: 15px;
+    color: #c2b9a7;
+    font-size: 14px;
+    line-height: 1.9;
     max-width: 540px;
+}
+
+/* HERO DECORATION */
+
+.hero-line {
+    width: 65px;
+    height: 3px;
+    background: var(--gold);
+    margin-bottom: 23px;
 }
 
 /* STATISTICS */
@@ -181,27 +196,41 @@ body {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 18px;
-    margin-bottom: 35px;
+    margin-bottom: 42px;
 }
 
 .stat-card {
-    padding: 23px;
-    border-radius: 18px;
-    background: rgba(22,25,51,0.85);
-    border: 1px solid rgba(255,255,255,0.08);
-    transition: 0.3s;
+    position: relative;
+    overflow: hidden;
+    padding: 25px;
+    background: linear-gradient(145deg,#1a1a18,#101010);
+    border: 1px solid rgba(214,179,106,0.23);
+    border-radius: 12px;
+    transition: 0.35s;
+}
+
+.stat-card::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border: 1px solid rgba(214,179,106,0.12);
+    border-radius: 50%;
+    right: -35px;
+    bottom: -55px;
 }
 
 .stat-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(139,92,246,0.6);
+    transform: translateY(-6px);
+    border-color: var(--gold);
+    box-shadow: 0 10px 30px rgba(214,179,106,0.10);
 }
 
 .stat-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 15px;
+    margin-bottom: 18px;
 }
 
 .stat-icon {
@@ -209,25 +238,17 @@ body {
     height: 43px;
     display: grid;
     place-items: center;
-    border-radius: 13px;
+    border-radius: 10px;
+    background: rgba(214,179,106,0.12);
+    color: var(--gold-light);
     font-size: 21px;
 }
 
-.purple-icon {
-    background: rgba(139,92,246,0.18);
-}
-
-.cyan-icon {
-    background: rgba(34,211,238,0.15);
-}
-
-.pink-icon {
-    background: rgba(236,72,153,0.15);
-}
-
 .stat-card h2 {
-    font-size: 29px;
-    margin-bottom: 5px;
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-light);
+    font-size: 34px;
+    margin-bottom: 6px;
 }
 
 .stat-card p {
@@ -243,12 +264,17 @@ body {
     align-items: center;
     flex-wrap: wrap;
     gap: 15px;
-    margin-bottom: 20px;
+    margin-bottom: 22px;
 }
 
 .section-title h2 {
-    font-size: 24px;
-    margin-bottom: 7px;
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.section-title h2 span {
+    color: var(--gold);
 }
 
 .section-title p {
@@ -257,16 +283,17 @@ body {
 }
 
 .connection-total {
-    color: #c4b5fd;
-    background: rgba(139,92,246,0.13);
-    border: 1px solid rgba(139,92,246,0.25);
-    padding: 10px 15px;
-    border-radius: 10px;
-    font-size: 13px;
+    padding: 11px 17px;
+    border: 1px solid var(--gold-dark);
+    border-radius: 5px;
+    color: var(--gold-light);
+    background: rgba(214,179,106,0.08);
+    font-size: 12px;
     font-weight: 700;
+    letter-spacing: 1px;
 }
 
-/* SEARCH AND FILTER */
+/* SEARCH PANEL */
 
 .tools-panel {
     display: flex;
@@ -274,54 +301,56 @@ body {
     align-items: center;
     flex-wrap: wrap;
     gap: 15px;
-    padding: 17px;
+    padding: 18px;
+    background: #141414;
+    border: 1px solid rgba(214,179,106,0.18);
+    border-radius: 10px;
     margin-bottom: 25px;
-    border-radius: 16px;
-    background: rgba(20,23,47,0.85);
-    border: 1px solid rgba(255,255,255,0.07);
 }
 
 .search-box {
+    position: relative;
     flex: 1;
     min-width: 220px;
-    position: relative;
 }
 
 .search-box input {
     width: 100%;
-    padding: 13px 16px 13px 42px;
-    background: #0d1024;
-    border: 1px solid #303451;
-    border-radius: 11px;
-    outline: none;
+    padding: 14px 15px 14px 43px;
+    background: #090909;
+    border: 1px solid #38332a;
+    border-radius: 6px;
     color: white;
-    font-size: 14px;
+    outline: none;
+    font-size: 13px;
+    transition: 0.3s;
 }
 
 .search-box input:focus {
-    border-color: var(--purple);
-    box-shadow: 0 0 12px rgba(139,92,246,0.15);
+    border-color: var(--gold);
+    box-shadow: 0 0 12px rgba(214,179,106,0.1);
 }
 
 .search-icon {
     position: absolute;
-    left: 14px;
+    left: 15px;
     top: 12px;
-    color: #9298b8;
+    color: var(--gold);
+    font-size: 19px;
 }
 
 .filter-buttons {
     display: flex;
-    gap: 8px;
     flex-wrap: wrap;
+    gap: 8px;
 }
 
 .filter-btn {
-    padding: 10px 15px;
-    border: 1px solid #303451;
+    padding: 11px 17px;
     background: transparent;
-    color: #aeb2cc;
-    border-radius: 9px;
+    color: #b9b9b9;
+    border: 1px solid #3b362c;
+    border-radius: 5px;
     cursor: pointer;
     font-size: 12px;
     font-weight: 700;
@@ -330,9 +359,9 @@ body {
 
 .filter-btn:hover,
 .filter-btn.active {
-    background: linear-gradient(100deg,#7c3aed,#5365e8);
-    color: white;
-    border-color: transparent;
+    background: linear-gradient(110deg,#9c793d,#d6b36a);
+    color: #15120b;
+    border-color: var(--gold);
 }
 
 /* CONNECTION GRID */
@@ -348,31 +377,32 @@ body {
 .connection-card {
     position: relative;
     overflow: hidden;
-    padding: 23px;
-    border-radius: 20px;
-    background: linear-gradient(145deg,#191d3a,#11152c);
-    border: 1px solid rgba(255,255,255,0.09);
+    padding: 25px;
+    background: linear-gradient(145deg,#1c1b18,#101010);
+    border: 1px solid rgba(214,179,106,0.22);
+    border-radius: 12px;
     transition: 0.35s;
-    animation: cardAppear 0.5s ease;
+    animation: fadeIn 0.5s ease;
 }
 
 .connection-card::before {
     content: "";
     position: absolute;
-    height: 3px;
-    left: 0;
-    right: 0;
     top: 0;
-    background: linear-gradient(90deg,var(--purple),var(--cyan),var(--pink));
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg,transparent,var(--gold),transparent);
 }
 
 .connection-card:hover {
     transform: translateY(-7px);
-    border-color: rgba(139,92,246,0.5);
-    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+    border-color: var(--gold);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4),
+                0 0 18px rgba(214,179,106,0.07);
 }
 
-@keyframes cardAppear {
+@keyframes fadeIn {
     from {
         opacity: 0;
         transform: translateY(15px);
@@ -383,26 +413,28 @@ body {
     }
 }
 
+/* PROFILE */
+
 .profile-top {
     display: flex;
     align-items: center;
-    gap: 14px;
-    margin-bottom: 22px;
+    gap: 15px;
+    margin-bottom: 23px;
 }
 
 .avatar {
-    width: 62px;
-    height: 62px;
+    width: 65px;
+    height: 65px;
     flex-shrink: 0;
-    border-radius: 18px;
-    background: linear-gradient(135deg,#8b5cf6,#22d3ee);
     display: grid;
     place-items: center;
-    font-size: 24px;
-    font-weight: 800;
-    color: white;
     overflow: hidden;
-    border: 2px solid rgba(255,255,255,0.15);
+    border-radius: 50%;
+    background: linear-gradient(135deg,#9c793d,#e5c77f);
+    border: 2px solid var(--gold);
+    color: #17130a;
+    font-size: 23px;
+    font-weight: 800;
 }
 
 .avatar img {
@@ -416,17 +448,18 @@ body {
 }
 
 .profile-info h3 {
+    color: #f5e8c8;
     font-size: 17px;
-    margin-bottom: 7px;
+    margin-bottom: 8px;
     overflow-wrap: anywhere;
 }
 
 .user-status {
     display: flex;
     align-items: center;
-    gap: 7px;
-    color: var(--muted);
+    gap: 8px;
     font-size: 12px;
+    color: var(--muted);
 }
 
 .status-dot {
@@ -436,50 +469,59 @@ body {
 }
 
 .online {
-    background: #22c55e;
-    box-shadow: 0 0 9px #22c55e;
+    background: #63d68a;
+    box-shadow: 0 0 9px #63d68a;
+    animation: pulse 1.8s infinite;
 }
 
 .offline {
-    background: #73788f;
+    background: #777;
 }
 
-/* SKILL DETAILS */
+@keyframes pulse {
+    50% {
+        box-shadow: 0 0 3px #63d68a;
+        opacity: 0.65;
+    }
+}
+
+/* SKILL INFO */
 
 .skill-info {
-    background: rgba(8,11,30,0.7);
+    background: rgba(0,0,0,0.35);
+    border: 1px solid rgba(214,179,106,0.12);
     padding: 16px;
-    border-radius: 13px;
-    border: 1px solid rgba(255,255,255,0.05);
-    margin-bottom: 16px;
+    border-radius: 7px;
+    margin-bottom: 17px;
 }
 
 .skill-info p {
+    color: #c1b9a8;
     font-size: 13px;
-    color: #b7bad0;
     margin: 8px 0;
     overflow-wrap: anywhere;
 }
 
 .skill-info strong {
-    color: #a78bfa;
+    color: var(--gold-light);
 }
+
+/* STATUS */
 
 .status-label {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 7px 12px;
-    background: rgba(34,197,94,0.12);
-    color: #4ade80;
-    border: 1px solid rgba(34,197,94,0.2);
+    padding: 8px 13px;
+    background: rgba(214,179,106,0.10);
+    color: var(--gold-light);
+    border: 1px solid rgba(214,179,106,0.25);
     border-radius: 30px;
     font-size: 11px;
     font-weight: 800;
     margin-bottom: 18px;
 }
 
-/* ACTION BUTTONS */
+/* BUTTONS */
 
 .actions {
     display: grid;
@@ -490,7 +532,7 @@ body {
 .actions button {
     padding: 12px 8px;
     border: none;
-    border-radius: 10px;
+    border-radius: 5px;
     cursor: pointer;
     font-size: 12px;
     font-weight: 800;
@@ -498,54 +540,55 @@ body {
 }
 
 .view-btn {
-    background: linear-gradient(110deg,#7c3aed,#6366f1);
-    color: white;
+    background: linear-gradient(110deg,#a27c3e,#e0bf78);
+    color: #17120a;
 }
 
 .chat-btn {
-    background: linear-gradient(110deg,#0891b2,#06b6d4);
-    color: white;
+    background: #e8e0ce;
+    color: #17120a;
 }
 
 .remove-btn {
     grid-column: span 2;
-    background: rgba(239,68,68,0.1);
-    color: #fb7185;
-    border: 1px solid rgba(239,68,68,0.2) !important;
+    background: transparent;
+    color: #d88b7c;
+    border: 1px solid rgba(216,139,124,0.3) !important;
 }
 
 .actions button:hover {
-    transform: translateY(-2px);
-    filter: brightness(1.15);
+    transform: translateY(-3px);
+    filter: brightness(1.12);
 }
 
-/* EMPTY / LOADING */
+/* EMPTY STATE */
 
 .message {
     grid-column: 1 / -1;
-    padding: 55px 20px;
     text-align: center;
-    background: rgba(22,25,51,0.9);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 20px;
+    padding: 55px 20px;
+    background: #151515;
+    border: 1px solid rgba(214,179,106,0.22);
+    border-radius: 12px;
     color: var(--muted);
-    line-height: 1.8;
+    line-height: 1.9;
 }
 
 .message h3 {
-    color: #c4b5fd;
-    font-size: 21px;
+    color: var(--gold-light);
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
     margin-bottom: 10px;
 }
 
 .message button {
     margin-top: 15px;
-    padding: 12px 20px;
-    border: 0;
-    border-radius: 10px;
-    background: linear-gradient(100deg,#7c3aed,#6366f1);
-    color: white;
-    font-weight: bold;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 5px;
+    background: linear-gradient(110deg,#a27c3e,#e0bf78);
+    color: #17120a;
+    font-weight: 800;
     cursor: pointer;
 }
 
@@ -553,21 +596,23 @@ body {
 
 .footer {
     text-align: center;
-    padding: 22px;
-    border-top: 1px solid rgba(255,255,255,0.07);
-    color: #777d9e;
+    padding: 25px 15px;
+    color: #858071;
+    border-top: 1px solid rgba(214,179,106,0.18);
     font-size: 12px;
+    letter-spacing: 1px;
 }
 
 /* RESPONSIVE */
 
 @media(max-width:750px) {
+
     .navbar {
         padding: 16px 5%;
     }
 
     .nav-links {
-        gap: 12px;
+        gap: 10px;
     }
 
     .nav-links a:not(.back-link) {
@@ -579,13 +624,12 @@ body {
     }
 
     .hero {
-        padding: 30px 23px;
+        padding: 38px 24px;
     }
 
     .hero::after {
-        font-size: 130px;
-        right: 0;
-        top: 0;
+        font-size: 65px;
+        right: 8%;
     }
 
     .stats-grid {
@@ -594,7 +638,7 @@ body {
     }
 
     .stat-card {
-        padding: 18px;
+        padding: 20px;
     }
 
     .tools-panel {
@@ -604,129 +648,185 @@ body {
     .filter-buttons {
         width: 100%;
     }
+
+    .filter-btn {
+        flex: 1;
+    }
 }
 
 @media(max-width:400px) {
+
     .connections-grid {
         grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 30px;
     }
 
     .actions button {
         font-size: 11px;
     }
 }
+
 </style>
 </head>
 
 <body>
 
-<div class="background-glow glow-one"></div>
-<div class="background-glow glow-two"></div>
-
 <nav class="navbar">
-    <div class="logo">✦ SkillSwap</div>
+
+    <div class="logo">SKILL<span>SWAP</span></div>
 
     <div class="nav-links">
         <a href="dashboard.html">Dashboard</a>
         <a href="explore.html">Explore</a>
         <a href="matches.html">Matches</a>
         <a href="requests.html">Requests</a>
-        <a href="dashboard.html" class="back-link">← Dashboard</a>
+        <a href="dashboard.html" class="back-link">
+            ← Dashboard
+        </a>
     </div>
+
 </nav>
 
 <main class="main">
 
     <section class="hero">
+
         <div class="hero-content">
+
             <div class="hero-label">
-                ✦ YOUR LEARNING NETWORK
+                YOUR PERSONAL LEARNING NETWORK
             </div>
 
-            <h1>Welcome to Your <span>Connection Hub!</span></h1>
+            <div class="hero-line"></div>
+
+            <h1>
+                Meaningful Connections.<br>
+                <span>Endless Possibilities.</span>
+            </h1>
 
             <p>
-                Great connections create great opportunities.
-                Meet your learning partners, exchange knowledge
-                and achieve more together.
+                Surround yourself with inspiring learners.
+                Share your knowledge, build valuable connections
+                and create opportunities for your future.
             </p>
+
         </div>
+
     </section>
+
+    <!-- STATISTICS -->
 
     <section class="stats-grid">
 
         <div class="stat-card">
+
             <div class="stat-top">
-                <div class="stat-icon purple-icon">🤝</div>
+                <div class="stat-icon">♧</div>
             </div>
+
             <h2 id="totalConnections">0</h2>
             <p>Total Connections</p>
+
         </div>
 
         <div class="stat-card">
+
             <div class="stat-top">
-                <div class="stat-icon cyan-icon">🟢</div>
+                <div class="stat-icon">●</div>
             </div>
+
             <h2 id="onlineConnections">0</h2>
             <p>Members Online</p>
+
         </div>
 
         <div class="stat-card">
+
             <div class="stat-top">
-                <div class="stat-icon pink-icon">💬</div>
+                <div class="stat-icon">✉</div>
             </div>
+
             <h2 id="unreadCount">0</h2>
             <p>Unread Messages</p>
+
         </div>
 
     </section>
 
+    <!-- CONNECTION HEADER -->
+
     <section class="section-header">
+
         <div class="section-title">
-            <h2>✦ Your Learning Partners</h2>
-            <p>People who are growing and learning with you.</p>
+
+            <h2>
+                Your <span>Learning Partners</span>
+            </h2>
+
+            <p>
+                Every connection is a new opportunity to grow.
+            </p>
+
         </div>
 
         <div class="connection-total" id="connectionCountLabel">
             0 CONNECTIONS
         </div>
+
     </section>
+
+    <!-- SEARCH AND FILTER -->
 
     <section class="tools-panel">
 
         <div class="search-box">
+
             <span class="search-icon">⌕</span>
+
             <input
                 type="text"
                 id="searchInput"
-                placeholder="Search by member name or skill..."
+                placeholder="Search members or skills..."
             >
+
         </div>
 
         <div class="filter-buttons">
-            <button class="filter-btn active"
+
+            <button
+                class="filter-btn active"
                 onclick="filterConnections('all', this)">
                 All
             </button>
 
-            <button class="filter-btn"
+            <button
+                class="filter-btn"
                 onclick="filterConnections('online', this)">
                 Online
             </button>
 
-            <button class="filter-btn"
+            <button
+                class="filter-btn"
                 onclick="filterConnections('offline', this)">
                 Offline
             </button>
+
         </div>
 
     </section>
 
-    <section class="connections-grid" id="connectionsContainer">
+    <!-- CONNECTION CARDS -->
+
+    <section
+        class="connections-grid"
+        id="connectionsContainer">
 
         <div class="message">
-            <h3>Loading Your Connections...</h3>
-            Please wait while we prepare your learning network.
+            <h3>Preparing Your Network</h3>
+            Please wait while your connections are loading.
         </div>
 
     </section>
@@ -734,9 +834,11 @@ body {
 </main>
 
 <footer class="footer">
-    © 2026 SkillSwap | Learn Together. Grow Together. ✦
+    SKILLSWAP © 2026 | LEARN • CONNECT • ACHIEVE
 </footer>
+
 <script>
+
 const API_BASE_URL = "https://skillswap-backend-app.onrender.com";
 
 let isLoadingConnections = false;
@@ -745,6 +847,7 @@ let currentFilter = "all";
 
 // GET LOGGED-IN USER
 function getLoggedInUser() {
+
     try {
         return JSON.parse(
             localStorage.getItem("skillSwapUser") || "null"
@@ -753,6 +856,7 @@ function getLoggedInUser() {
         return null;
     }
 }
+
 
 // LOAD CONNECTIONS
 async function loadConnections() {
@@ -767,9 +871,10 @@ async function loadConnections() {
     const loggedInUser = getLoggedInUser();
 
     if (!loggedInUser || !loggedInUser.id) {
+
         container.innerHTML = `
             <div class="message">
-                <h3>Please Login First!</h3>
+                <h3>Please Login First</h3>
                 <p>Login to view your connections.</p>
                 <button onclick="location.href='login.html'">
                     Login Now
@@ -783,8 +888,11 @@ async function loadConnections() {
     try {
 
         const [response, usersResponse] = await Promise.all([
+
             fetch(`${API_BASE_URL}/api/requests`),
+
             fetch(`${API_BASE_URL}/api/users`)
+
         ]);
 
         if (!response.ok || !usersResponse.ok) {
@@ -794,36 +902,54 @@ async function loadConnections() {
         const requests = await response.json();
         const users = await usersResponse.json();
 
+        // GET ACCEPTED CONNECTIONS
         const acceptedRequests = requests.filter(request =>
+
             Number(request.receiverId) === Number(loggedInUser.id) &&
             request.status === "ACCEPTED"
+
         );
 
+        // REMOVE DUPLICATES
         const uniqueConnections = acceptedRequests.filter(
             (request, index, self) =>
+
                 index === self.findIndex(item =>
+
                     Number(item.senderId) === Number(request.senderId) &&
+
                     (item.skillName || "").trim().toLowerCase() ===
                     (request.skillName || "").trim().toLowerCase()
+
                 )
         );
 
         allConnections = uniqueConnections.map(request => {
 
             const sender = users.find(user =>
+
                 Number(user.id) === Number(request.senderId)
+
             );
 
             return {
-                request,
-                sender,
+
+                request: request,
+
+                sender: sender,
+
                 name: sender ? sender.name : "Unknown User",
+
                 skill: request.skillName || "Not specified",
+
                 online: Boolean(sender && sender.online)
+
             };
+
         });
 
         updateStatistics();
+
         renderConnections();
 
     } catch (error) {
@@ -837,8 +963,11 @@ async function loadConnections() {
             </div>`;
 
     } finally {
+
         isLoadingConnections = false;
+
     }
+
 }
 
 
@@ -847,20 +976,25 @@ function updateStatistics() {
 
     const total = allConnections.length;
 
-    const online = allConnections.filter(
-        connection => connection.online
+    const online = allConnections.filter(connection =>
+
+        connection.online
+
     ).length;
 
-    document.getElementById("totalConnections").textContent = total;
+    document.getElementById("totalConnections").textContent =
+        total;
 
-    document.getElementById("onlineConnections").textContent = online;
+    document.getElementById("onlineConnections").textContent =
+        online;
 
     document.getElementById("connectionCountLabel").textContent =
         `${total} CONNECTIONS`;
+
 }
 
 
-// RENDER CONNECTION CARDS
+// RENDER CONNECTIONS
 function renderConnections() {
 
     const container =
@@ -872,43 +1006,61 @@ function renderConnections() {
         .trim()
         .toLowerCase();
 
-    let filtered = allConnections.filter(connection => {
+    const filtered = allConnections.filter(connection => {
 
         const matchesSearch =
+
             connection.name.toLowerCase().includes(searchValue) ||
+
             connection.skill.toLowerCase().includes(searchValue);
 
         const matchesFilter =
+
             currentFilter === "all" ||
+
             (currentFilter === "online" && connection.online) ||
+
             (currentFilter === "offline" && !connection.online);
 
         return matchesSearch && matchesFilter;
+
     });
+
 
     if (filtered.length === 0) {
 
         const hasConnections = allConnections.length > 0;
 
         container.innerHTML = `
-            <div class="message">
-                <h3>${hasConnections
-                    ? "No Matching Connections Found"
-                    : "No Connections Yet! 💜"}</h3>
 
-                <p>${hasConnections
-                    ? "Try another name, skill or filter."
-                    : "Explore new skills and build your learning network."}</p>
+            <div class="message">
+
+                <h3>
+                    ${hasConnections
+                        ? "No Matching Connections Found"
+                        : "Your Journey Starts Here"}
+                </h3>
+
+                <p>
+                    ${hasConnections
+                        ? "Try searching with another name or skill."
+                        : "Explore members and find your next learning partner."}
+                </p>
 
                 ${hasConnections ? "" : `
+
                     <button onclick="location.href='explore.html'">
                         Explore Members
                     </button>
+
                 `}
+
             </div>`;
 
         return;
+
     }
+
 
     container.innerHTML = "";
 
@@ -917,20 +1069,29 @@ function renderConnections() {
         const request = connection.request;
         const sender = connection.sender;
 
+        // MAIN CARD
         const card = document.createElement("div");
+
         card.className = "connection-card";
 
-        // PROFILE TOP
+
+        // PROFILE SECTION
         const profileTop = document.createElement("div");
+
         profileTop.className = "profile-top";
 
+
+        // PROFILE IMAGE
         const avatar = document.createElement("div");
+
         avatar.className = "avatar";
 
         if (sender && sender.photo) {
 
             const img = document.createElement("img");
+
             img.src = sender.photo;
+
             img.alt = "Profile photo";
 
             avatar.appendChild(img);
@@ -939,73 +1100,115 @@ function renderConnections() {
 
             avatar.textContent =
                 connection.name.charAt(0).toUpperCase();
+
         }
 
+
+        // NAME AND STATUS
         const profileInfo = document.createElement("div");
+
         profileInfo.className = "profile-info";
 
         const name = document.createElement("h3");
+
         name.textContent = connection.name;
 
         const status = document.createElement("div");
+
         status.className = "user-status";
 
         const dot = document.createElement("span");
-        dot.className =
-            `status-dot ${connection.online ? "online" : "offline"}`;
+
+        dot.className = connection.online
+            ? "status-dot online"
+            : "status-dot offline";
 
         const statusText = document.createElement("span");
-        statusText.textContent =
-            connection.online ? "Online now" : "Currently offline";
+
+        statusText.textContent = connection.online
+            ? "Online now"
+            : "Currently offline";
 
         status.append(dot, statusText);
+
         profileInfo.append(name, status);
+
         profileTop.append(avatar, profileInfo);
 
-        // SKILL INFORMATION
+
+        // SKILL DETAILS
         const skillInfo = document.createElement("div");
+
         skillInfo.className = "skill-info";
 
         const skill = document.createElement("p");
+
         skill.innerHTML = "<strong>✦ Exchange Skill:</strong> ";
+
         skill.appendChild(
             document.createTextNode(connection.skill)
         );
 
         const connectionId = document.createElement("p");
+
         connectionId.innerHTML = "<strong>Connection ID:</strong> ";
+
         connectionId.appendChild(
             document.createTextNode(String(request.id))
         );
 
         skillInfo.append(skill, connectionId);
 
+
         // ACCEPTED STATUS
         const acceptedLabel = document.createElement("span");
+
         acceptedLabel.className = "status-label";
+
         acceptedLabel.textContent = "✓ Successfully Connected";
+
 
         // ACTION BUTTONS
         const actions = document.createElement("div");
+
         actions.className = "actions";
 
+
+        // VIEW PROFILE
         const viewButton = document.createElement("button");
+
         viewButton.className = "view-btn";
+
         viewButton.textContent = "View Profile";
+
         viewButton.onclick = () =>
+
             viewSenderProfile(request.senderId);
 
+
+        // CHAT
         const chatButton = document.createElement("button");
+
         chatButton.className = "chat-btn";
-        chatButton.textContent = "💬 Chat Now";
+
+        chatButton.textContent = "✉ Chat Now";
+
         chatButton.onclick = () =>
+
             openChat(request.senderId);
 
+
+        // REMOVE
         const removeButton = document.createElement("button");
+
         removeButton.className = "remove-btn";
-        removeButton.textContent = "✕ Remove Connection";
+
+        removeButton.textContent = "Remove Connection";
+
         removeButton.onclick = () =>
+
             removeConnection(request.id);
+
 
         actions.append(
             viewButton,
@@ -1021,7 +1224,9 @@ function renderConnections() {
         );
 
         container.appendChild(card);
+
     });
+
 }
 
 
@@ -1038,16 +1243,19 @@ function filterConnections(filter, button) {
     currentFilter = filter;
 
     document.querySelectorAll(".filter-btn").forEach(btn => {
+
         btn.classList.remove("active");
+
     });
 
     button.classList.add("active");
 
     renderConnections();
+
 }
 
 
-// LOAD UNREAD MESSAGE COUNT
+// LOAD UNREAD COUNT
 async function loadUnreadCount() {
 
     const loggedInUser = getLoggedInUser();
@@ -1057,16 +1265,21 @@ async function loadUnreadCount() {
     try {
 
         const response = await fetch(
+
             `${API_BASE_URL}/api/messages/unread-count?userId=${encodeURIComponent(loggedInUser.id)}`
+
         );
 
         if (!response.ok) {
+
             throw new Error("Unable to fetch unread count");
+
         }
 
         const count = await response.json();
 
         document.getElementById("unreadCount").textContent =
+
             Number(count) || 0;
 
     } catch (error) {
@@ -1074,6 +1287,7 @@ async function loadUnreadCount() {
         console.error("Unread count error:", error);
 
     }
+
 }
 
 
@@ -1081,7 +1295,9 @@ async function loadUnreadCount() {
 async function removeConnection(requestId) {
 
     const confirmDelete = confirm(
+
         "Are you sure you want to remove this connection?"
+
     );
 
     if (!confirmDelete) return;
@@ -1089,12 +1305,19 @@ async function removeConnection(requestId) {
     try {
 
         const response = await fetch(
+
             `${API_BASE_URL}/api/requests/${requestId}`,
-            { method: "DELETE" }
+
+            {
+                method: "DELETE"
+            }
+
         );
 
         if (!response.ok) {
+
             throw new Error("Unable to remove connection");
+
         }
 
         alert("Connection removed successfully!");
@@ -1108,6 +1331,7 @@ async function removeConnection(requestId) {
         alert("Failed to remove connection. Please try again.");
 
     }
+
 }
 
 
@@ -1115,6 +1339,7 @@ async function removeConnection(requestId) {
 function openChat(userId) {
 
     window.location.href =
+
         "chat.html?receiverId=" + encodeURIComponent(userId);
 
 }
@@ -1124,11 +1349,15 @@ function openChat(userId) {
 function viewSenderProfile(senderId) {
 
     if (!senderId) {
+
         alert("User ID not found!");
+
         return;
+
     }
 
     window.location.href =
+
         "view-profile.html?id=" + encodeURIComponent(senderId);
 
 }
@@ -1136,9 +1365,13 @@ function viewSenderProfile(senderId) {
 
 // INITIAL LOAD
 loadConnections();
+
 loadUnreadCount();
 
+
+// AUTO REFRESH
 setInterval(loadConnections, 5000);
+
 setInterval(loadUnreadCount, 5000);
 
 </script>

@@ -1,95 +1,282 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SkillSwap - Admin Login</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillSwap - Admin Login</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
 
-        body {
-            margin: 0;
-            background: #f5f6ff;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #eeedff, #f8f8ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
 
-        .login-box {
-            background: white;
-            width: 350px;
-            padding: 35px;
-            border-radius: 15px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-        }
+.login-wrapper {
+    width: 100%;
+    max-width: 430px;
+}
 
-        h2 {
-            text-align: center;
-            color: #635bff;
-        }
+.brand {
+    text-align: center;
+    color: #635bff;
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
 
-        input {
-            width: 100%;
-            padding: 13px;
-            margin: 12px 0;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-        }
+.login-box {
+    background: white;
+    padding: 38px 32px;
+    border-radius: 20px;
+    box-shadow: 0 12px 40px rgba(60,50,150,0.10);
+}
 
-        button {
-            width: 100%;
-            padding: 13px;
-            background: #635bff;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            margin-top: 12px;
-        }
+.admin-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 18px;
+    background: #eeedff;
+    color: #635bff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    margin: 0 auto 20px;
+}
 
-        #message {
-            text-align: center;
-            margin-top: 15px;
-        }
-    </style>
+h2 {
+    text-align: center;
+    color: #252545;
+    font-size: 25px;
+    margin-bottom: 9px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #888;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 9px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+input:focus {
+    border-color: #635bff;
+    box-shadow: 0 0 0 3px rgba(99,91,255,0.1);
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 65px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #635bff;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 12px;
+    width: auto;
+    padding: 5px;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 15px;
+    background: #635bff;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: 0.2s;
+}
+
+.login-btn:hover {
+    background: #5148e5;
+}
+
+.login-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#message {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    color: #635bff;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 25px;
+}
+
+.footer {
+    text-align: center;
+    color: #999;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+@media(max-width:480px) {
+    .login-box {
+        padding: 30px 22px;
+    }
+
+    .brand {
+        font-size: 26px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-<div class="login-box">
-    <h2>SkillSwap Admin</h2>
+<div class="login-wrapper">
 
-    <form id="adminForm">
-        <input type="email" id="email"
-               placeholder="Admin Email" required>
+    <div class="brand">SkillSwap.</div>
 
-        <input type="password" id="password"
-               placeholder="Admin Password" required>
+    <div class="login-box">
 
-        <button type="submit">Admin Login</button>
-    </form>
+        <div class="admin-icon">♙</div>
 
-    <p id="message"></p>
+        <h2>Admin Login</h2>
+
+        <p class="subtitle">
+            Sign in to access the administration dashboard.
+        </p>
+
+        <form id="adminForm">
+
+            <div class="input-group">
+                <label for="email">Admin Email</label>
+
+                <input type="email" id="email"
+                       placeholder="Enter admin email"
+                       autocomplete="username"
+                       required>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+
+                <div class="password-wrapper">
+                    <input type="password" id="password"
+                           placeholder="Enter admin password"
+                           autocomplete="current-password"
+                           required>
+
+                    <button type="button"
+                            class="toggle-password"
+                            id="togglePassword">
+                        SHOW
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="login-btn" id="loginBtn">
+                Admin Login
+            </button>
+
+        </form>
+
+        <p id="message" role="status" aria-live="polite"></p>
+
+        <a href="index.html" class="back-link">
+            ← Back to Home
+        </a>
+
+    </div>
+
+    <div class="footer">
+        SkillSwap Admin Panel
+    </div>
+
 </div>
 
 <script>
 const API_BASE_URL = "https://skillswap-backend-app.onrender.com";
 
-document.getElementById("adminForm").addEventListener("submit",
-async function(event) {
+const adminForm = document.getElementById("adminForm");
+const message = document.getElementById("message");
+const loginBtn = document.getElementById("loginBtn");
+const passwordInput = document.getElementById("password");
+const togglePassword = document.getElementById("togglePassword");
+
+togglePassword.addEventListener("click", function() {
+
+    if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        togglePassword.innerText = "HIDE";
+    } else {
+        passwordInput.type = "password";
+        togglePassword.innerText = "SHOW";
+    }
+
+});
+
+adminForm.addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
-    const email = document.getElementById("email").value;
-    const password = document.getElementById("password").value;
-    const message = document.getElementById("message");
+    const email = document.getElementById("email").value.trim();
+    const password = passwordInput.value;
+
+    message.innerText = "";
+
+    loginBtn.disabled = true;
+    loginBtn.innerText = "Signing In...";
 
     try {
+
         const response = await fetch(
             `${API_BASE_URL}/api/admin/login`,
             {
@@ -110,21 +297,31 @@ async function(event) {
         console.log("Login response:", response.status, result);
 
         if (!response.ok) {
-            message.style.color = "red";
-            message.innerText = result.message || "Admin login failed!";
+            message.style.color = "#e53935";
+            message.innerText =
+                result.message || "Admin login failed!";
             return;
         }
 
-        message.style.color = "green";
+        message.style.color = "#168545";
         message.innerText = "Login Successful!";
 
         window.location.href = "admin.html";
 
     } catch (error) {
-        message.style.color = "red";
+
+        message.style.color = "#e53935";
         message.innerText = "Backend connection failed!";
+
         console.error("ADMIN LOGIN ERROR:", error);
+
+    } finally {
+
+        loginBtn.disabled = false;
+        loginBtn.innerText = "Admin Login";
+
     }
+
 });
 </script>
 

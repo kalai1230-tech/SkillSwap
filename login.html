@@ -1,86 +1,113 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SkillSwap - Login</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillSwap - Login</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
 
-        body {
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(135deg, #eef0ff, #dfe2ff);
-        }
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #0b1020, #1b2140);
+}
 
-        .login-box {
-            width: 400px;
-            background: white;
-            padding: 40px;
-            border-radius: 18px;
-            box-shadow: 0 10px 35px rgba(0,0,0,0.1);
-        }
+.login-box {
+    width: 100%;
+    max-width: 420px;
+    background: #151d33;
+    padding: 40px;
+    border-radius: 18px;
+    border: 1px solid #303b5b;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.35);
+}
 
-        h1 {
-            text-align: center;
-            color: #635bff;
-            margin-bottom: 10px;
-        }
+h1 {
+    text-align: center;
+    color: #958bff;
+    margin-bottom: 10px;
+}
 
-        .subtitle {
-            text-align: center;
-            color: #777;
-            margin-bottom: 25px;
-        }
+.subtitle {
+    text-align: center;
+    color: #b4bad0;
+    margin-bottom: 25px;
+}
 
-        label {
-            display: block;
-            margin: 18px 0 7px;
-            font-weight: bold;
-        }
+label {
+    display: block;
+    margin: 18px 0 7px;
+    color: #e4e7f2;
+    font-weight: bold;
+}
 
-        input {
-            width: 100%;
-            padding: 13px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            outline: none;
-        }
+input {
+    width: 100%;
+    padding: 13px;
+    background: #0d1428;
+    color: white;
+    border: 1px solid #394461;
+    border-radius: 8px;
+    outline: none;
+}
 
-        input:focus {
-            border-color: #635bff;
-        }
+input:focus {
+    border-color: #958bff;
+}
 
-        button {
-            width: 100%;
-            padding: 14px;
-            margin-top: 25px;
-            background: #635bff;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            cursor: pointer;
-        }
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 25px;
+    background: #7165ff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
 
-        .signup {
-            text-align: center;
-            margin-top: 20px;
-        }
+button:hover {
+    background: #8b80ff;
+}
 
-        a {
-            color: #635bff;
-            text-decoration: none;
-        }
-    </style>
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.signup {
+    text-align: center;
+    margin-top: 20px;
+    color: #b4bad0;
+}
+
+a {
+    color: #a49aff;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+@media(max-width: 480px) {
+    .login-box {
+        padding: 28px 22px;
+    }
+}
+</style>
 </head>
 
 <body>
@@ -104,7 +131,7 @@
                placeholder="Enter your password"
                required>
 
-        <button type="submit">Login</button>
+        <button type="submit" id="loginButton">Login</button>
 
     </form>
 
@@ -117,6 +144,10 @@
         <a href="register.html">Create Account</a>
     </p>
 
+    <p style="text-align:center; margin-top:20px;">
+        <a href="index.html">← Back to Home</a>
+    </p>
+
 </div>
 
 <script>
@@ -124,6 +155,7 @@
 const API_BASE_URL = "https://skillswap-backend-app.onrender.com";
 
 const loginForm = document.getElementById("loginForm");
+const loginButton = document.getElementById("loginButton");
 
 loginForm.addEventListener("submit", async function(event) {
 
@@ -132,19 +164,18 @@ loginForm.addEventListener("submit", async function(event) {
     const email = document.getElementById("loginEmail").value.trim();
     const password = document.getElementById("loginPassword").value;
 
-    try {
+    loginButton.disabled = true;
+    loginButton.textContent = "Logging in...";
 
-        // BCrypt Login API
+    try {
 
         const response = await fetch(
             `${API_BASE_URL}/api/users/login`,
             {
                 method: "POST",
-
                 headers: {
                     "Content-Type": "application/json"
                 },
-
                 body: JSON.stringify({
                     email: email,
                     password: password
@@ -155,27 +186,14 @@ loginForm.addEventListener("submit", async function(event) {
         const result = await response.json();
 
         if (!response.ok) {
-            throw new Error(
-                result.message || "Invalid email or password"
-            );
+            throw new Error(result.message || "Invalid email or password");
         }
 
         const loggedInUser = result;
 
-        // Update online status
-
-        const onlineResponse = await fetch(
-            `${API_BASE_URL}/api/users/${loggedInUser.id}/online?online=true`,
-            {
-                method: "PUT"
-            }
-        );
-
-        if (!onlineResponse.ok) {
-            throw new Error("Online status update failed");
+        if (!loggedInUser.id) {
+            throw new Error("User details not received from server");
         }
-
-        loggedInUser.online = true;
 
         localStorage.setItem(
             "skillSwapUser",
@@ -184,15 +202,27 @@ loginForm.addEventListener("submit", async function(event) {
 
         sessionStorage.setItem("isLoggedIn", "true");
 
+        // Online status update is attempted separately.
+        try {
+            await fetch(
+                `${API_BASE_URL}/api/users/${loggedInUser.id}/online?online=true`,
+                { method: "PUT" }
+            );
+        } catch (onlineError) {
+            console.log("Online status update failed:", onlineError);
+        }
+
         alert("Login successful!");
 
         window.location.href = "dashboard.html";
 
     } catch (error) {
 
-        console.error(error);
-
+        console.error("Login error:", error);
         alert("Login failed: " + error.message);
+
+        loginButton.disabled = false;
+        loginButton.textContent = "Login";
 
     }
 

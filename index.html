@@ -561,6 +561,39 @@ footer {
     </div>
 
 </footer>
+<div class="cursor-glow" id="cursorGlow"></div>
 
+<style>
+.cursor-glow {
+    position: fixed;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(137, 85, 255, 0.20),
+        transparent 70%
+    );
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+    transition: left 0.12s ease, top 0.12s ease;
+}
+
+@media (hover: none) {
+    .cursor-glow {
+        display: none;
+    }
+}
+</style>
+
+<script>
+const cursorGlow = document.getElementById("cursorGlow");
+
+document.addEventListener("mousemove", function(event) {
+    cursorGlow.style.left = event.clientX + "px";
+    cursorGlow.style.top = event.clientY + "px";
+});
+</script>
 </body>
 </html>

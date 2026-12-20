@@ -13,92 +13,129 @@
     font-family: Arial, sans-serif;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    background: #0b1020;
-    color: #fff;
+    background: #f8f9ff;
+    color: #20223a;
 }
 
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 22px 7%;
-    background: #11182b;
-    border-bottom: 1px solid #252e49;
+    padding: 20px 7%;
+    background: white;
+    box-shadow: 0 3px 18px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: 18px;
 }
 
 .logo {
-    font-size: 28px;
+    font-size: 27px;
     font-weight: bold;
-    color: #958bff;
+    color: #635bff;
 }
 
 nav {
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 20px;
     flex-wrap: wrap;
 }
 
 nav a {
-    color: #d5d9e8;
+    color: #555873;
     text-decoration: none;
     font-size: 14px;
+    font-weight: 600;
     transition: 0.3s;
 }
 
 nav a:hover {
-    color: #958bff;
+    color: #635bff;
 }
 
 button {
-    background: #7165ff;
+    background: #635bff;
     color: white;
     border: none;
-    padding: 13px 23px;
-    border-radius: 8px;
+    padding: 13px 24px;
+    border-radius: 9px;
     cursor: pointer;
     font-weight: bold;
+    font-size: 14px;
     transition: 0.3s;
 }
 
 button:hover {
-    background: #8b80ff;
-    transform: translateY(-3px);
+    background: #5148e5;
+    transform: translateY(-2px);
 }
 
 .hero {
-    padding: 120px 8%;
+    padding: 115px 8%;
     text-align: center;
-    background: linear-gradient(135deg, #171d39, #0b1020);
+    background: linear-gradient(135deg, #eeedff, #f8f9ff, #e9e8ff);
+}
+
+.hero-tag {
+    display: inline-block;
+    background: white;
+    color: #635bff;
+    padding: 10px 19px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(99,91,255,0.08);
 }
 
 .hero h1 {
     font-size: 58px;
+    line-height: 1.2;
     margin-bottom: 22px;
+    color: #20223a;
 }
 
 .hero h1 span {
-    color: #958bff;
+    color: #635bff;
 }
 
 .hero p {
     font-size: 18px;
-    color: #b4bad0;
+    color: #666982;
     line-height: 1.8;
-    margin-bottom: 30px;
+    margin-bottom: 32px;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 13px;
+    flex-wrap: wrap;
 }
 
 .secondary {
-    background: transparent;
-    border: 1px solid #958bff;
-    margin-left: 10px;
+    background: white;
+    color: #635bff;
+    border: 1px solid #635bff;
 }
 
 .secondary:hover {
-    background: #7165ff;
+    background: #635bff;
+    color: white;
+}
+
+.hero-note {
+    margin-top: 35px;
+    color: #777990;
+    font-size: 13px;
 }
 
 .skills, .about {
@@ -106,14 +143,25 @@ button:hover {
     text-align: center;
 }
 
+.section-label {
+    color: #635bff;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
 .skills h2, .about h2 {
-    font-size: 35px;
+    font-size: 36px;
     margin-bottom: 15px;
+    color: #252641;
 }
 
 .subtitle {
-    color: #aab1c8;
+    color: #777990;
     margin-bottom: 40px;
+    line-height: 1.7;
 }
 
 .skill-container {
@@ -124,36 +172,56 @@ button:hover {
 }
 
 .skill-card, .step-card {
-    background: #151d33;
+    background: white;
     padding: 32px 20px;
-    border-radius: 16px;
-    border: 1px solid #293451;
+    border-radius: 17px;
+    border: 1px solid #e9e9f5;
     transition: 0.3s;
 }
 
 .skill-card:hover, .step-card:hover {
-    transform: translateY(-8px);
-    border-color: #8175ff;
-    box-shadow: 0 12px 30px rgba(99,91,255,0.15);
+    transform: translateY(-7px);
+    border-color: #b7b1ff;
+    box-shadow: 0 12px 30px rgba(99,91,255,0.10);
 }
 
 .skill-icon {
-    font-size: 42px;
-    margin-bottom: 18px;
+    width: 70px;
+    height: 70px;
+    line-height: 70px;
+    background: #efeeff;
+    border-radius: 18px;
+    font-size: 34px;
+    margin: 0 auto 20px;
 }
 
 .skill-card h3, .step-card h3 {
-    color: #a49aff;
-    margin-bottom: 15px;
+    color: #39365f;
+    margin-bottom: 14px;
+    font-size: 19px;
 }
 
 .skill-card p, .step-card p {
-    color: #b4bad0;
+    color: #777990;
     line-height: 1.7;
+    font-size: 14px;
+}
+
+.skill-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: #635bff;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.skill-link:hover {
+    text-decoration: underline;
 }
 
 .about {
-    background: #10172a;
+    background: #f0efff;
 }
 
 .steps-container {
@@ -168,16 +236,46 @@ button:hover {
     height: 55px;
     line-height: 55px;
     margin: 0 auto 20px;
-    border-radius: 50%;
-    background: #7165ff;
+    border-radius: 17px;
+    background: #635bff;
+    color: white;
     font-size: 20px;
     font-weight: bold;
 }
 
+.cta {
+    margin: 75px 8%;
+    padding: 65px 25px;
+    text-align: center;
+    background: linear-gradient(135deg, #635bff, #8178ff);
+    border-radius: 22px;
+    color: white;
+}
+
+.cta h2 {
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.cta p {
+    line-height: 1.8;
+    margin-bottom: 25px;
+    color: #eeedff;
+}
+
+.cta button {
+    background: white;
+    color: #635bff;
+}
+
+.cta button:hover {
+    background: #f0efff;
+}
+
 .footer {
-    background: #080d1a;
+    background: #20223a;
+    color: white;
     padding: 55px 8% 20px;
-    border-top: 1px solid #252e49;
 }
 
 .footer-content {
@@ -188,14 +286,15 @@ button:hover {
 }
 
 .footer-brand h2 {
-    color: #958bff;
-    font-size: 30px;
+    color: #958dff;
+    font-size: 29px;
     margin-bottom: 15px;
 }
 
 .footer-brand p {
-    color: #b4bad0;
+    color: #c0c2d5;
     line-height: 1.8;
+    font-size: 14px;
 }
 
 .footer-links h3 {
@@ -204,44 +303,70 @@ button:hover {
 
 .footer-links a {
     display: block;
-    color: #b4bad0;
+    color: #c0c2d5;
     text-decoration: none;
     margin-bottom: 13px;
+    font-size: 14px;
 }
 
 .footer-links a:hover {
-    color: #958bff;
+    color: #958dff;
 }
 
 .footer-bottom {
-    border-top: 1px solid #293451;
+    border-top: 1px solid #41435c;
     padding-top: 20px;
     text-align: center;
-    color: #929ab2;
+    color: #aeb0c5;
     line-height: 1.8;
+    font-size: 13px;
 }
 
-@media(max-width: 900px) {
+@media(max-width: 1050px) {
     header {
-        flex-direction: column;
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
     }
 
     .skill-container, .steps-container {
         grid-template-columns: repeat(2, 1fr);
     }
-
-    .hero h1 {
-        font-size: 44px;
-    }
 }
 
 @media(max-width: 600px) {
+    header {
+        padding: 18px 5%;
+    }
+
     nav {
-        justify-content: center;
+        gap: 13px;
     }
 
     nav a {
-        font-size: 13px;
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 80px 6%;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .skills, .about {
+        padding: 65px 6%;
+    }
+
+    .skills h2, .about h2 {
+        font-size: 29px;
     }
 
     .skill-container, .steps-container,
@@ -249,12 +374,17 @@ button:hover {
         grid-template-columns: 1fr;
     }
 
-    .hero h1 {
-        font-size: 36px;
+    .cta {
+        margin: 50px 5%;
+        padding: 45px 20px;
     }
 
-    .hero {
-        padding: 85px 6%;
+    .cta h2 {
+        font-size: 27px;
+    }
+
+    .footer {
+        padding: 45px 7% 20px;
     }
 }
 </style>
@@ -282,25 +412,41 @@ button:hover {
 </header>
 
 <section class="hero" id="home">
-    <h1>Learn. <span>Teach.</span> Grow.</h1>
+
+    <div class="hero-tag">✨ Welcome to SkillSwap</div>
+
+    <h1>Learn. <span>Teach.</span><br>Grow Together.</h1>
 
     <p>
         Share what you know. Discover what you don't.<br>
-        Connect with learners around the world.
+        Connect with learners and exchange skills.
     </p>
 
-    <a href="explore.html">
-        <button>Explore Skills</button>
-    </a>
+    <div class="hero-buttons">
+        <a href="explore.html">
+            <button>Explore Skills →</button>
+        </a>
 
-    <a href="register.html">
-        <button class="secondary">Join Now</button>
-    </a>
+        <a href="register.html">
+            <button class="secondary">Join Now</button>
+        </a>
+    </div>
+
+    <div class="hero-note">
+        Learn something new. Share your knowledge. Build connections.
+    </div>
+
 </section>
 
 <section class="skills" id="skills">
+
+    <div class="section-label">Discover & Learn</div>
+
     <h2>Explore Popular Skills</h2>
-    <p class="subtitle">Discover skills and start learning today.</p>
+
+    <p class="subtitle">
+        Discover new skills and connect with people who love sharing knowledge.
+    </p>
 
     <div class="skill-container">
 
@@ -308,33 +454,43 @@ button:hover {
             <div class="skill-icon">💻</div>
             <h3>Programming</h3>
             <p>Learn Java, Python and Web Development.</p>
+            <a href="explore.html" class="skill-link">Explore Skills →</a>
         </div>
 
         <div class="skill-card">
             <div class="skill-icon">🗣️</div>
             <h3>English Speaking</h3>
-            <p>Improve your communication skills.</p>
+            <p>Improve your communication and speaking skills.</p>
+            <a href="explore.html" class="skill-link">Explore Skills →</a>
         </div>
 
         <div class="skill-card">
             <div class="skill-icon">🎨</div>
             <h3>Graphic Design</h3>
-            <p>Learn creative design and editing.</p>
+            <p>Learn creative design and editing techniques.</p>
+            <a href="explore.html" class="skill-link">Explore Skills →</a>
         </div>
 
         <div class="skill-card">
             <div class="skill-icon">📸</div>
             <h3>Photography</h3>
-            <p>Discover photography techniques.</p>
+            <p>Discover photography and creative techniques.</p>
+            <a href="explore.html" class="skill-link">Explore Skills →</a>
         </div>
 
     </div>
+
 </section>
 
 <section class="about" id="about">
 
+    <div class="section-label">Simple Process</div>
+
     <h2>How SkillSwap Works</h2>
-    <p class="subtitle">Start your learning journey in four simple steps.</p>
+
+    <p class="subtitle">
+        Start your learning journey in four simple steps.
+    </p>
 
     <div class="steps-container">
 
@@ -347,22 +503,38 @@ button:hover {
         <div class="step-card">
             <div class="step-number">02</div>
             <h3>Share Skills</h3>
-            <p>Add the skills you can teach to other people.</p>
+            <p>Add the skills you can teach and want to learn.</p>
         </div>
 
         <div class="step-card">
             <div class="step-number">03</div>
             <h3>Find Matches</h3>
-            <p>Discover people who want to exchange skills.</p>
+            <p>Discover people who want to exchange skills with you.</p>
         </div>
 
         <div class="step-card">
             <div class="step-number">04</div>
             <h3>Connect & Learn</h3>
-            <p>Connect with others and grow together.</p>
+            <p>Connect with others and grow your knowledge together.</p>
         </div>
 
     </div>
+
+</section>
+
+<section class="cta">
+
+    <h2>Ready to Start Learning?</h2>
+
+    <p>
+        Join SkillSwap and discover a community where everyone<br>
+        has something valuable to teach and learn.
+    </p>
+
+    <a href="register.html">
+        <button>Create Your Account →</button>
+    </a>
+
 </section>
 
 <footer class="footer">

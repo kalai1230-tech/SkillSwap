@@ -23,6 +23,7 @@
 
         .login-box {
             width: 400px;
+            max-width: 92%;
             background: white;
             padding: 40px;
             border-radius: 18px;
@@ -71,6 +72,11 @@
             cursor: pointer;
         }
 
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
         .signup {
             text-align: center;
             margin-top: 20px;
@@ -93,18 +99,24 @@
     <form id="loginForm">
 
         <label>Email Address</label>
-        <input type="email"
-               id="loginEmail"
-               placeholder="Enter your email"
-               required>
+        <input
+            type="email"
+            id="loginEmail"
+            placeholder="Enter your email"
+            required
+        >
 
         <label>Password</label>
-        <input type="password"
-               id="loginPassword"
-               placeholder="Enter your password"
-               required>
+        <input
+            type="password"
+            id="loginPassword"
+            placeholder="Enter your password"
+            required
+        >
 
-        <button type="submit">Login</button>
+        <button type="submit" id="loginButton">
+            Login
+        </button>
 
     </form>
 
@@ -121,7 +133,11 @@
 
 <script>
 
+const API_BASE_URL =
+    "https://skillswap-backend-app.onrender.com";
+
 const loginForm = document.getElementById("loginForm");
+const loginButton = document.getElementById("loginButton");
 
 loginForm.addEventListener("submit", async function(event) {
 
@@ -130,18 +146,20 @@ loginForm.addEventListener("submit", async function(event) {
     const email = document.getElementById("loginEmail").value.trim();
     const password = document.getElementById("loginPassword").value;
 
+    loginButton.disabled = true;
+    loginButton.textContent = "Logging in...";
+
     try {
 
-        // BCrypt Login API
+        // LOGIN API
+
         const response = await fetch(
-            "http://localhost:8080/api/users/login",
+            `${API_BASE_URL}/api/users/login`,
             {
                 method: "POST",
-
                 headers: {
                     "Content-Type": "application/json"
                 },
-
                 body: JSON.stringify({
                     email: email,
                     password: password
@@ -150,7 +168,9 @@ loginForm.addEventListener("submit", async function(event) {
         );
 
         const result = await response.json();
-console.log("API RESPONSE:", result);
+
+        console.log("Login API Response:", result);
+
         if (!response.ok) {
             throw new Error(
                 result.message || "Invalid email or password"
@@ -159,12 +179,14 @@ console.log("API RESPONSE:", result);
 
         const loggedInUser = result.user || result;
 
-console.log("Login API Result:", result);
-console.log("Logged In User:", loggedInUser);
+        if (!loggedInUser || !loggedInUser.id) {
+            throw new Error("User ID not received from server");
+        }
 
-        // Update online status
+        // UPDATE ONLINE STATUS
+
         const onlineResponse = await fetch(
-            `http://localhost:8080/api/users/${loggedInUser.id}/online?online=true`,
+            `${API_BASE_URL}/api/users/${loggedInUser.id}/online?online=true`,
             {
                 method: "PUT"
             }
@@ -175,6 +197,8 @@ console.log("Logged In User:", loggedInUser);
         }
 
         loggedInUser.online = true;
+
+        // SAVE USER DETAILS
 
         localStorage.setItem(
             "skillSwapUser",
@@ -189,9 +213,14 @@ console.log("Logged In User:", loggedInUser);
 
     } catch (error) {
 
-        console.error(error);
+        console.error("Login Error:", error);
 
         alert("Login failed: " + error.message);
+
+    } finally {
+
+        loginButton.disabled = false;
+        loginButton.textContent = "Login";
 
     }
 

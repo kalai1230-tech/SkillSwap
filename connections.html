@@ -1,151 +1,345 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SkillSwap - My Connections</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillSwap - My Connections</title>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f5f6ff;
-            padding: 30px;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
 
-        .container {
-            max-width: 700px;
-            margin: auto;
-            background: white;
-            padding: 30px;
-            border-radius: 15px;
-        }
+body {
+    background: #f5f6ff;
+    color: #252542;
+}
 
-        h1 {
-            color: #635bff;
-            text-align: center;
-        }
+/* NAVBAR */
+.navbar {
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+}
 
-        .connection-card {
-            background: #f5f6ff;
-            padding: 20px;
-            margin-top: 20px;
-            border-radius: 10px;
-        }
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #635bff;
+}
 
-        .user-status {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            font-size: 14px;
-            font-weight: bold;
-        }
+.navbar a {
+    text-decoration: none;
+    color: #555;
+    font-weight: bold;
+}
 
-        .status-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            display: inline-block;
-        }
+/* HERO */
+.hero {
+    margin: 30px auto;
+    max-width: 1100px;
+    padding: 35px;
+    border-radius: 20px;
+    color: white;
+    background: linear-gradient(120deg,#635bff,#928bff);
+}
 
-        .online {
-            background: #22c55e;
-        }
+.hero h1 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
 
-        .offline {
-            background: #9ca3af;
-        }
+.hero p {
+    line-height: 1.6;
+    opacity: 0.95;
+}
 
-        button {
-            padding: 10px 18px;
-            background: #635bff;
-            color: white;
-            border: none;
-            border-radius: 7px;
-            cursor: pointer;
-            margin: 5px 3px;
-        }
+/* MAIN */
+.main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 10px 20px 50px;
+}
 
-        button:hover {
-            opacity: 0.85;
-        }
+.top-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
 
-        .remove-btn {
-            background: #e53935;
-        }
+.top-section h2 {
+    font-size: 23px;
+}
 
-        .chat-btn {
-            background: #16a34a;
-            color: white;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 6px;
-            font-size: 14px;
-            cursor: pointer;
-            margin-left: 6px;
-        }
-    </style>
+.unread-box {
+    background: white;
+    padding: 13px 20px;
+    border-radius: 12px;
+    color: #635bff;
+    font-weight: bold;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+/* CONNECTION GRID */
+.connections-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(270px,1fr));
+    gap: 22px;
+}
+
+.connection-card {
+    background: white;
+    padding: 24px;
+    border-radius: 17px;
+    border: 1px solid #eeeeff;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+    transition: 0.3s;
+}
+
+.connection-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(99,91,255,0.12);
+}
+
+.profile-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.avatar {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: #e9e7ff;
+    color: #635bff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 21px;
+    font-weight: bold;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-info h3 {
+    font-size: 18px;
+    margin-bottom: 7px;
+    overflow-wrap: anywhere;
+}
+
+.user-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    color: #777;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.online {
+    background: #22c55e;
+}
+
+.offline {
+    background: #9ca3af;
+}
+
+.skill-info {
+    background: #f7f6ff;
+    padding: 13px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+.skill-info p {
+    font-size: 14px;
+    margin: 5px 0;
+    color: #555;
+}
+
+.skill-info strong {
+    color: #635bff;
+}
+
+.status-label {
+    display: inline-block;
+    background: #e9e7ff;
+    color: #635bff;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+/* BUTTONS */
+.actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+}
+
+.actions button {
+    padding: 11px 8px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.view-btn {
+    background: #635bff;
+    color: white;
+}
+
+.chat-btn {
+    background: #16a34a;
+    color: white;
+}
+
+.remove-btn {
+    background: #fff0f0;
+    color: #e53935;
+    grid-column: span 2;
+}
+
+.actions button:hover {
+    opacity: 0.85;
+    transform: scale(0.98);
+}
+
+/* EMPTY / LOADING */
+.message {
+    background: white;
+    text-align: center;
+    padding: 45px 20px;
+    border-radius: 15px;
+    color: #777;
+    line-height: 1.8;
+    grid-column: 1 / -1;
+}
+
+.message h3 {
+    color: #635bff;
+    margin-bottom: 8px;
+}
+
+@media(max-width:600px) {
+    .navbar {
+        padding: 16px 5%;
+    }
+
+    .hero {
+        margin: 20px 15px;
+        padding: 25px;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .main {
+        padding: 10px 15px 40px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-<div class="container">
+<nav class="navbar">
+    <div class="logo">SkillSwap</div>
+    <a href="dashboard.html">← Dashboard</a>
+</nav>
 
-    <h1>My Accepted Connections</h1>
-
-    <p id="unreadCount"
-       style="text-align:center; color:#635bff; font-weight:bold;">
-        Unread Messages: 0
+<section class="hero">
+    <h1>My Connections 🤝</h1>
+    <p>
+        Your learning journey becomes better with the right people.
+        Connect, communicate and grow your skills together!
     </p>
+</section>
 
-    <button onclick="window.location.href='dashboard.html'">
-        Back to Dashboard
-    </button>
+<main class="main">
 
-    <div id="connectionsContainer">
-        Loading connections...
+    <div class="top-section">
+        <h2>Accepted Connections</h2>
+
+        <div class="unread-box" id="unreadCount">
+            💬 Unread Messages: 0
+        </div>
     </div>
 
-</div>
+    <div class="connections-grid" id="connectionsContainer">
+        <div class="message">Loading your connections...</div>
+    </div>
+
+</main>
 
 <script>
 
 const API_BASE_URL = "https://skillswap-backend-app.onrender.com";
 
-// Load Connections
+let isLoadingConnections = false;
+
+// LOAD CONNECTIONS
 async function loadConnections() {
+
+    if (isLoadingConnections) return;
+    isLoadingConnections = true;
 
     const loggedInUser = JSON.parse(
         localStorage.getItem("skillSwapUser") || "null"
     );
 
-    const container =
-        document.getElementById("connectionsContainer");
+    const container = document.getElementById("connectionsContainer");
 
     if (!loggedInUser || !loggedInUser.id) {
-        container.innerHTML = "<h3>Please login first!</h3>";
+        container.innerHTML = `
+            <div class="message">
+                <h3>Please Login First!</h3>
+                <p>Login to view your connections.</p>
+            </div>`;
+        isLoadingConnections = false;
         return;
     }
 
     try {
 
-        const response = await fetch(
-            `${API_BASE_URL}/api/requests`
-        );
+        const [response, usersResponse] = await Promise.all([
+            fetch(`${API_BASE_URL}/api/requests`),
+            fetch(`${API_BASE_URL}/api/users`)
+        ]);
 
-        if (!response.ok) {
-            throw new Error("Unable to fetch requests");
+        if (!response.ok || !usersResponse.ok) {
+            throw new Error("Unable to fetch data");
         }
 
         const requests = await response.json();
-
-        const usersResponse = await fetch(
-            `${API_BASE_URL}/api/users`
-        );
-
-        if (!usersResponse.ok) {
-            throw new Error("Unable to fetch users");
-        }
-
         const users = await usersResponse.json();
 
         const acceptedRequests = requests.filter(request =>
@@ -162,76 +356,114 @@ async function loadConnections() {
                 )
         );
 
+        container.innerHTML = "";
+
         if (uniqueConnections.length === 0) {
-            container.innerHTML =
-                "<h3>No accepted connections yet!</h3>";
+            container.innerHTML = `
+                <div class="message">
+                    <h3>No Connections Yet! 💜</h3>
+                    <p>Explore skills and connect with other learners.</p>
+                    <br>
+                    <button class="view-btn"
+                        onclick="window.location.href='explore.html'"
+                        style="padding:11px 20px;border:0;border-radius:8px;color:white;background:#635bff;cursor:pointer;">
+                        Explore Skills
+                    </button>
+                </div>`;
             return;
         }
 
-        container.innerHTML = "";
-
         uniqueConnections.forEach(request => {
-
-            console.log("Request Sender ID:", request.senderId);
-            console.log("Logged In User ID:", loggedInUser.id);
 
             const sender = users.find(user =>
                 Number(user.id) === Number(request.senderId)
             );
 
-            const senderName = sender
-                ? sender.name
-                : "Unknown User";
+            const senderName = sender ? sender.name : "Unknown User";
+            const isOnline = sender ? sender.online : false;
 
-            const isOnline = sender
-                ? sender.online
-                : false;
+            const statusText = isOnline ? "Online" : "Offline";
+            const statusClass = isOnline ? "online" : "offline";
 
-            const statusText = isOnline
-                ? "Online"
-                : "Offline";
+            const avatarContent = sender && sender.photo
+                ? `<img src="${sender.photo}" alt="Profile photo">`
+                : (senderName.charAt(0).toUpperCase());
 
-            const statusClass = isOnline
-                ? "online"
-                : "offline";
+            const card = document.createElement("div");
+            card.className = "connection-card";
 
-            container.innerHTML += `
+            const profileTop = document.createElement("div");
+            profileTop.className = "profile-top";
 
-                <div class="connection-card">
+            const avatar = document.createElement("div");
+            avatar.className = "avatar";
 
-                    <h3>Connection</h3>
+            if (sender && sender.photo) {
+                const img = document.createElement("img");
+                img.src = sender.photo;
+                img.alt = "Profile photo";
+                avatar.appendChild(img);
+            } else {
+                avatar.textContent = senderName.charAt(0).toUpperCase();
+            }
 
-                    <p>
-                        Requested By: ${senderName}
-                    </p>
+            const profileInfo = document.createElement("div");
+            profileInfo.className = "profile-info";
 
-                    <p class="user-status">
-                        <span class="status-dot ${statusClass}"></span>
-                        ${statusText}
-                    </p>
+            const name = document.createElement("h3");
+            name.textContent = senderName;
 
-                    <p>Skill: ${request.skillName}</p>
+            const status = document.createElement("div");
+            status.className = "user-status";
 
-                    <p>Status: ${request.status}</p>
+            const dot = document.createElement("span");
+            dot.className = `status-dot ${statusClass}`;
 
-                    <button onclick="viewSenderProfile(${request.senderId})">
-                        View Profile
-                    </button>
+            const statusTextNode = document.createTextNode(statusText);
 
-                    <button class="remove-btn"
-                        onclick="removeConnection(${request.id})">
-                        Remove Connection
-                    </button>
+            status.append(dot, statusTextNode);
+            profileInfo.append(name, status);
+            profileTop.append(avatar, profileInfo);
 
-                    <button class="chat-btn"
-                        style="background:green; color:white; padding:10px 20px; min-width:80px;"
-                        onclick="openChat(${Number(request.senderId) === Number(loggedInUser.id) ? request.receiverId : request.senderId})">
-                        Chat
-                    </button>
+            const skillInfo = document.createElement("div");
+            skillInfo.className = "skill-info";
 
-                </div>
+            const skill = document.createElement("p");
+            skill.innerHTML = "<strong>Skill:</strong> ";
+            skill.appendChild(document.createTextNode(request.skillName || "Not specified"));
 
-            `;
+            const connectionId = document.createElement("p");
+            connectionId.innerHTML = "<strong>Connection ID:</strong> ";
+            connectionId.appendChild(document.createTextNode(String(request.id)));
+
+            skillInfo.append(skill, connectionId);
+
+            const acceptedLabel = document.createElement("span");
+            acceptedLabel.className = "status-label";
+            acceptedLabel.textContent = "✓ Accepted";
+
+            const actions = document.createElement("div");
+            actions.className = "actions";
+
+            const viewButton = document.createElement("button");
+            viewButton.className = "view-btn";
+            viewButton.textContent = "View Profile";
+            viewButton.onclick = () => viewSenderProfile(request.senderId);
+
+            const chatButton = document.createElement("button");
+            chatButton.className = "chat-btn";
+            chatButton.textContent = "💬 Chat";
+            chatButton.onclick = () => openChat(request.senderId);
+
+            const removeButton = document.createElement("button");
+            removeButton.className = "remove-btn";
+            removeButton.textContent = "Remove Connection";
+            removeButton.onclick = () => removeConnection(request.id);
+
+            actions.append(viewButton, chatButton, removeButton);
+
+            card.append(profileTop, skillInfo, acceptedLabel, actions);
+            container.appendChild(card);
 
         });
 
@@ -239,24 +471,27 @@ async function loadConnections() {
 
         console.error(error);
 
-        container.innerHTML =
-            "<h3>Unable to load connections!</h3>";
+        container.innerHTML = `
+            <div class="message">
+                <h3>Unable to Load Connections</h3>
+                <p>Please refresh the page and try again.</p>
+            </div>`;
 
+    } finally {
+        isLoadingConnections = false;
     }
 
 }
 
 
-// Load Unread Message Count
+// LOAD UNREAD COUNT
 async function loadUnreadCount() {
 
     const loggedInUser = JSON.parse(
         localStorage.getItem("skillSwapUser") || "null"
     );
 
-    if (!loggedInUser || !loggedInUser.id) {
-        return;
-    }
+    if (!loggedInUser || !loggedInUser.id) return;
 
     try {
 
@@ -270,39 +505,30 @@ async function loadUnreadCount() {
 
         const count = await response.json();
 
-        console.log("User ID:", loggedInUser.id);
-        console.log("Unread count:", count);
-
         document.getElementById("unreadCount").innerText =
-            "Unread Messages: " + count;
+            "💬 Unread Messages: " + count;
 
     } catch (error) {
-
         console.error(error);
-
     }
 
 }
 
 
-// Remove Connection
+// REMOVE CONNECTION
 async function removeConnection(requestId) {
 
     const confirmDelete = confirm(
         "Are you sure you want to remove this connection?"
     );
 
-    if (!confirmDelete) {
-        return;
-    }
+    if (!confirmDelete) return;
 
     try {
 
         const response = await fetch(
             `${API_BASE_URL}/api/requests/${requestId}`,
-            {
-                method: "DELETE"
-            }
+            { method: "DELETE" }
         );
 
         if (!response.ok) {
@@ -316,7 +542,6 @@ async function removeConnection(requestId) {
     } catch (error) {
 
         console.error(error);
-
         alert("Failed to remove connection!");
 
     }
@@ -324,16 +549,16 @@ async function removeConnection(requestId) {
 }
 
 
-// Open Chat
+// OPEN CHAT
 function openChat(userId) {
 
     window.location.href =
-        "chat.html?receiverId=" + userId;
+        "chat.html?receiverId=" + encodeURIComponent(userId);
 
 }
 
 
-// View Sender Profile
+// VIEW PROFILE
 function viewSenderProfile(senderId) {
 
     if (!senderId) {
@@ -342,27 +567,17 @@ function viewSenderProfile(senderId) {
     }
 
     window.location.href =
-        "view-profile.html?id=" +
-        encodeURIComponent(senderId);
+        "view-profile.html?id=" + encodeURIComponent(senderId);
 
 }
 
 
-// Initial Loading
+// INITIAL LOAD
 loadConnections();
 loadUnreadCount();
 
-
-// Refresh Online / Offline Status Every 5 Seconds
-setInterval(() => {
-    loadConnections();
-}, 5000);
-
-
-// Refresh Unread Count Every 5 Seconds
-setInterval(() => {
-    loadUnreadCount();
-}, 5000);
+setInterval(loadConnections, 5000);
+setInterval(loadUnreadCount, 5000);
 
 </script>
 

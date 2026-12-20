@@ -957,5 +957,55 @@ function clearFilters() {
 
 }
 
+// CONNECT SEARCH USER
 
-// CONNECT
+async function connectSearchUser(receiverId, skillName) {
+
+    const currentUser = JSON.parse(localStorage.getItem("skillSwapUser"));
+
+    if (!currentUser) {
+        alert("Please login first!");
+        return;
+    }
+
+    try {
+        const response = await fetch(`${API_BASE_URL}/api/requests`);
+
+        const requests = await response.json();
+
+        const alreadySent = requests.some(request =>
+            request.senderId == currentUser.id &&
+            request.receiverId == receiverId &&
+            request.status === "PENDING"
+        );
+
+        if (alreadySent) {
+            alert("Request already sent!");
+            return;
+        }
+
+        const requestResponse = await fetch(`${API_BASE_URL}/api/requests`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                senderId: currentUser.id,
+                receiverId: receiverId,
+                skillName: skillName,
+                status: "PENDING"
+            })
+        });
+
+        if (requestResponse.ok) {
+            alert("Connection request sent successfully!");
+            searchUsers();
+        } else {
+            alert("Unable to send request. Try again!");
+        }
+
+    } catch (error) {
+        console.error(error);
+        alert("Server connection error!");
+    }
+}

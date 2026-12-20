@@ -5,43 +5,43 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SkillSwap | My Connections</title>
 
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
 
 <style>
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Poppins', sans-serif;
 }
 
 :root {
     --primary: #635BFF;
     --primary-dark: #5146E5;
-    --light-purple: #F0EEFF;
-    --bg: #F7F7FF;
+    --purple-light: #EAE7FF;
+    --background: #F5F6FF;
     --text: #252542;
     --muted: #85859B;
     --white: #FFFFFF;
-    --border: #EAE9F5;
-    --green: #20B981;
+    --border: #E9E9F5;
+    --green: #19B77B;
 }
 
 body {
-    background: var(--bg);
+    background: var(--background);
     color: var(--text);
-    min-height: 100vh;
 }
 
 /* NAVBAR */
 
 .navbar {
-    height: 76px;
-    background: white;
+    height: 75px;
+    padding: 0 7%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 7%;
+    background: white;
     border-bottom: 1px solid var(--border);
     position: sticky;
     top: 0;
@@ -49,7 +49,6 @@ body {
 }
 
 .logo {
-    font-family: 'Outfit', sans-serif;
     font-size: 25px;
     font-weight: 800;
     color: var(--primary);
@@ -61,16 +60,15 @@ body {
 
 .nav-links {
     display: flex;
-    align-items: center;
     gap: 27px;
 }
 
 .nav-links a {
     text-decoration: none;
     color: #77778D;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
-    transition: .2s;
+    transition: .3s;
 }
 
 .nav-links a:hover,
@@ -79,10 +77,10 @@ body {
 }
 
 .nav-profile {
-    width: 39px;
-    height: 39px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
-    background: var(--light-purple);
+    background: var(--purple-light);
     color: var(--primary);
     display: grid;
     place-items: center;
@@ -100,46 +98,56 @@ body {
 /* HERO */
 
 .hero {
-    background: linear-gradient(120deg, #635BFF, #897FFF);
-    border-radius: 25px;
-    padding: 38px 42px;
+    background: linear-gradient(115deg, #5146E5, #635BFF 55%, #958BFF);
+    border-radius: 24px;
+    padding: 40px;
     color: white;
     position: relative;
     overflow: hidden;
-    margin-bottom: 28px;
+    margin-bottom: 27px;
+    box-shadow: 0 12px 30px rgba(99,91,255,.2);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.09);
+    right: 70px;
+    top: -120px;
 }
 
 .hero::after {
     content: "";
     position: absolute;
-    width: 260px;
-    height: 260px;
-    border: 1px solid rgba(255,255,255,.2);
+    width: 170px;
+    height: 170px;
     border-radius: 50%;
-    right: -65px;
-    top: -110px;
-    box-shadow: 0 0 0 35px rgba(255,255,255,.04),
-                0 0 0 70px rgba(255,255,255,.03);
+    border: 25px solid rgba(255,255,255,.08);
+    right: -45px;
+    bottom: -100px;
 }
 
 .hero-label {
     font-size: 11px;
     letter-spacing: 2px;
-    font-weight: 800;
+    font-weight: 700;
     opacity: .85;
     margin-bottom: 12px;
 }
 
 .hero h1 {
-    font-family: 'Outfit', sans-serif;
-    font-size: 36px;
+    font-size: 34px;
+    font-weight: 800;
     margin-bottom: 9px;
 }
 
 .hero p {
-    font-size: 14px;
+    font-size: 13px;
+    line-height: 1.8;
     opacity: .9;
-    line-height: 1.7;
 }
 
 /* INSIGHTS */
@@ -148,42 +156,61 @@ body {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 17px;
-    margin-bottom: 28px;
+    margin-bottom: 27px;
 }
 
 .insight-card {
     background: white;
-    padding: 21px;
-    border-radius: 18px;
     border: 1px solid var(--border);
-    box-shadow: 0 5px 20px rgba(40,35,100,.035);
-    transition: .25s;
+    border-radius: 17px;
+    padding: 21px;
+    box-shadow: 0 5px 18px rgba(50,45,100,.04);
+    transition: .3s;
 }
 
 .insight-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 25px rgba(80,70,180,.09);
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(99,91,255,.12);
 }
 
 .insight-icon {
-    width: 43px;
-    height: 43px;
-    border-radius: 13px;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
     display: grid;
     place-items: center;
-    font-size: 20px;
-    margin-bottom: 15px;
+    margin-bottom: 14px;
 }
 
-.icon-purple { background: #EFEDFF; }
-.icon-green { background: #E7FAF2; }
-.icon-orange { background: #FFF3E6; }
-.icon-blue { background: #E9F4FF; }
+.insight-icon i {
+    width: 22px;
+    height: 22px;
+}
+
+.icon-purple {
+    background: #EAE7FF;
+    color: #635BFF;
+}
+
+.icon-green {
+    background: #E3F8EF;
+    color: #16A36A;
+}
+
+.icon-orange {
+    background: #FFF2DF;
+    color: #E69A23;
+}
+
+.icon-blue {
+    background: #E5F1FF;
+    color: #3983DD;
+}
 
 .insight-card h2 {
-    font-family: 'Outfit', sans-serif;
     font-size: 27px;
-    margin-bottom: 4px;
+    font-weight: 800;
+    margin-bottom: 3px;
 }
 
 .insight-card p {
@@ -192,7 +219,7 @@ body {
     font-weight: 600;
 }
 
-/* CONTENT GRID */
+/* LAYOUT */
 
 .content-grid {
     display: grid;
@@ -201,32 +228,32 @@ body {
     align-items: start;
 }
 
-/* CONNECTION SECTION */
-
 .connections-panel,
 .side-panel {
     background: white;
     border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 24px;
+    border-radius: 19px;
+    padding: 23px;
+    box-shadow: 0 5px 18px rgba(50,45,100,.035);
 }
 
 .section-heading {
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    margin-bottom: 20px;
+    align-items: center;
     gap: 10px;
+    margin-bottom: 19px;
 }
 
-.section-heading h2 {
-    font-family: 'Outfit', sans-serif;
-    font-size: 21px;
+.section-heading h2,
+.side-panel h2 {
+    font-size: 18px;
+    font-weight: 700;
 }
 
 .section-heading span {
     color: var(--muted);
-    font-size: 12px;
+    font-size: 11px;
 }
 
 /* SEARCH */
@@ -234,21 +261,26 @@ body {
 .search-box {
     display: flex;
     align-items: center;
-    gap: 10px;
-    background: #F8F7FF;
+    gap: 11px;
+    padding: 0 15px;
+    background: #F7F7FF;
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 0 15px;
     margin-bottom: 17px;
 }
 
+.search-box i {
+    color: var(--primary);
+    width: 19px;
+}
+
 .search-box input {
-    width: 100%;
     height: 47px;
+    width: 100%;
+    background: transparent;
     border: none;
     outline: none;
-    background: transparent;
-    font-size: 13px;
+    font-size: 12px;
     color: var(--text);
 }
 
@@ -258,19 +290,27 @@ body {
     display: flex;
     gap: 9px;
     flex-wrap: wrap;
-    margin-bottom: 22px;
+    margin-bottom: 21px;
 }
 
 .filter-btn {
-    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 14px;
     background: white;
+    border: 1px solid var(--border);
     color: #77778D;
-    padding: 9px 15px;
-    border-radius: 30px;
-    font-size: 12px;
-    font-weight: 700;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 600;
     cursor: pointer;
-    transition: .2s;
+    transition: .25s;
+}
+
+.filter-btn i {
+    width: 14px;
+    height: 14px;
 }
 
 .filter-btn:hover,
@@ -280,52 +320,51 @@ body {
     border-color: var(--primary);
 }
 
-/* CONNECTION CARDS */
+/* CARDS */
 
 .connection-list {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0,1fr));
     gap: 15px;
 }
 
 .connection-card {
+    background: white;
     border: 1px solid var(--border);
     border-radius: 17px;
     padding: 17px;
     transition: .25s;
-    background: white;
     min-width: 0;
 }
 
 .connection-card:hover {
+    transform: translateY(-4px);
     border-color: #BDB8FF;
-    box-shadow: 0 8px 24px rgba(99,91,255,.09);
-    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(99,91,255,.10);
 }
 
 .card-top {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
-    gap: 8px;
+    gap: 9px;
 }
 
 .person-info {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 11px;
     min-width: 0;
 }
 
 .person-avatar {
     width: 49px;
     height: 49px;
-    border-radius: 15px;
+    border-radius: 14px;
     object-fit: cover;
-    background: var(--light-purple);
-    color: var(--primary);
     display: grid;
     place-items: center;
+    background: var(--purple-light);
+    color: var(--primary);
     font-size: 18px;
     font-weight: 800;
     flex-shrink: 0;
@@ -336,41 +375,44 @@ body {
 }
 
 .person-details h3 {
-    font-family: 'Outfit', sans-serif;
-    font-size: 15px;
+    font-size: 14px;
     overflow-wrap: anywhere;
 }
 
 .person-details p {
-    font-size: 11px;
     color: var(--muted);
+    font-size: 10px;
     margin-top: 4px;
 }
 
 .favorite-btn {
     border: none;
-    background: #F7F6FF;
-    width: 33px;
-    height: 33px;
+    background: #F2F0FF;
+    color: #8B7CFF;
+    width: 34px;
+    height: 34px;
     border-radius: 10px;
     cursor: pointer;
-    font-size: 17px;
-    flex-shrink: 0;
 }
 
 .favorite-btn.active {
-    background: #FFF4D8;
-    color: #E6A000;
+    background: #FFF2DF;
+    color: #E69A23;
+}
+
+.favorite-btn i {
+    width: 17px;
+    height: 17px;
 }
 
 .online-status {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    color: var(--green);
-    font-size: 11px;
-    font-weight: 700;
+    gap: 7px;
     margin-top: 13px;
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 700;
 }
 
 .offline-status {
@@ -380,8 +422,8 @@ body {
 .status-dot {
     width: 7px;
     height: 7px;
-    background: var(--green);
     border-radius: 50%;
+    background: var(--green);
 }
 
 .offline-status .status-dot {
@@ -389,27 +431,36 @@ body {
 }
 
 .skill-tag {
-    display: inline-block;
-    background: var(--light-purple);
-    color: var(--primary);
-    border-radius: 7px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
     padding: 7px 10px;
-    font-size: 11px;
+    border-radius: 8px;
+    background: #EAE7FF;
+    color: var(--primary);
+    font-size: 10px;
     font-weight: 700;
-    margin-top: 13px;
 }
 
+.skill-tag i {
+    width: 13px;
+    height: 13px;
+}
+
+/* PROGRESS */
+
 .exchange-progress {
-    margin-top: 17px;
+    margin-top: 16px;
 }
 
 .progress-heading {
     display: flex;
     justify-content: space-between;
-    font-size: 11px;
+    font-size: 10px;
     color: #77778D;
-    margin-bottom: 8px;
     font-weight: 600;
+    margin-bottom: 8px;
 }
 
 .progress-track {
@@ -421,26 +472,34 @@ body {
 
 .progress-fill {
     height: 100%;
-    width: 0;
-    background: linear-gradient(90deg, #635BFF, #A59EFF);
+    background: linear-gradient(90deg, #635BFF, #A99FFF);
     border-radius: 20px;
 }
 
 .card-actions {
     display: flex;
-    gap: 8px;
-    margin-top: 17px;
+    gap: 7px;
+    margin-top: 16px;
 }
 
 .card-actions button {
     flex: 1;
-    padding: 9px 5px;
-    border-radius: 9px;
+    padding: 9px 4px;
     border: none;
-    font-size: 11px;
+    border-radius: 8px;
+    font-size: 10px;
     font-weight: 700;
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
     transition: .2s;
+}
+
+.card-actions button i {
+    width: 13px;
+    height: 13px;
 }
 
 .chat-btn {
@@ -449,7 +508,7 @@ body {
 }
 
 .profile-btn {
-    background: #F0EEFF;
+    background: #EAE7FF;
     color: var(--primary);
 }
 
@@ -462,35 +521,47 @@ body {
     opacity: .8;
 }
 
-/* EMPTY STATE */
+/* EMPTY */
 
 .empty-state {
     grid-column: 1 / -1;
     text-align: center;
-    padding: 45px 15px;
+    padding: 40px 15px;
     color: var(--muted);
 }
 
+.empty-state i {
+    width: 35px;
+    height: 35px;
+    color: var(--primary);
+}
+
 .empty-state h3 {
+    margin: 10px 0 6px;
     color: var(--text);
-    margin: 12px 0 7px;
 }
 
 /* SIDE PANELS */
 
 .side-panel {
-    margin-bottom: 20px;
+    margin-bottom: 19px;
 }
 
 .side-panel h2 {
-    font-family: 'Outfit', sans-serif;
-    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
     margin-bottom: 17px;
 }
 
-/* FAVORITES */
+.side-panel h2 i {
+    width: 19px;
+    height: 19px;
+    color: var(--primary);
+}
 
-.favorite-list {
+.favorite-list,
+.activity-list {
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -501,8 +572,8 @@ body {
     align-items: center;
     gap: 10px;
     padding: 10px;
-    border-radius: 12px;
-    background: #F8F7FF;
+    background: #F7F6FF;
+    border-radius: 11px;
 }
 
 .favorite-item img,
@@ -519,7 +590,7 @@ body {
 }
 
 .favorite-item strong {
-    font-size: 12px;
+    font-size: 11px;
 }
 
 .favorite-item p {
@@ -530,50 +601,46 @@ body {
 
 /* ACTIVITY */
 
-.activity-list {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
-
 .activity-item {
     display: flex;
-    gap: 11px;
     align-items: flex-start;
+    gap: 10px;
 }
 
 .activity-icon {
     width: 34px;
     height: 34px;
-    flex-shrink: 0;
     border-radius: 10px;
-    background: var(--light-purple);
+    background: #EAE7FF;
+    color: var(--primary);
     display: grid;
     place-items: center;
+    flex-shrink: 0;
+}
+
+.activity-icon i {
+    width: 16px;
+    height: 16px;
 }
 
 .activity-item p {
-    font-size: 11px;
-    line-height: 1.6;
+    font-size: 10px;
     color: #68687F;
+    line-height: 1.7;
 }
 
-.activity-item strong {
-    color: var(--text);
-}
-
-/* QUICK NOTES */
+/* NOTES */
 
 .notes-area {
     width: 100%;
     min-height: 95px;
     resize: vertical;
     padding: 12px;
+    background: #F8F7FF;
     border: 1px solid var(--border);
-    border-radius: 11px;
+    border-radius: 10px;
     outline: none;
-    font-size: 12px;
-    background: #FAFAFF;
+    font-size: 11px;
 }
 
 .notes-area:focus {
@@ -587,38 +654,39 @@ body {
     background: var(--primary);
     color: white;
     border: none;
-    border-radius: 10px;
+    border-radius: 9px;
     font-weight: 700;
+    font-size: 11px;
     cursor: pointer;
+}
+
+.save-notes-btn:hover {
+    background: var(--primary-dark);
 }
 
 /* RESPONSIVE */
 
-@media(max-width: 1000px) {
+@media(max-width:1000px) {
     .content-grid {
         grid-template-columns: 1fr;
     }
 
     .insights {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .connection-list {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2,1fr);
     }
 }
 
-@media(max-width: 650px) {
+@media(max-width:650px) {
     .navbar {
-        padding: 0 5%;
+        padding: 0 4%;
     }
 
     .nav-links {
-        gap: 12px;
+        gap: 10px;
     }
 
     .nav-links a {
-        font-size: 11px;
+        font-size: 10px;
     }
 
     .container {
@@ -627,19 +695,11 @@ body {
     }
 
     .hero {
-        padding: 28px 23px;
+        padding: 28px 22px;
     }
 
     .hero h1 {
-        font-size: 28px;
-    }
-
-    .insights {
-        gap: 10px;
-    }
-
-    .insight-card {
-        padding: 15px;
+        font-size: 27px;
     }
 
     .connection-list {
@@ -648,7 +708,7 @@ body {
 
     .connections-panel,
     .side-panel {
-        padding: 17px;
+        padding: 16px;
     }
 }
 </style>
@@ -672,137 +732,149 @@ body {
 
 <main class="container">
 
-    <section class="hero">
-        <div class="hero-label">YOUR LEARNING NETWORK</div>
-        <h1>My Connections</h1>
-        <p>Build meaningful learning relationships, exchange skills<br>
-        and grow together with your community.</p>
+<section class="hero">
+    <div class="hero-label">YOUR LEARNING NETWORK</div>
+    <h1>My Connections</h1>
+    <p>Connect with inspiring learners, exchange valuable skills<br>
+    and achieve more together.</p>
+</section>
+
+<section class="insights">
+
+    <div class="insight-card">
+        <div class="insight-icon icon-purple">
+            <i data-lucide="users-round"></i>
+        </div>
+        <h2 id="totalConnections">0</h2>
+        <p>Total Connections</p>
+    </div>
+
+    <div class="insight-card">
+        <div class="insight-icon icon-green">
+            <i data-lucide="wifi"></i>
+        </div>
+        <h2 id="onlineConnections">0</h2>
+        <p>Members Online</p>
+    </div>
+
+    <div class="insight-card">
+        <div class="insight-icon icon-orange">
+            <i data-lucide="star"></i>
+        </div>
+        <h2 id="favoriteCount">0</h2>
+        <p>Favorite Members</p>
+    </div>
+
+    <div class="insight-card">
+        <div class="insight-icon icon-blue">
+            <i data-lucide="graduation-cap"></i>
+        </div>
+        <h2 id="skillsExchanged">0</h2>
+        <p>Skills Exchanged</p>
+    </div>
+
+</section>
+
+<section class="content-grid">
+
+<div class="connections-panel">
+
+    <div class="section-heading">
+        <h2>Your Learning Partners</h2>
+        <span id="connectionCountLabel">0 members</span>
+    </div>
+
+    <div class="search-box">
+        <i data-lucide="search"></i>
+        <input type="text" id="searchInput"
+        placeholder="Search by name or skill...">
+    </div>
+
+    <div class="filters">
+
+        <button class="filter-btn active"
+        onclick="filterConnections('all', this)">
+            <i data-lucide="users"></i> All
+        </button>
+
+        <button class="filter-btn"
+        onclick="filterConnections('online', this)">
+            <i data-lucide="wifi"></i> Online
+        </button>
+
+        <button class="filter-btn"
+        onclick="filterConnections('offline', this)">
+            <i data-lucide="wifi-off"></i> Offline
+        </button>
+
+        <button class="filter-btn"
+        onclick="filterConnections('favorites', this)">
+            <i data-lucide="star"></i> Favorites
+        </button>
+
+    </div>
+
+    <div class="connection-list" id="connectionList">
+        <div class="empty-state">
+            <i data-lucide="loader-circle"></i>
+            <h3>Loading connections...</h3>
+            <p>Your learning partners will appear here.</p>
+        </div>
+    </div>
+
+</div>
+
+<aside>
+
+    <section class="side-panel">
+        <h2><i data-lucide="star"></i> Favorite Connections</h2>
+        <div class="favorite-list" id="favoriteList">
+            <p style="font-size:11px;color:#85859B;">
+                Your favorite members will appear here.
+            </p>
+        </div>
     </section>
 
-    <section class="insights">
-
-        <div class="insight-card">
-            <div class="insight-icon icon-purple">♧</div>
-            <h2 id="totalConnections">0</h2>
-            <p>Total Connections</p>
+    <section class="side-panel">
+        <h2><i data-lucide="activity"></i> Recent Activity</h2>
+        <div class="activity-list" id="activityList">
+            <div class="activity-item">
+                <div class="activity-icon">
+                    <i data-lucide="users"></i>
+                </div>
+                <p>Your recent activity will appear here.</p>
+            </div>
         </div>
-
-        <div class="insight-card">
-            <div class="insight-icon icon-green">●</div>
-            <h2 id="onlineConnections">0</h2>
-            <p>Members Online</p>
-        </div>
-
-        <div class="insight-card">
-            <div class="insight-icon icon-orange">★</div>
-            <h2 id="favoriteCount">0</h2>
-            <p>Favorite Members</p>
-        </div>
-
-        <div class="insight-card">
-            <div class="insight-icon icon-blue">↗</div>
-            <h2 id="skillsExchanged">0</h2>
-            <p>Skills Connected</p>
-        </div>
-
     </section>
 
-    <section class="content-grid">
+    <section class="side-panel">
+        <h2><i data-lucide="notebook-pen"></i> Quick Learning Notes</h2>
 
-        <div class="connections-panel">
+        <p style="font-size:10px;color:#85859B;margin-bottom:12px;">
+            Keep track of your learning journey.
+        </p>
 
-            <div class="section-heading">
-                <h2>Your Learning Partners</h2>
-                <span id="connectionCountLabel">0 members</span>
-            </div>
+        <textarea
+            class="notes-area"
+            id="quickNotes"
+            placeholder="Write your learning notes here..."
+        ></textarea>
 
-            <div class="search-box">
-                <span>⌕</span>
-                <input
-                    type="text"
-                    id="searchInput"
-                    placeholder="Search by name or skill..."
-                >
-            </div>
+        <button class="save-notes-btn" onclick="saveQuickNotes()">
+            <i data-lucide="save" style="width:14px;vertical-align:middle;"></i>
+            Save Notes
+        </button>
 
-            <div class="filters">
-                <button class="filter-btn active"
-                    onclick="filterConnections('all', this)">
-                    All
-                </button>
-
-                <button class="filter-btn"
-                    onclick="filterConnections('online', this)">
-                    Online
-                </button>
-
-                <button class="filter-btn"
-                    onclick="filterConnections('offline', this)">
-                    Offline
-                </button>
-
-                <button class="filter-btn"
-                    onclick="filterConnections('favorites', this)">
-                    ★ Favorites
-                </button>
-            </div>
-
-            <div class="connection-list" id="connectionList">
-                <div class="empty-state">
-                    <h3>Loading connections...</h3>
-                    <p>Your learning network will appear here.</p>
-                </div>
-            </div>
-
-        </div>
-
-        <aside>
-
-            <section class="side-panel">
-                <h2>★ Favorite Connections</h2>
-                <div class="favorite-list" id="favoriteList">
-                    <p style="font-size:12px;color:#85859B;">
-                        Your favorite members will appear here.
-                    </p>
-                </div>
-            </section>
-
-            <section class="side-panel">
-                <h2>✦ Recent Activity</h2>
-                <div class="activity-list" id="activityList">
-                    <div class="activity-item">
-                        <div class="activity-icon">♧</div>
-                        <p>Your connection activity will appear here.</p>
-                    </div>
-                </div>
-            </section>
-
-            <section class="side-panel">
-                <h2>Quick Learning Notes</h2>
-                <p style="font-size:11px;color:#85859B;margin-bottom:12px;">
-                    Save a personal note about your learning journey.
-                </p>
-
-                <textarea
-                    class="notes-area"
-                    id="quickNotes"
-                    placeholder="Write your learning notes here..."
-                ></textarea>
-
-                <button class="save-notes-btn" onclick="saveQuickNotes()">
-                    Save Notes
-                </button>
-
-                <p id="notesMessage"
-                   style="font-size:11px;color:#20B981;margin-top:9px;">
-                </p>
-            </section>
-
-        </aside>
-
+        <p id="notesMessage"
+        style="font-size:10px;color:#19B77B;margin-top:9px;">
+        </p>
     </section>
 
+</aside>
+
+</section>
 </main>
+
 <script>
 const API_BASE_URL = "https://skillswap-backend-app.onrender.com";
 
@@ -846,22 +918,6 @@ function saveStoredData(key, data) {
     localStorage.setItem(key, JSON.stringify(data));
 }
 
-function getFavorites() {
-    return getStoredData(FAVORITES_KEY, []);
-}
-
-function getProgress() {
-    return getStoredData(PROGRESS_KEY, {});
-}
-
-function getUserName(user) {
-    return user.name || user.username || "Member";
-}
-
-function getInitial(name) {
-    return String(name || "M").charAt(0).toUpperCase();
-}
-
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, char => ({
         "&": "&amp;",
@@ -872,8 +928,14 @@ function escapeHTML(value) {
     })[char]);
 }
 
-function getConnectionId(connection) {
-    return String(connection.id);
+function getInitial(name) {
+    return String(name || "M").charAt(0).toUpperCase();
+}
+
+function refreshIcons() {
+    if (window.lucide) {
+        lucide.createIcons();
+    }
 }
 
 /* LOAD CONNECTIONS */
@@ -911,16 +973,16 @@ async function loadConnections() {
                     `${request.senderId}-${skillName.toLowerCase().trim()}`;
 
                 if (seen.has(uniqueKey)) return null;
+
                 seen.add(uniqueKey);
 
                 return {
                     id: request.id,
                     userId: sender.id,
-                    name: getUserName(sender),
+                    name: sender.name || sender.username || "Member",
                     photo: sender.photo || "",
                     skill: skillName,
-                    online: sender.online === true,
-                    sender
+                    online: sender.online === true
                 };
             })
             .filter(Boolean);
@@ -935,31 +997,32 @@ async function loadConnections() {
 
         document.getElementById("connectionList").innerHTML = `
             <div class="empty-state">
+                <i data-lucide="alert-circle"></i>
                 <h3>Unable to load connections</h3>
-                <p>Please check your internet connection and try again.</p>
+                <p>Please check your connection and try again.</p>
             </div>
         `;
+
+        refreshIcons();
     }
 }
 
 /* STATISTICS */
 
 function updateStatistics() {
-    const favorites = getFavorites();
+    const favorites = getStoredData(FAVORITES_KEY, []);
 
     document.getElementById("totalConnections").textContent =
         connections.length;
 
     document.getElementById("onlineConnections").textContent =
-        connections.filter(connection => connection.online).length;
+        connections.filter(item => item.online).length;
 
     document.getElementById("favoriteCount").textContent =
         favorites.length;
 
     const uniqueSkills = new Set(
-        connections.map(connection =>
-            connection.skill.toLowerCase().trim()
-        )
+        connections.map(item => item.skill.toLowerCase().trim())
     );
 
     document.getElementById("skillsExchanged").textContent =
@@ -974,13 +1037,12 @@ function updateStatistics() {
 function renderConnections() {
     const searchValue =
         document.getElementById("searchInput").value
-            .toLowerCase()
-            .trim();
+        .toLowerCase().trim();
 
-    const favorites = getFavorites();
-    const progress = getProgress();
+    const favorites = getStoredData(FAVORITES_KEY, []);
+    const progress = getStoredData(PROGRESS_KEY, {});
 
-    let filtered = connections.filter(connection => {
+    const filtered = connections.filter(connection => {
         const matchesSearch =
             connection.name.toLowerCase().includes(searchValue) ||
             connection.skill.toLowerCase().includes(searchValue);
@@ -989,9 +1051,13 @@ function renderConnections() {
 
         if (currentFilter === "online") {
             matchesFilter = connection.online;
-        } else if (currentFilter === "offline") {
+        }
+
+        if (currentFilter === "offline") {
             matchesFilter = !connection.online;
-        } else if (currentFilter === "favorites") {
+        }
+
+        if (currentFilter === "favorites") {
             matchesFilter = favorites.includes(
                 String(connection.userId)
             );
@@ -1005,31 +1071,31 @@ function renderConnections() {
     if (filtered.length === 0) {
         container.innerHTML = `
             <div class="empty-state">
+                <i data-lucide="users-round"></i>
                 <h3>No connections found</h3>
                 <p>Try another search or filter.</p>
             </div>
         `;
+
+        refreshIcons();
         return;
     }
 
     container.innerHTML = filtered.map(connection => {
-        const isFavorite = favorites.includes(
-            String(connection.userId)
-        );
-
-        const percentage = Number(
-            progress[String(connection.userId)] || 0
-        );
-
-        const safeName = escapeHTML(connection.name);
-        const safeSkill = escapeHTML(connection.skill);
+        const userId = String(connection.userId);
+        const isFavorite = favorites.includes(userId);
+        const percentage = Math.max(0, Math.min(
+            100,
+            Number(progress[userId] || 0)
+        ));
 
         const avatar = connection.photo
             ? `<img class="person-avatar"
                     src="${escapeHTML(connection.photo)}"
-                    alt="${safeName}"
-                    onerror="this.outerHTML='<div class=&quot;person-avatar&quot;>${escapeHTML(getInitial(connection.name))}</div>'">`
-            : `<div class="person-avatar">${escapeHTML(getInitial(connection.name))}</div>`;
+                    alt="${escapeHTML(connection.name)}">`
+            : `<div class="person-avatar">
+                    ${escapeHTML(getInitial(connection.name))}
+               </div>`;
 
         return `
             <article class="connection-card">
@@ -1039,16 +1105,18 @@ function renderConnections() {
                         ${avatar}
 
                         <div class="person-details">
-                            <h3>${safeName}</h3>
-                            <p>Connection ID: ${escapeHTML(connection.userId)}</p>
+                            <h3>${escapeHTML(connection.name)}</h3>
+                            <p>Connection ID: ${escapeHTML(userId)}</p>
                         </div>
                     </div>
 
                     <button
                         class="favorite-btn ${isFavorite ? "active" : ""}"
-                        onclick="toggleFavorite('${escapeHTML(connection.userId)}')"
-                        title="Add to favorites">
-                        ${isFavorite ? "★" : "☆"}
+                        onclick="toggleFavorite('${escapeHTML(userId)}')"
+                        title="Favorite">
+                        <i data-lucide="${isFavorite ? "star" : "star"}"
+                           style="${isFavorite ? "fill:currentColor" : ""}">
+                        </i>
                     </button>
                 </div>
 
@@ -1058,7 +1126,10 @@ function renderConnections() {
                 </div>
 
                 <div>
-                    <span class="skill-tag">${safeSkill}</span>
+                    <span class="skill-tag">
+                        <i data-lucide="book-open"></i>
+                        ${escapeHTML(connection.skill)}
+                    </span>
                 </div>
 
                 <div class="exchange-progress">
@@ -1085,42 +1156,48 @@ function renderConnections() {
                         max="100"
                         value="${percentage}"
                         style="width:100%;accent-color:#635BFF;margin-top:7px;"
-                        onchange="updateProgress('${escapeHTML(connection.userId)}', this.value)">
+                        onchange="updateProgress('${escapeHTML(userId)}', this.value)">
                 </div>
 
                 <div class="card-actions">
+
                     <button class="chat-btn"
-                        onclick="openChat('${escapeHTML(connection.userId)}')">
+                        onclick="openChat('${escapeHTML(userId)}')">
+                        <i data-lucide="message-circle"></i>
                         Chat
                     </button>
 
                     <button class="profile-btn"
-                        onclick="viewSenderProfile('${escapeHTML(connection.userId)}')">
+                        onclick="viewSenderProfile('${escapeHTML(userId)}')">
+                        <i data-lucide="user-round"></i>
                         Profile
                     </button>
 
                     <button class="remove-btn"
                         onclick="removeConnection('${escapeHTML(connection.id)}')">
+                        <i data-lucide="trash-2"></i>
                         Remove
                     </button>
-                </div>
 
+                </div>
             </article>
         `;
     }).join("");
+
+    refreshIcons();
 }
 
 /* FAVORITES */
 
 function toggleFavorite(userId) {
-    let favorites = getFavorites();
+    let favorites = getStoredData(FAVORITES_KEY, []);
     userId = String(userId);
 
     if (favorites.includes(userId)) {
         favorites = favorites.filter(id => id !== userId);
     } else {
         favorites.push(userId);
-        addActivity("★", "Added a member to favorites.");
+        addActivity("star", "Added a member to favorites.");
     }
 
     saveStoredData(FAVORITES_KEY, favorites);
@@ -1132,7 +1209,7 @@ function toggleFavorite(userId) {
 }
 
 function renderFavorites() {
-    const favorites = getFavorites();
+    const favorites = getStoredData(FAVORITES_KEY, []);
 
     const favoriteConnections = connections.filter(connection =>
         favorites.includes(String(connection.userId))
@@ -1142,7 +1219,7 @@ function renderFavorites() {
 
     if (favoriteConnections.length === 0) {
         container.innerHTML = `
-            <p style="font-size:12px;color:#85859B;">
+            <p style="font-size:11px;color:#85859B;">
                 Add members using the star button.
             </p>
         `;
@@ -1151,8 +1228,11 @@ function renderFavorites() {
 
     container.innerHTML = favoriteConnections.map(connection => {
         const avatar = connection.photo
-            ? `<img src="${escapeHTML(connection.photo)}" alt="">`
-            : `<div class="favorite-avatar">${escapeHTML(getInitial(connection.name))}</div>`;
+            ? `<img src="${escapeHTML(connection.photo)}"
+                    alt="${escapeHTML(connection.name)}">`
+            : `<div class="favorite-avatar">
+                    ${escapeHTML(getInitial(connection.name))}
+               </div>`;
 
         return `
             <div class="favorite-item">
@@ -1164,19 +1244,22 @@ function renderFavorites() {
             </div>
         `;
     }).join("");
+
+    refreshIcons();
 }
 
 /* LEARNING PROGRESS */
 
 function updateProgress(userId, value) {
-    const progress = getProgress();
+    const progress = getStoredData(PROGRESS_KEY, {});
 
     progress[String(userId)] = Number(value);
 
     saveStoredData(PROGRESS_KEY, progress);
 
+    addActivity("chart-no-axes-combined", "Updated learning progress.");
+
     renderConnections();
-    addActivity("↗", "Updated learning progress.");
     renderActivity();
 }
 
@@ -1201,7 +1284,7 @@ function saveQuickNotes() {
         "Notes saved successfully!";
 }
 
-/* RECENT ACTIVITY */
+/* ACTIVITY */
 
 function addActivity(icon, message) {
     const activities = getStoredData(ACTIVITY_KEY, []);
@@ -1222,24 +1305,33 @@ function renderActivity() {
     if (activities.length === 0) {
         container.innerHTML = `
             <div class="activity-item">
-                <div class="activity-icon">♧</div>
-                <p>Your connection activity will appear here.</p>
+                <div class="activity-icon">
+                    <i data-lucide="activity"></i>
+                </div>
+                <p>Your recent activity will appear here.</p>
             </div>
         `;
+
+        refreshIcons();
         return;
     }
 
     container.innerHTML = activities.slice(0, 5).map(activity => `
         <div class="activity-item">
-            <div class="activity-icon">${escapeHTML(activity.icon)}</div>
+            <div class="activity-icon">
+                <i data-lucide="${escapeHTML(activity.icon)}"></i>
+            </div>
+
             <p>
                 <strong>${escapeHTML(activity.message)}</strong><br>
-                <span style="font-size:10px;color:#999;">
+                <span style="font-size:9px;color:#999;">
                     ${escapeHTML(activity.date)}
                 </span>
             </p>
         </div>
     `).join("");
+
+    refreshIcons();
 }
 
 /* FILTERS */
@@ -1294,7 +1386,7 @@ async function removeConnection(requestId) {
             throw new Error("Unable to remove connection.");
         }
 
-        addActivity("−", "Removed a connection.");
+        addActivity("user-minus", "Removed a connection.");
 
         await loadConnections();
 
@@ -1325,14 +1417,11 @@ async function loadUnreadCount() {
     }
 }
 
-/* PROFILE INITIAL */
+/* NAVBAR PROFILE */
 
 function loadNavigationProfile() {
-    const profile = document.getElementById("navProfile");
-
-    profile.textContent = getInitial(
-        getUserName(loggedInUser)
-    );
+    document.getElementById("navProfile").textContent =
+        getInitial(loggedInUser.name || loggedInUser.username);
 }
 
 /* INITIALIZE */
@@ -1350,6 +1439,12 @@ if (loggedInUser) {
         loadUnreadCount();
     }, 15000);
 }
+
 </script>
+
+<script>
+lucide.createIcons();
+</script>
+
 </body>
 </html>

@@ -19,8 +19,6 @@ body {
     min-height: 100vh;
 }
 
-/* NAVBAR */
-
 .navbar {
     background: white;
     padding: 18px 7%;
@@ -76,15 +74,11 @@ body {
     padding: 2px;
 }
 
-/* MAIN */
-
 .container {
     max-width: 1150px;
     margin: auto;
     padding: 35px 20px;
 }
-
-/* HERO */
 
 .hero {
     background: linear-gradient(120deg, #635bff, #8b5cf6, #a855f7);
@@ -116,15 +110,11 @@ body {
     white-space: nowrap;
 }
 
-/* SECTION TITLE */
-
 .section-title {
     margin: 35px 0 18px;
     font-size: 21px;
     font-weight: 750;
 }
-
-/* STATS */
 
 .stats-grid {
     display: grid;
@@ -164,8 +154,6 @@ body {
     margin-top: 8px;
 }
 
-/* PROFILE AND SKILLS */
-
 .info-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -196,8 +184,6 @@ body {
     line-height: 1.7;
     overflow-wrap: anywhere;
 }
-
-/* QUICK ACTIONS */
 
 .action-grid {
     display: grid;
@@ -232,8 +218,6 @@ body {
     margin-top: 7px;
 }
 
-/* LOGOUT */
-
 .logout-section {
     margin-top: 35px;
     text-align: center;
@@ -255,7 +239,16 @@ body {
     color: white;
 }
 
-/* FOOTER */
+.error-message {
+    display: none;
+    margin-top: 20px;
+    padding: 15px;
+    background: #fff0f2;
+    border: 1px solid #ffccd5;
+    color: #c62845;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
 
 footer {
     text-align: center;
@@ -263,8 +256,6 @@ footer {
     color: #999;
     font-size: 13px;
 }
-
-/* RESPONSIVE */
 
 @media(max-width: 800px) {
     .stats-grid,
@@ -319,11 +310,9 @@ footer {
 <body>
 
 <nav class="navbar">
-
     <div class="logo">SkillSwap.</div>
 
     <div class="nav-right">
-
         <a href="index.html">Home</a>
         <a href="profile.html">Profile</a>
 
@@ -331,21 +320,14 @@ footer {
             🔔
             <span id="unreadCount" class="notification-badge">0</span>
         </a>
-
     </div>
-
 </nav>
-
 
 <main class="container">
 
-    <!-- HERO -->
-
     <section class="hero">
-
         <div>
             <h1 id="welcomeMessage">Welcome to SkillSwap!</h1>
-
             <p>
                 Learn something new. Share your knowledge.
                 Connect with people and grow together.
@@ -355,16 +337,13 @@ footer {
         <div class="hero-tag">
             ✨ Learn. Teach. Grow.
         </div>
-
     </section>
 
-
-    <!-- STATISTICS -->
+    <div id="dashboardError" class="error-message"></div>
 
     <h2 class="section-title">Your Activity</h2>
 
     <section class="stats-grid">
-
         <div class="stat-card">
             <div class="stat-icon">📨</div>
             <p>Total Requests</p>
@@ -382,16 +361,11 @@ footer {
             <p>Received Requests</p>
             <h2 id="receivedRequests">0</h2>
         </div>
-
     </section>
-
-
-    <!-- PROFILE -->
 
     <h2 class="section-title">Your Profile & Skills</h2>
 
     <section class="info-grid">
-
         <div class="info-card">
             <div class="info-icon">👤</div>
             <h3>My Profile</h3>
@@ -410,16 +384,11 @@ footer {
             <h3>Skills I Want to Learn</h3>
             <p id="learnSkills">Loading...</p>
         </div>
-
     </section>
-
-
-    <!-- QUICK ACTIONS -->
 
     <h2 class="section-title">Quick Actions</h2>
 
     <section class="action-grid">
-
         <a href="profile.html" class="action-card">
             <span>👤</span>
             <h3>Edit Profile</h3>
@@ -459,10 +428,7 @@ footer {
         <a href="requests.html" class="action-card">
             <span>🔔</span>
             <h3>Connection Requests</h3>
-            <p>
-                Received:
-                <strong id="pendingRequestBadge">0</strong>
-            </p>
+            <p>Received: <strong id="pendingRequestBadge">0</strong></p>
         </a>
 
         <a href="index.html" class="action-card">
@@ -470,124 +436,111 @@ footer {
             <h3>Home</h3>
             <p>Back to homepage</p>
         </a>
-
     </section>
 
-
-    <!-- LOGOUT -->
-
     <div class="logout-section">
-
         <button class="logout-btn" onclick="logoutUser()">
             Logout
         </button>
-
     </div>
 
 </main>
-
 
 <footer>
     © 2026 SkillSwap. Learn. Teach. Grow.
 </footer>
 
-
 <script>
 
-const API_BASE_URL =
-    "https://skillswap-backend-app.onrender.com";
+const API_BASE_URL = "https://skillswap-backend-app.onrender.com";
 
+let unreadTimer = null;
+
+function getLoggedInUser() {
+    try {
+        return JSON.parse(localStorage.getItem("skillSwapUser") || "null");
+    } catch (error) {
+        console.error("Invalid login data:", error);
+        return null;
+    }
+}
+
+function showDashboardError(message) {
+    const errorBox = document.getElementById("dashboardError");
+    errorBox.innerText = "Dashboard Error: " + message;
+    errorBox.style.display = "block";
+}
 
 async function loadUnreadCount() {
+    const loggedInUser = getLoggedInUser();
 
-    const loggedInUser = JSON.parse(
-        localStorage.getItem("skillSwapUser") || "null"
-    );
-
-    if (!loggedInUser || !loggedInUser.id) {
-        return;
-    }
+    if (!loggedInUser || !loggedInUser.id) return;
 
     try {
-
         const response = await fetch(
-            `${API_BASE_URL}/api/messages/unread-count?userId=${loggedInUser.id}`
+            `${API_BASE_URL}/api/messages/unread-count?userId=${encodeURIComponent(loggedInUser.id)}`
         );
 
-        if (!response.ok) return;
+        if (!response.ok) {
+            throw new Error("Unread count API returned " + response.status);
+        }
 
         const count = await response.json();
 
         const badge = document.getElementById("unreadCount");
 
-        badge.innerText = count;
-
-        badge.style.display =
-            count > 0 ? "inline-block" : "none";
+        badge.innerText = Number(count) || 0;
+        badge.style.display = Number(count) > 0 ? "inline-block" : "none";
 
     } catch (error) {
-
         console.error("Unable to load unread count:", error);
-
     }
-
 }
-
 
 async function loadDashboard() {
 
     if (sessionStorage.getItem("isLoggedIn") !== "true") {
-
         alert("Please login first!");
-
         window.location.href = "login.html";
-
         return;
-
     }
 
-    const loggedInUser = JSON.parse(
-        localStorage.getItem("skillSwapUser") || "null"
-    );
+    const loggedInUser = getLoggedInUser();
 
     if (!loggedInUser || !loggedInUser.id) {
-
         alert("Please login again!");
-
         window.location.href = "login.html";
-
         return;
-
     }
-
-    loadUnreadCount();
-
-    setInterval(loadUnreadCount, 3000);
 
     try {
 
+        document.getElementById("dashboardError").style.display = "none";
+
         // LOAD USER DETAILS
 
-        const response = await fetch(
-            `${API_BASE_URL}/api/users`
-        );
+        const response = await fetch(`${API_BASE_URL}/api/users`);
 
         if (!response.ok) {
-            throw new Error("Unable to load user details");
+            throw new Error("Users API failed. HTTP status: " + response.status);
         }
 
         const users = await response.json();
 
+        if (!Array.isArray(users)) {
+            throw new Error("Users API did not return a user list.");
+        }
+
         const user = users.find(item =>
-            Number(item.id) === Number(loggedInUser.id)
+            String(item.id) === String(loggedInUser.id)
         );
 
         if (!user) {
-            throw new Error("User not found");
+            throw new Error("Logged-in user not found. Please check your account ID.");
         }
 
         document.getElementById("welcomeMessage").innerText =
-            "Welcome, " + user.name + "!";
+            "Welcome, " + (user.name || "User") + "!";
 
         document.getElementById("userName").innerText =
             user.name || "Not set";
@@ -604,26 +557,28 @@ async function loadDashboard() {
 
         // LOAD REQUESTS
 
-        const requestResponse = await fetch(
-            `${API_BASE_URL}/api/requests`
-        );
+        const requestResponse = await fetch(`${API_BASE_URL}/api/requests`);
 
         if (!requestResponse.ok) {
-            throw new Error("Unable to load requests");
+            throw new Error("Requests API failed. HTTP status: " + requestResponse.status);
         }
 
         const allRequests = await requestResponse.json();
 
+        if (!Array.isArray(allRequests)) {
+            throw new Error("Requests API did not return a request list.");
+        }
+
         const myRequests = allRequests.filter(request =>
-            Number(request.senderId) === Number(loggedInUser.id) ||
-            Number(request.receiverId) === Number(loggedInUser.id)
+            String(request.senderId) === String(loggedInUser.id) ||
+            String(request.receiverId) === String(loggedInUser.id)
         );
 
         document.getElementById("totalRequests").innerText =
             myRequests.length;
 
         const pending = myRequests.filter(request =>
-            request.status === "PENDING"
+            String(request.status).toUpperCase() === "PENDING"
         );
 
         document.getElementById("pendingRequests").innerText =
@@ -633,37 +588,45 @@ async function loadDashboard() {
         // RECEIVED REQUESTS
 
         const receivedPending = allRequests.filter(request =>
-            Number(request.receiverId) === Number(loggedInUser.id) &&
-            request.status === "PENDING"
+            String(request.receiverId) === String(loggedInUser.id) &&
+            String(request.status).toUpperCase() === "PENDING"
         );
 
         document.getElementById("receivedRequests").innerText =
             receivedPending.length;
 
-        const requestBadge =
-            document.getElementById("pendingRequestBadge");
+        document.getElementById("pendingRequestBadge").innerText =
+            receivedPending.length;
 
-        requestBadge.innerText = receivedPending.length;
+
+        // UNREAD NOTIFICATIONS
+
+        await loadUnreadCount();
+
+        if (unreadTimer) {
+            clearInterval(unreadTimer);
+        }
+
+        unreadTimer = setInterval(loadUnreadCount, 10000);
 
     } catch (error) {
 
-        console.error(error);
+        console.error("Dashboard loading error:", error);
 
-        alert("Unable to load dashboard. Please check backend!");
+        showDashboardError(error.message || "Unknown error occurred.");
 
     }
-
 }
-
-
-loadDashboard();
 
 
 async function logoutUser() {
 
-    const loggedInUser = JSON.parse(
-        localStorage.getItem("skillSwapUser") || "null"
-    );
+    const loggedInUser = getLoggedInUser();
+
+    if (unreadTimer) {
+        clearInterval(unreadTimer);
+        unreadTimer = null;
+    }
 
     try {
 
@@ -685,14 +648,14 @@ async function logoutUser() {
     }
 
     sessionStorage.removeItem("isLoggedIn");
-
     localStorage.removeItem("skillSwapUser");
 
     alert("Logged out successfully!");
 
     window.location.href = "login.html";
-
 }
+
+loadDashboard();
 
 </script>
 

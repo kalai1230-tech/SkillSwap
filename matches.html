@@ -1,94 +1,300 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SkillSwap - Find Matches</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillSwap - Perfect Matches</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
 
-        body {
-            background: #f5f6ff;
-            padding: 35px 15px;
-        }
+body {
+    background: #f5f6ff;
+    color: #252542;
+}
 
-        .container {
-            max-width: 900px;
-            margin: auto;
-        }
+.navbar {
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+}
 
-        h1 {
-            color: #635bff;
-            text-align: center;
-            margin-bottom: 10px;
-        }
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #635bff;
+}
 
-        .subtitle {
-            text-align: center;
-            color: #777;
-            margin-bottom: 30px;
-        }
+.navbar a {
+    text-decoration: none;
+    color: #555;
+    font-weight: bold;
+}
 
-        .match-card {
-            background: white;
-            padding: 25px;
-            margin-bottom: 20px;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
-        }
+.hero {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 40px;
+    border-radius: 22px;
+    color: white;
+    background: linear-gradient(120deg,#635bff,#928bff);
+}
 
-        .match-card h2 {
-            margin-bottom: 12px;
-        }
+.hero h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
 
-        .match-card p {
-            margin: 10px 0;
-            color: #555;
-        }
+.hero p {
+    line-height: 1.7;
+}
 
-        button {
-            background: #635bff;
-            color: white;
-            border: none;
-            padding: 12px 22px;
-            border-radius: 8px;
-            cursor: pointer;
-            margin-top: 15px;
-        }
+.main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 10px 20px 50px;
+}
 
-        .back {
-            display: block;
-            text-align: center;
-            margin-top: 25px;
-            color: #635bff;
-            text-decoration: none;
-        }
-    </style>
+.match-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.match-summary h2 {
+    font-size: 23px;
+}
+
+.count-box {
+    background: white;
+    color: #635bff;
+    padding: 13px 20px;
+    border-radius: 12px;
+    font-weight: bold;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+}
+
+.matches-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(290px,1fr));
+    gap: 22px;
+}
+
+.match-card {
+    background: white;
+    padding: 25px;
+    border-radius: 17px;
+    border: 1px solid #eeeeff;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+    transition: 0.3s;
+}
+
+.match-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(99,91,255,0.12);
+}
+
+.profile-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.avatar {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #e9e7ff;
+    color: #635bff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 23px;
+    font-weight: bold;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-info h3 {
+    font-size: 18px;
+    margin-bottom: 7px;
+    overflow-wrap: anywhere;
+}
+
+.match-badge {
+    display: inline-block;
+    background: #dcfce7;
+    color: #15803d;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.skills-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.skill-box {
+    background: #f7f6ff;
+    padding: 14px 11px;
+    border-radius: 11px;
+    min-width: 0;
+}
+
+.skill-box p {
+    color: #888;
+    font-size: 12px;
+    margin-bottom: 9px;
+}
+
+.skill-box h4 {
+    color: #635bff;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.match-description {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.actions {
+    display: flex;
+    gap: 9px;
+}
+
+.actions button {
+    flex: 1;
+    padding: 11px 8px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.actions button:hover {
+    opacity: 0.85;
+    transform: scale(0.98);
+}
+
+.view-btn {
+    background: #e9e7ff;
+    color: #635bff;
+}
+
+.connect-btn {
+    background: #635bff;
+    color: white;
+}
+
+.empty-state {
+    background: white;
+    padding: 50px 20px;
+    border-radius: 16px;
+    text-align: center;
+    grid-column: 1 / -1;
+    line-height: 1.8;
+    color: #777;
+}
+
+.empty-state h2 {
+    color: #635bff;
+    margin-bottom: 12px;
+}
+
+.explore-btn {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 12px 22px;
+    background: #635bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 9px;
+    font-weight: bold;
+}
+
+@media(max-width:600px) {
+    .navbar {
+        padding: 16px 5%;
+    }
+
+    .hero {
+        margin: 20px 15px;
+        padding: 27px;
+    }
+
+    .hero h1 {
+        font-size: 26px;
+    }
+
+    .main {
+        padding: 10px 15px 40px;
+    }
+
+    .skills-container {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <div class="container">
+<nav class="navbar">
+    <div class="logo">SkillSwap</div>
+    <a href="dashboard.html">← Dashboard</a>
+</nav>
 
-        <h1>SkillSwap.</h1>
+<section class="hero">
+    <h1>Find Your Perfect Skill Match ✨</h1>
+    <p>
+        Discover people who want to learn what you can teach
+        and can teach what you want to learn.
+        Learn together and grow together!
+    </p>
+</section>
 
-        <p class="subtitle">
-            Find people who can exchange skills with you!
-        </p>
+<main class="main">
 
-        <div id="matchesContainer"></div>
+    <div class="match-summary">
+        <h2>Your Perfect Matches</h2>
 
-        <a class="back" href="index.html">
-            Back to Home
-        </a>
-
+        <div class="count-box" id="matchCount">
+            0 Matches Found
+        </div>
     </div>
+
+    <div class="matches-grid" id="matchesContainer">
+        <div class="empty-state">Finding your skill matches...</div>
+    </div>
+
+</main>
 
 <script>
 
@@ -103,92 +309,275 @@ async function loadMatches() {
     );
 
     if (!loggedInUser || !loggedInUser.id) {
-        container.innerHTML = "<h2>Please login first!</h2>";
+        container.innerHTML = `
+            <div class="empty-state">
+                <h2>Please Login First!</h2>
+                <p>Login to discover your perfect skill matches.</p>
+                <a class="explore-btn" href="login.html">Login</a>
+            </div>`;
         return;
     }
 
     try {
 
-        const response = await fetch(
-            `${API_BASE_URL}/api/users`
-        );
+        const [response, requestsResponse] = await Promise.all([
+            fetch(`${API_BASE_URL}/api/users`),
+            fetch(`${API_BASE_URL}/api/requests`)
+        ]);
 
-        if (!response.ok) {
-            throw new Error("Unable to fetch users");
+        if (!response.ok || !requestsResponse.ok) {
+            throw new Error("Unable to fetch data");
         }
 
         const users = await response.json();
+        const requests = await requestsResponse.json();
 
         const myProfile = users.find(user =>
             Number(user.id) === Number(loggedInUser.id)
         );
 
         if (!myProfile) {
-            container.innerHTML = "<h2>Please create your profile first!</h2>";
+            container.innerHTML = `
+                <div class="empty-state">
+                    <h2>Profile Not Found!</h2>
+                    <p>Please create your profile first.</p>
+                </div>`;
             return;
         }
 
         const myTeach = (myProfile.teachSkills || "").toLowerCase().trim();
         const myLearn = (myProfile.learnSkills || "").toLowerCase().trim();
 
-        let found = false;
-
         container.innerHTML = "";
 
-        users.forEach(function(user) {
+        const matches = users.filter(user => {
 
             if (Number(user.id) === Number(myProfile.id)) {
-                return;
+                return false;
             }
 
             const userTeach = (user.teachSkills || "").toLowerCase().trim();
             const userLearn = (user.learnSkills || "").toLowerCase().trim();
 
-            if (
+            return (
                 myTeach &&
                 myLearn &&
                 userTeach &&
                 userLearn &&
                 myTeach === userLearn &&
                 myLearn === userTeach
-            ) {
-
-                found = true;
-
-                container.innerHTML += `
-                    <div class="match-card">
-
-                        <h2>${user.name}</h2>
-
-                        <p><strong>Can Teach:</strong> ${user.teachSkills}</p>
-
-                        <p><strong>Wants to Learn:</strong> ${user.learnSkills}</p>
-
-                        <p>Perfect Skill Match!</p>
-
-                    </div>
-                `;
-            }
+            );
 
         });
 
-        if (!found) {
-            container.innerHTML =
-                "<h2>No matching users found yet!</h2>";
+        document.getElementById("matchCount").innerText =
+            matches.length + (matches.length === 1 ? " Match Found" : " Matches Found");
+
+        if (matches.length === 0) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <h2>No Matching Users Found Yet! 💜</h2>
+                    <p>
+                        We couldn't find a mutual skill match right now.
+                        Try updating your skills or explore more learners.
+                    </p>
+                    <a class="explore-btn" href="profile.html">Update My Profile</a>
+                </div>`;
+            return;
         }
+
+        matches.forEach(user => {
+
+            const teach = user.teachSkills || "Not specified";
+            const learn = user.learnSkills || "Not specified";
+
+            const existingRequest = requests.find(request =>
+                (
+                    Number(request.senderId) === Number(loggedInUser.id) &&
+                    Number(request.receiverId) === Number(user.id)
+                ) ||
+                (
+                    Number(request.senderId) === Number(user.id) &&
+                    Number(request.receiverId) === Number(loggedInUser.id)
+                )
+            );
+
+            const card = document.createElement("div");
+            card.className = "match-card";
+
+            const profileTop = document.createElement("div");
+            profileTop.className = "profile-top";
+
+            const avatar = document.createElement("div");
+            avatar.className = "avatar";
+
+            if (user.photo) {
+                const img = document.createElement("img");
+                img.src = user.photo;
+                img.alt = "Profile photo";
+                avatar.appendChild(img);
+            } else {
+                avatar.textContent = (user.name || "?").charAt(0).toUpperCase();
+            }
+
+            const profileInfo = document.createElement("div");
+            profileInfo.className = "profile-info";
+
+            const name = document.createElement("h3");
+            name.textContent = user.name || "Unknown User";
+
+            const badge = document.createElement("span");
+            badge.className = "match-badge";
+            badge.textContent = "✓ Perfect Skill Match";
+
+            profileInfo.append(name, badge);
+            profileTop.append(avatar, profileInfo);
+
+            const skills = document.createElement("div");
+            skills.className = "skills-container";
+
+            const teachBox = document.createElement("div");
+            teachBox.className = "skill-box";
+
+            const teachLabel = document.createElement("p");
+            teachLabel.textContent = "CAN TEACH";
+
+            const teachValue = document.createElement("h4");
+            teachValue.textContent = teach;
+
+            teachBox.append(teachLabel, teachValue);
+
+            const learnBox = document.createElement("div");
+            learnBox.className = "skill-box";
+
+            const learnLabel = document.createElement("p");
+            learnLabel.textContent = "WANTS TO LEARN";
+
+            const learnValue = document.createElement("h4");
+            learnValue.textContent = learn;
+
+            learnBox.append(learnLabel, learnValue);
+            skills.append(teachBox, learnBox);
+
+            const description = document.createElement("p");
+            description.className = "match-description";
+            description.textContent =
+                "Your skills complement each other. Start a learning connection!";
+
+            const actions = document.createElement("div");
+            actions.className = "actions";
+
+            const viewButton = document.createElement("button");
+            viewButton.className = "view-btn";
+            viewButton.textContent = "View Profile";
+            viewButton.onclick = () => viewProfile(user.id);
+
+            const connectButton = document.createElement("button");
+            connectButton.className = "connect-btn";
+
+            if (existingRequest) {
+                connectButton.disabled = true;
+                connectButton.style.opacity = "0.7";
+                connectButton.style.cursor = "not-allowed";
+
+                if (existingRequest.status === "ACCEPTED") {
+                    connectButton.textContent = "✓ Connected";
+                } else if (existingRequest.status === "PENDING") {
+                    connectButton.textContent = "Request Pending";
+                } else {
+                    connectButton.textContent = "Previously Requested";
+                }
+
+            } else {
+                connectButton.textContent = "＋ Connect";
+                connectButton.onclick = () => sendConnectionRequest(user.id, userTeach(user), user.name);
+            }
+
+            actions.append(viewButton, connectButton);
+
+            card.append(profileTop, skills, description, actions);
+            container.appendChild(card);
+
+        });
 
     } catch (error) {
 
         console.error(error);
 
-        container.innerHTML =
-            "<h2>Unable to load matches. Check backend!</h2>";
+        container.innerHTML = `
+            <div class="empty-state">
+                <h2>Unable to Load Matches</h2>
+                <p>Please check your internet connection and try again.</p>
+            </div>`;
 
     }
+
 }
+
+
+// Get skill offered by matched user
+function userTeach(user) {
+    return user.teachSkills || "";
+}
+
+
+// VIEW PROFILE
+function viewProfile(userId) {
+
+    window.location.href =
+        "view-profile.html?id=" + encodeURIComponent(userId);
+
+}
+
+
+// SEND CONNECTION REQUEST
+async function sendConnectionRequest(receiverId, skillName, userName) {
+
+    const loggedInUser = JSON.parse(
+        localStorage.getItem("skillSwapUser") || "null"
+    );
+
+    if (!loggedInUser || !loggedInUser.id) {
+        alert("Please login first!");
+        return;
+    }
+
+    try {
+
+        const response = await fetch(`${API_BASE_URL}/api/requests`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                senderId: loggedInUser.id,
+                receiverId: receiverId,
+                skillName: skillName,
+                status: "PENDING"
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error("Request could not be sent");
+        }
+
+        alert("Connection request sent to " + userName + "!");
+
+        await loadMatches();
+
+    } catch (error) {
+
+        console.error(error);
+        alert("Unable to send connection request!");
+
+    }
+
+}
+
 
 loadMatches();
 
 </script>
+
 </body>
 </html>

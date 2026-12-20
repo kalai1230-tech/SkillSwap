@@ -688,8 +688,7 @@ async function connectUser(button) {
 
         const receiver = users.find(user =>
             Number(user.id) !== Number(loggedInUser.id) &&
-            user.teachSkills &&
-            user.teachSkills.trim().toLowerCase() === requiredSkill
+            user.teachSkills.toLowerCase().includes(requiredSkill)
         );
 
         if (!receiver) {

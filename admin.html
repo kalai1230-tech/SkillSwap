@@ -18,29 +18,45 @@ body {
     color: #252541;
 }
 
+/* SIDEBAR */
+
 .sidebar {
-    width: 230px;
+    width: 245px;
     height: 100vh;
     background: #242342;
     color: white;
     position: fixed;
-    padding: 28px 20px;
+    top: 0;
+    left: 0;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
 }
 
 .logo {
-    font-size: 25px;
+    font-size: 26px;
     font-weight: bold;
     color: #a9a3ff;
-    margin-bottom: 40px;
+    margin: 0 10px 40px;
+}
+
+.sidebar-label {
+    color: #9694b5;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin: 0 12px 15px;
 }
 
 .sidebar a {
     display: block;
-    color: #ddd;
+    color: #d7d6e8;
     text-decoration: none;
     padding: 14px;
-    border-radius: 8px;
-    margin-bottom: 10px;
+    border-radius: 10px;
+    margin-bottom: 9px;
+    font-size: 14px;
+    transition: 0.2s;
 }
 
 .sidebar a.active,
@@ -49,28 +65,47 @@ body {
     color: white;
 }
 
+.logout-link {
+    margin-top: auto;
+}
+
+/* MAIN */
+
 .main {
-    margin-left: 230px;
-    padding: 30px;
+    margin-left: 245px;
+    padding: 32px;
+    max-width: 1600px;
 }
 
 .header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 15px;
     margin-bottom: 30px;
 }
 
 .header h1 {
-    font-size: 28px;
+    font-size: 27px;
+    margin-bottom: 7px;
+}
+
+.header p {
+    color: #888;
+    font-size: 14px;
 }
 
 .admin {
     background: white;
     padding: 12px 18px;
-    border-radius: 10px;
+    border-radius: 12px;
     font-weight: bold;
+    color: #635bff;
+    font-size: 14px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
 }
+
+/* STAT CARDS */
 
 .cards {
     display: grid;
@@ -80,70 +115,129 @@ body {
 
 .card {
     background: white;
-    padding: 25px;
-    border-radius: 14px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.035);
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.card-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 22px;
+    background: #eeedff;
 }
 
 .card p {
-    color: #777;
-    margin-bottom: 15px;
+    color: #888;
+    font-size: 14px;
+    margin-bottom: 10px;
 }
 
 .card h2 {
-    font-size: 32px;
-    color: #635bff;
+    font-size: 31px;
+    color: #292847;
 }
 
-.card span {
-    font-size: 27px;
-    display: block;
-    margin-bottom: 15px;
-}
+/* SECTIONS */
 
 .section {
     background: white;
-    padding: 25px;
-    border-radius: 14px;
+    padding: 26px;
+    border-radius: 16px;
     margin-top: 25px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.035);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
 }
 
 .section h2 {
-    margin-bottom: 20px;
+    font-size: 20px;
 }
 
 .status {
     display: flex;
     justify-content: space-between;
-    padding: 15px 0;
+    align-items: center;
+    padding: 16px 0;
     border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+.status:last-of-type {
+    border-bottom: none;
+}
+
+.status span {
+    color: #777;
+}
+
+.status strong {
+    font-size: 14px;
 }
 
 button {
     background: #635bff;
     color: white;
-    padding: 12px 20px;
+    padding: 12px 18px;
     border: none;
-    border-radius: 8px;
+    border-radius: 9px;
     cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
 }
 
 button:hover {
     background: #5148e5;
 }
 
-#message {
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#message, #userMessage {
     margin-top: 15px;
     color: #635bff;
+    font-size: 14px;
 }
+
+/* USER MANAGEMENT */
 
 .search-box {
     width: 100%;
-    padding: 13px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
+    padding: 14px;
+    border: 1px solid #e2e2e8;
+    border-radius: 10px;
     margin-bottom: 20px;
-    font-size: 15px;
+    font-size: 14px;
+    outline: none;
+}
+
+.search-box:focus {
+    border-color: #635bff;
+    box-shadow: 0 0 0 3px rgba(99,91,255,0.08);
 }
 
 .table-container {
@@ -157,18 +251,24 @@ table {
 }
 
 th, td {
-    padding: 14px;
+    padding: 15px 13px;
     text-align: left;
     border-bottom: 1px solid #eee;
+    font-size: 13px;
 }
 
 th {
     background: #f4f3ff;
     color: #5148e5;
+    font-size: 12px;
+}
+
+td {
+    color: #555;
 }
 
 .online {
-    color: green;
+    color: #168545;
     font-weight: bold;
 }
 
@@ -178,22 +278,39 @@ th {
 }
 
 .delete-btn {
-    background: #e53935;
+    background: #fff0f0;
+    color: #e53935;
     padding: 8px 12px;
 }
 
 .delete-btn:hover {
-    background: #c62828;
+    background: #e53935;
+    color: white;
 }
 
 .view-btn {
-    background: #635bff;
+    background: #eeedff;
+    color: #635bff;
     padding: 8px 12px;
 }
 
-#userMessage {
-    margin-top: 15px;
-    color: #5148e5;
+.view-btn:hover {
+    background: #635bff;
+    color: white;
+}
+
+#userTable td[colspan] {
+    text-align: center;
+    padding: 30px;
+    color: #888;
+}
+
+/* MOBILE */
+
+@media(max-width: 1000px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 @media(max-width: 800px) {
@@ -201,21 +318,55 @@ th {
         width: 100%;
         height: auto;
         position: relative;
+        padding: 18px;
+    }
+
+    .logo {
+        margin: 0 0 18px;
+    }
+
+    .sidebar-label {
+        display: none;
+    }
+
+    .sidebar a {
+        display: inline-block;
+        margin: 0 4px 5px 0;
+        padding: 10px 12px;
+    }
+
+    .logout-link {
+        margin-top: 0;
     }
 
     .main {
         margin-left: 0;
-        padding: 20px;
-    }
-
-    .cards {
-        grid-template-columns: repeat(2, 1fr);
+        padding: 22px 16px;
     }
 }
 
 @media(max-width: 500px) {
     .cards {
         grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .section {
+        padding: 20px 15px;
+    }
+
+    .section-header {
+        align-items: flex-start;
+        flex-direction: column;
     }
 }
 </style>
@@ -224,67 +375,106 @@ th {
 <body>
 
 <div class="sidebar">
+
     <div class="logo">SkillSwap.</div>
-    <a href="admin.html" class="active">Dashboard</a>
-    <a href="explore.html">Explore Skills</a>
-    <a href="connections.html">Connections</a>
-    <a href="requests.html">Requests</a>
-    <a href="#" onclick="adminLogout(); return false;">Logout</a>
+
+    <p class="sidebar-label">ADMIN MENU</p>
+
+    <a href="admin.html" class="active">▦ &nbsp; Dashboard</a>
+    <a href="explore.html">⌕ &nbsp; Explore Skills</a>
+    <a href="connections.html">♧ &nbsp; Connections</a>
+    <a href="requests.html">✉ &nbsp; Requests</a>
+
+    <a href="#" class="logout-link"
+       onclick="adminLogout(); return false;">
+        ⇥ &nbsp; Logout
+    </a>
+
 </div>
 
 <div class="main">
 
     <div class="header">
-        <h1>Admin Dashboard</h1>
-        <div class="admin">Administrator</div>
+
+        <div>
+            <h1>Admin Dashboard</h1>
+            <p>Monitor and manage your SkillSwap platform.</p>
+        </div>
+
+        <div class="admin">
+            ⚙ Administrator
+        </div>
+
     </div>
+
+    <!-- STATISTICS -->
 
     <div class="cards">
 
         <div class="card">
-            <span>👥</span>
+            <div class="card-top">
+                <div class="card-icon">👥</div>
+            </div>
             <p>Total Users</p>
             <h2 id="totalUsers">0</h2>
         </div>
 
         <div class="card">
-            <span>🟢</span>
+            <div class="card-top">
+                <div class="card-icon">🟢</div>
+            </div>
             <p>Online Users</p>
             <h2 id="onlineUsers">0</h2>
         </div>
 
         <div class="card">
-            <span>🤝</span>
+            <div class="card-top">
+                <div class="card-icon">🤝</div>
+            </div>
             <p>Total Connections</p>
             <h2 id="totalConnections">0</h2>
         </div>
 
         <div class="card">
-            <span>⏳</span>
+            <div class="card-top">
+                <div class="card-icon">⏳</div>
+            </div>
             <p>Pending Requests</p>
             <h2 id="pendingRequests">0</h2>
         </div>
 
         <div class="card">
-            <span>❌</span>
+            <div class="card-top">
+                <div class="card-icon">❌</div>
+            </div>
             <p>Rejected Requests</p>
             <h2 id="rejectedRequests">0</h2>
         </div>
 
         <div class="card">
-            <span>💬</span>
+            <div class="card-top">
+                <div class="card-icon">💬</div>
+            </div>
             <p>Total Messages</p>
             <h2 id="totalMessages">0</h2>
         </div>
 
     </div>
 
+    <!-- PLATFORM OVERVIEW -->
+
     <div class="section">
-        <h2>Platform Overview</h2>
+
+        <div class="section-header">
+            <h2>Platform Overview</h2>
+            <button onclick="refreshDashboard()" id="refreshBtn">
+                ↻ Refresh
+            </button>
+        </div>
 
         <div class="status">
             <span>Platform Status</span>
-            <strong style="color:green;">Active</strong>
+            <strong style="color:#168545;">● Active</strong>
         </div>
 
         <div class="status">
@@ -297,22 +487,31 @@ th {
             <strong id="lastUpdated">-</strong>
         </div>
 
-        <button onclick="loadDashboard()">Refresh Dashboard</button>
-        <p id="message"></p>
+        <p id="message" role="status"></p>
+
     </div>
 
+    <!-- USER MANAGEMENT -->
+
     <div class="section">
-        <h2>User Management</h2>
+
+        <div class="section-header">
+            <h2>User Management</h2>
+            <span id="userCount" style="color:#888;font-size:13px;">
+                Users
+            </span>
+        </div>
 
         <input
             type="text"
             id="searchInput"
             class="search-box"
-            placeholder="Search by name or email..."
+            placeholder="Search users by name or email..."
             oninput="searchUsers()"
         >
 
         <div class="table-container">
+
             <table>
                 <thead>
                     <tr>
@@ -332,9 +531,11 @@ th {
                     </tr>
                 </tbody>
             </table>
+
         </div>
 
-        <p id="userMessage"></p>
+        <p id="userMessage" role="status"></p>
+
     </div>
 
 </div>
@@ -343,9 +544,14 @@ th {
 
 const API_BASE_URL = "https://skillswap-backend-app.onrender.com";
 
+let allUsers = [];
+
 // ADMIN LOGOUT
+
 async function adminLogout() {
+
     try {
+
         const response = await fetch(
             `${API_BASE_URL}/api/admin/logout`,
             {
@@ -361,14 +567,19 @@ async function adminLogout() {
         }
 
     } catch (error) {
+
         alert("Backend connection failed!");
         console.error(error);
+
     }
 }
 
 // CHECK ADMIN ACCESS
+
 async function checkAdminAccess() {
+
     try {
+
         const response = await fetch(
             `${API_BASE_URL}/api/admin/stats`,
             {
@@ -385,14 +596,20 @@ async function checkAdminAccess() {
         return response.ok;
 
     } catch (error) {
+
         alert("Backend connection failed!");
+        console.error(error);
         return false;
+
     }
 }
 
 // LOAD DASHBOARD
+
 async function loadDashboard() {
+
     try {
+
         const response = await fetch(
             `${API_BASE_URL}/api/admin/stats`,
             {
@@ -417,8 +634,8 @@ async function loadDashboard() {
         document.getElementById("rejectedRequests").innerText = data.rejectedRequests;
         document.getElementById("totalMessages").innerText = data.totalMessages;
 
-        document.getElementById("apiStatus").innerText = "Connected";
-        document.getElementById("apiStatus").style.color = "green";
+        document.getElementById("apiStatus").innerText = "● Connected";
+        document.getElementById("apiStatus").style.color = "#168545";
 
         document.getElementById("lastUpdated").innerText =
             new Date().toLocaleTimeString();
@@ -427,17 +644,24 @@ async function loadDashboard() {
             "Dashboard updated successfully!";
 
     } catch (error) {
-        document.getElementById("apiStatus").innerText = "Disconnected";
-        document.getElementById("apiStatus").style.color = "red";
+
+        document.getElementById("apiStatus").innerText = "● Disconnected";
+        document.getElementById("apiStatus").style.color = "#e53935";
+
         document.getElementById("message").innerText =
             "Unable to connect to backend!";
+
         console.error(error);
+
     }
 }
 
 // LOAD USERS
+
 async function loadUsers() {
+
     try {
+
         const response = await fetch(
             `${API_BASE_URL}/api/admin/users`,
             {
@@ -453,27 +677,43 @@ async function loadUsers() {
         if (!response.ok) throw new Error("Unable to load users");
 
         const users = await response.json();
+
+        allUsers = users;
+
         displayUsers(users);
 
     } catch (error) {
+
         document.getElementById("userTable").innerHTML =
             `<tr><td colspan="7">Unable to load users</td></tr>`;
+
         console.error(error);
+
     }
 }
 
 // DISPLAY USERS
+
 function displayUsers(users) {
+
     const table = document.getElementById("userTable");
+
     table.innerHTML = "";
 
+    document.getElementById("userCount").innerText =
+        users.length + " Users";
+
     if (users.length === 0) {
+
         table.innerHTML =
             `<tr><td colspan="7">No users found</td></tr>`;
+
         return;
+
     }
 
     users.forEach(user => {
+
         const row = document.createElement("tr");
 
         const values = [
@@ -485,47 +725,69 @@ function displayUsers(users) {
         ];
 
         values.forEach(value => {
+
             const cell = document.createElement("td");
+
             cell.textContent = value;
+
             row.appendChild(cell);
+
         });
 
         const statusCell = document.createElement("td");
-        statusCell.textContent = user.online ? "Online" : "Offline";
+
+        statusCell.textContent = user.online ? "● Online" : "○ Offline";
+
         statusCell.className = user.online ? "online" : "offline";
+
         row.appendChild(statusCell);
 
         const actionCell = document.createElement("td");
 
         const viewButton = document.createElement("button");
+
         viewButton.textContent = "View";
         viewButton.className = "view-btn";
+
         viewButton.onclick = () => viewUser(user.id);
 
         const deleteButton = document.createElement("button");
+
         deleteButton.textContent = "Delete";
         deleteButton.className = "delete-btn";
         deleteButton.style.marginLeft = "6px";
-        deleteButton.onclick = () => deleteUser(user.id, user.name);
+
+        deleteButton.onclick = () =>
+            deleteUser(user.id, user.name);
 
         actionCell.appendChild(viewButton);
         actionCell.appendChild(deleteButton);
 
         row.appendChild(actionCell);
+
         table.appendChild(row);
+
     });
+
 }
 
 // SEARCH USERS
+
 async function searchUsers() {
-    const keyword = document.getElementById("searchInput").value.trim();
+
+    const keyword =
+        document.getElementById("searchInput").value.trim();
 
     if (keyword === "") {
-        loadUsers();
+
+        displayUsers(allUsers);
+
         return;
+
     }
 
     try {
+
         const response = await fetch(
             `${API_BASE_URL}/api/admin/users/search?keyword=` +
             encodeURIComponent(keyword),
@@ -543,18 +805,28 @@ async function searchUsers() {
         if (!response.ok) throw new Error("Search failed");
 
         const users = await response.json();
+
         displayUsers(users);
 
+        document.getElementById("userMessage").innerText = "";
+
     } catch (error) {
+
         document.getElementById("userMessage").innerText =
             "Search failed!";
+
         console.error(error);
+
     }
+
 }
 
 // VIEW USER
+
 async function viewUser(id) {
+
     try {
+
         const response = await fetch(
             `${API_BASE_URL}/api/admin/users`,
             {
@@ -567,12 +839,18 @@ async function viewUser(id) {
             return;
         }
 
-        if (!response.ok) throw new Error("Unable to load user details");
+        if (!response.ok) {
+            throw new Error("Unable to load user details");
+        }
 
         const users = await response.json();
-        const user = users.find(item => item.id === id);
+
+        const user = users.find(
+            item => Number(item.id) === Number(id)
+        );
 
         if (user) {
+
             alert(
                 "User Details\n\n" +
                 "Name: " + user.name + "\n" +
@@ -583,15 +861,21 @@ async function viewUser(id) {
                 "Experience: " + (user.experienceLevel || "-") + "\n" +
                 "Status: " + (user.online ? "Online" : "Offline")
             );
+
         }
 
     } catch (error) {
+
         alert("Unable to view user details");
+
         console.error(error);
+
     }
+
 }
 
 // DELETE USER
+
 async function deleteUser(id, name) {
 
     const confirmDelete = confirm(
@@ -601,6 +885,7 @@ async function deleteUser(id, name) {
     if (!confirmDelete) return;
 
     try {
+
         const response = await fetch(
             `${API_BASE_URL}/api/admin/users/` + id,
             {
@@ -616,28 +901,55 @@ async function deleteUser(id, name) {
         }
 
         document.getElementById("userMessage").innerText =
-            result.message;
+            result.message || "User deleted successfully!";
 
         await loadUsers();
         await loadDashboard();
 
     } catch (error) {
+
         document.getElementById("userMessage").innerText =
             "Unable to delete user!";
 
         console.error(error);
+
     }
+
+}
+
+// REFRESH DASHBOARD
+
+async function refreshDashboard() {
+
+    const refreshBtn = document.getElementById("refreshBtn");
+
+    refreshBtn.disabled = true;
+    refreshBtn.innerText = "Refreshing...";
+
+    await loadDashboard();
+    await loadUsers();
+
+    refreshBtn.disabled = false;
+    refreshBtn.innerText = "↻ Refresh";
+
 }
 
 // INITIALIZE ADMIN PAGE
+
 async function initializeAdminPage() {
+
     const allowed = await checkAdminAccess();
 
     if (allowed) {
+
         await loadDashboard();
+
         await loadUsers();
+
         setInterval(loadDashboard, 10000);
+
     }
+
 }
 
 initializeAdminPage();

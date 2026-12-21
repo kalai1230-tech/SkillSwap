@@ -9,6 +9,22 @@
 <script src="https://unpkg.com/lucide@latest"></script>
 
 <style>
+:root {
+    --bg: #080D20;
+    --surface: #101A30;
+    --card: #151F35;
+    --card-hover: #202C49;
+    --primary: #8B5CF6;
+    --primary-dark: #7042DB;
+    --pink: #EC4899;
+    --cyan: #06B6D4;
+    --gold: #F59E0B;
+    --green: #10B981;
+    --text: #F8FAFC;
+    --muted: #A3AEC5;
+    --border: rgba(148,163,184,.16);
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -16,33 +32,26 @@
     font-family: 'Poppins', sans-serif;
 }
 
-:root {
-    --primary: #635BFF;
-    --primary-dark: #5146E5;
-    --purple-light: #EAE7FF;
-    --background: #F5F6FF;
-    --text: #252542;
-    --muted: #85859B;
-    --white: #FFFFFF;
-    --border: #E9E9F5;
-    --green: #19B77B;
-}
-
 body {
-    background: var(--background);
+    min-height: 100vh;
     color: var(--text);
+    background:
+        radial-gradient(ellipse at 8% 8%, rgba(139,92,246,.17), transparent 32%),
+        radial-gradient(ellipse at 95% 35%, rgba(236,72,153,.10), transparent 30%),
+        var(--bg);
 }
 
 /* NAVBAR */
 
 .navbar {
-    height: 75px;
+    height: 76px;
     padding: 0 7%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: white;
+    background: rgba(11,18,40,.92);
     border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(18px);
     position: sticky;
     top: 0;
     z-index: 100;
@@ -51,40 +60,59 @@ body {
 .logo {
     font-size: 25px;
     font-weight: 800;
-    color: var(--primary);
+    color: #A78BFA;
+    letter-spacing: -.8px;
 }
 
 .logo span {
-    color: var(--text);
+    color: white;
 }
 
 .nav-links {
     display: flex;
+    align-items: center;
     gap: 27px;
 }
 
 .nav-links a {
     text-decoration: none;
-    color: #77778D;
-    font-size: 13px;
+    color: #A3AEC5;
+    font-size: 12px;
     font-weight: 600;
     transition: .3s;
 }
 
 .nav-links a:hover,
 .nav-links a.active {
-    color: var(--primary);
+    color: #C4B5FD;
+}
+
+.nav-links a.active {
+    position: relative;
+}
+
+.nav-links a.active::after {
+    content: "";
+    position: absolute;
+    height: 3px;
+    width: 18px;
+    border-radius: 5px;
+    background: var(--pink);
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
 }
 
 .nav-profile {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: var(--purple-light);
-    color: var(--primary);
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--primary), var(--pink));
+    color: white;
     display: grid;
     place-items: center;
     font-weight: 800;
+    box-shadow: 0 5px 18px rgba(139,92,246,.3);
 }
 
 /* MAIN */
@@ -98,25 +126,27 @@ body {
 /* HERO */
 
 .hero {
-    background: linear-gradient(115deg, #5146E5, #635BFF 55%, #958BFF);
-    border-radius: 24px;
-    padding: 40px;
-    color: white;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(255,255,255,.16), transparent 25%),
+        linear-gradient(115deg, #45208E, #7139C9 48%, #C13C98);
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 25px;
+    padding: 43px;
     position: relative;
     overflow: hidden;
     margin-bottom: 27px;
-    box-shadow: 0 12px 30px rgba(99,91,255,.2);
+    box-shadow: 0 15px 45px rgba(139,92,246,.2);
 }
 
 .hero::before {
     content: "";
     position: absolute;
-    width: 240px;
-    height: 240px;
+    width: 280px;
+    height: 280px;
     border-radius: 50%;
-    background: rgba(255,255,255,.09);
+    border: 45px solid rgba(255,255,255,.08);
     right: 70px;
-    top: -120px;
+    top: -170px;
 }
 
 .hero::after {
@@ -125,29 +155,31 @@ body {
     width: 170px;
     height: 170px;
     border-radius: 50%;
-    border: 25px solid rgba(255,255,255,.08);
+    background: rgba(255,255,255,.07);
     right: -45px;
-    bottom: -100px;
+    bottom: -95px;
 }
 
 .hero-label {
-    font-size: 11px;
-    letter-spacing: 2px;
+    font-size: 10px;
+    letter-spacing: 2.5px;
     font-weight: 700;
-    opacity: .85;
-    margin-bottom: 12px;
+    color: #E9D5FF;
+    margin-bottom: 13px;
 }
 
 .hero h1 {
-    font-size: 34px;
+    font-size: 36px;
     font-weight: 800;
     margin-bottom: 9px;
+    color: white;
+    letter-spacing: -.8px;
 }
 
 .hero p {
     font-size: 13px;
-    line-height: 1.8;
-    opacity: .9;
+    line-height: 1.9;
+    color: rgba(255,255,255,.88);
 }
 
 /* INSIGHTS */
@@ -160,17 +192,31 @@ body {
 }
 
 .insight-card {
-    background: white;
+    background: linear-gradient(145deg, #18243D, #111A30);
     border: 1px solid var(--border);
-    border-radius: 17px;
+    border-radius: 19px;
     padding: 21px;
-    box-shadow: 0 5px 18px rgba(50,45,100,.04);
-    transition: .3s;
+    box-shadow: 0 8px 25px rgba(0,0,0,.16);
+    transition: .3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.insight-card::after {
+    content: "";
+    position: absolute;
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    right: -35px;
+    bottom: -40px;
+    background: rgba(139,92,246,.08);
 }
 
 .insight-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 12px 25px rgba(99,91,255,.12);
+    border-color: rgba(139,92,246,.5);
+    box-shadow: 0 13px 30px rgba(139,92,246,.13);
 }
 
 .insight-icon {
@@ -179,7 +225,7 @@ body {
     border-radius: 14px;
     display: grid;
     place-items: center;
-    margin-bottom: 14px;
+    margin-bottom: 15px;
 }
 
 .insight-icon i {
@@ -188,38 +234,39 @@ body {
 }
 
 .icon-purple {
-    background: #EAE7FF;
-    color: #635BFF;
+    background: rgba(139,92,246,.18);
+    color: #BFA7FF;
 }
 
 .icon-green {
-    background: #E3F8EF;
-    color: #16A36A;
+    background: rgba(16,185,129,.15);
+    color: #34D399;
 }
 
 .icon-orange {
-    background: #FFF2DF;
-    color: #E69A23;
+    background: rgba(245,158,11,.15);
+    color: #FBBF24;
 }
 
 .icon-blue {
-    background: #E5F1FF;
-    color: #3983DD;
+    background: rgba(6,182,212,.15);
+    color: #67E8F9;
 }
 
 .insight-card h2 {
-    font-size: 27px;
+    font-size: 28px;
     font-weight: 800;
-    margin-bottom: 3px;
+    margin-bottom: 4px;
+    color: white;
 }
 
 .insight-card p {
     color: var(--muted);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 600;
 }
 
-/* LAYOUT */
+/* MAIN LAYOUT */
 
 .content-grid {
     display: grid;
@@ -230,11 +277,11 @@ body {
 
 .connections-panel,
 .side-panel {
-    background: white;
+    background: linear-gradient(145deg, #121D34, #0F192D);
     border: 1px solid var(--border);
-    border-radius: 19px;
+    border-radius: 21px;
     padding: 23px;
-    box-shadow: 0 5px 18px rgba(50,45,100,.035);
+    box-shadow: 0 8px 25px rgba(0,0,0,.16);
 }
 
 .section-heading {
@@ -242,18 +289,20 @@ body {
     justify-content: space-between;
     align-items: center;
     gap: 10px;
-    margin-bottom: 19px;
+    margin-bottom: 20px;
 }
 
 .section-heading h2,
 .side-panel h2 {
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 700;
+    color: white;
 }
 
 .section-heading span {
-    color: var(--muted);
+    color: #A78BFA;
     font-size: 11px;
+    font-weight: 600;
 }
 
 /* SEARCH */
@@ -263,25 +312,36 @@ body {
     align-items: center;
     gap: 11px;
     padding: 0 15px;
-    background: #F7F7FF;
+    background: #0B1428;
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 13px;
     margin-bottom: 17px;
+    transition: .25s;
+}
+
+.search-box:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(139,92,246,.12);
 }
 
 .search-box i {
-    color: var(--primary);
+    color: #A78BFA;
     width: 19px;
+    flex-shrink: 0;
 }
 
 .search-box input {
-    height: 47px;
+    height: 48px;
     width: 100%;
     background: transparent;
     border: none;
     outline: none;
     font-size: 12px;
-    color: var(--text);
+    color: white;
+}
+
+.search-box input::placeholder {
+    color: #71809B;
 }
 
 /* FILTERS */
@@ -298,10 +358,10 @@ body {
     align-items: center;
     gap: 6px;
     padding: 9px 14px;
-    background: white;
+    background: #17233B;
     border: 1px solid var(--border);
-    color: #77778D;
-    border-radius: 9px;
+    color: #A3AEC5;
+    border-radius: 10px;
     font-size: 11px;
     font-weight: 600;
     cursor: pointer;
@@ -315,12 +375,13 @@ body {
 
 .filter-btn:hover,
 .filter-btn.active {
-    background: var(--primary);
+    background: linear-gradient(110deg, #7545DB, #A34CCB);
     color: white;
-    border-color: var(--primary);
+    border-color: transparent;
+    box-shadow: 0 5px 15px rgba(139,92,246,.2);
 }
 
-/* CARDS */
+/* CONNECTION CARDS */
 
 .connection-list {
     display: grid;
@@ -329,18 +390,32 @@ body {
 }
 
 .connection-card {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 17px;
-    padding: 17px;
-    transition: .25s;
+    background: linear-gradient(145deg, #1A2741, #131E33);
+    border: 1px solid rgba(148,163,184,.15);
+    border-radius: 18px;
+    padding: 18px;
+    transition: .3s ease;
     min-width: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.connection-card::before {
+    content: "";
+    position: absolute;
+    height: 2px;
+    left: 0;
+    right: 0;
+    top: 0;
+    background: linear-gradient(90deg, var(--primary), var(--pink), var(--cyan));
+    opacity: .7;
 }
 
 .connection-card:hover {
-    transform: translateY(-4px);
-    border-color: #BDB8FF;
-    box-shadow: 0 10px 25px rgba(99,91,255,.10);
+    transform: translateY(-5px);
+    border-color: rgba(139,92,246,.48);
+    background: linear-gradient(145deg, #202E4B, #17243C);
+    box-shadow: 0 14px 30px rgba(0,0,0,.22);
 }
 
 .card-top {
@@ -357,17 +432,18 @@ body {
 }
 
 .person-avatar {
-    width: 49px;
-    height: 49px;
-    border-radius: 14px;
+    width: 50px;
+    height: 50px;
+    border-radius: 15px;
     object-fit: cover;
     display: grid;
     place-items: center;
-    background: var(--purple-light);
-    color: var(--primary);
+    background: linear-gradient(135deg, #7545DB, #D946A5);
+    color: white;
     font-size: 18px;
     font-weight: 800;
     flex-shrink: 0;
+    border: 2px solid rgba(255,255,255,.12);
 }
 
 .person-details {
@@ -376,28 +452,36 @@ body {
 
 .person-details h3 {
     font-size: 14px;
+    color: white;
     overflow-wrap: anywhere;
 }
 
 .person-details p {
-    color: var(--muted);
+    color: #8E9BB4;
     font-size: 10px;
     margin-top: 4px;
 }
 
 .favorite-btn {
-    border: none;
-    background: #F2F0FF;
-    color: #8B7CFF;
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
+    border: 1px solid rgba(245,158,11,.16);
+    background: rgba(245,158,11,.10);
+    color: #A3AEC5;
+    width: 35px;
+    height: 35px;
+    border-radius: 11px;
     cursor: pointer;
+    flex-shrink: 0;
+    transition: .25s;
 }
 
 .favorite-btn.active {
-    background: #FFF2DF;
-    color: #E69A23;
+    background: rgba(245,158,11,.18);
+    color: var(--gold);
+    border-color: rgba(245,158,11,.35);
+}
+
+.favorite-btn:hover {
+    transform: scale(1.08);
 }
 
 .favorite-btn i {
@@ -405,40 +489,47 @@ body {
     height: 17px;
 }
 
+/* ONLINE STATUS */
+
 .online-status {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    margin-top: 13px;
-    color: var(--green);
+    gap: 8px;
+    margin-top: 14px;
+    color: #34D399;
     font-size: 10px;
     font-weight: 700;
 }
 
 .offline-status {
-    color: #9999AA;
+    color: #8490A7;
 }
 
 .status-dot {
-    width: 7px;
-    height: 7px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
-    background: var(--green);
+    background: var(--cyan);
+    box-shadow: 0 0 10px rgba(6,182,212,.65);
 }
 
 .offline-status .status-dot {
-    background: #B5B5C4;
+    background: #64748B;
+    box-shadow: none;
 }
+
+/* SKILL TAG */
 
 .skill-tag {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    margin-top: 12px;
-    padding: 7px 10px;
-    border-radius: 8px;
-    background: #EAE7FF;
-    color: var(--primary);
+    margin-top: 13px;
+    padding: 7px 11px;
+    border-radius: 9px;
+    background: rgba(6,182,212,.11);
+    color: #67E8F9;
+    border: 1px solid rgba(6,182,212,.17);
     font-size: 10px;
     font-weight: 700;
 }
@@ -451,42 +542,61 @@ body {
 /* PROGRESS */
 
 .exchange-progress {
-    margin-top: 16px;
+    margin-top: 17px;
 }
 
 .progress-heading {
     display: flex;
     justify-content: space-between;
     font-size: 10px;
-    color: #77778D;
+    color: #A3AEC5;
     font-weight: 600;
     margin-bottom: 8px;
 }
 
+.progress-heading span:last-child {
+    color: #C4B5FD;
+}
+
 .progress-track {
     height: 7px;
-    background: #EFEEFA;
+    background: #293650;
     border-radius: 20px;
     overflow: hidden;
 }
 
 .progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, #635BFF, #A99FFF);
+    background: linear-gradient(90deg, #8B5CF6, #EC4899, #06B6D4);
     border-radius: 20px;
+    box-shadow: 0 0 12px rgba(139,92,246,.3);
 }
+
+.connection-card label {
+    font-size: 10px;
+    color: #A3AEC5;
+}
+
+.connection-card input[type="range"] {
+    width: 100%;
+    accent-color: #A78BFA;
+    margin-top: 8px;
+    cursor: pointer;
+}
+
+/* ACTION BUTTONS */
 
 .card-actions {
     display: flex;
     gap: 7px;
-    margin-top: 16px;
+    margin-top: 17px;
 }
 
 .card-actions button {
     flex: 1;
     padding: 9px 4px;
-    border: none;
-    border-radius: 8px;
+    border: 1px solid transparent;
+    border-radius: 9px;
     font-size: 10px;
     font-weight: 700;
     cursor: pointer;
@@ -494,7 +604,7 @@ body {
     align-items: center;
     justify-content: center;
     gap: 5px;
-    transition: .2s;
+    transition: .25s;
 }
 
 .card-actions button i {
@@ -503,42 +613,51 @@ body {
 }
 
 .chat-btn {
-    background: var(--primary);
+    background: linear-gradient(110deg, #7545DB, #9655E8);
     color: white;
 }
 
 .profile-btn {
-    background: #EAE7FF;
-    color: var(--primary);
+    background: rgba(6,182,212,.12);
+    color: #67E8F9;
+    border-color: rgba(6,182,212,.16) !important;
 }
 
 .remove-btn {
-    background: #FFF0F0;
-    color: #E35B65;
+    background: rgba(244,63,94,.10);
+    color: #FDA4AF;
+    border-color: rgba(244,63,94,.15) !important;
 }
 
 .card-actions button:hover {
-    opacity: .8;
+    transform: translateY(-2px);
+    filter: brightness(1.12);
 }
 
-/* EMPTY */
+/* EMPTY STATE */
 
 .empty-state {
     grid-column: 1 / -1;
     text-align: center;
-    padding: 40px 15px;
+    padding: 45px 15px;
     color: var(--muted);
 }
 
 .empty-state i {
-    width: 35px;
-    height: 35px;
-    color: var(--primary);
+    width: 38px;
+    height: 38px;
+    color: #A78BFA;
 }
 
 .empty-state h3 {
-    margin: 10px 0 6px;
-    color: var(--text);
+    margin: 12px 0 6px;
+    color: white;
+    font-size: 15px;
+}
+
+.empty-state p {
+    font-size: 11px;
+    color: var(--muted);
 }
 
 /* SIDE PANELS */
@@ -557,7 +676,7 @@ body {
 .side-panel h2 i {
     width: 19px;
     height: 19px;
-    color: var(--primary);
+    color: #BFA7FF;
 }
 
 .favorite-list,
@@ -572,30 +691,39 @@ body {
     align-items: center;
     gap: 10px;
     padding: 10px;
-    background: #F7F6FF;
-    border-radius: 11px;
+    background: #18243B;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: .2s;
+}
+
+.favorite-item:hover {
+    border-color: rgba(245,158,11,.3);
+    background: #202C43;
 }
 
 .favorite-item img,
 .favorite-avatar {
-    width: 38px;
-    height: 38px;
-    border-radius: 11px;
+    width: 39px;
+    height: 39px;
+    border-radius: 12px;
     object-fit: cover;
-    background: #EAE7FF;
-    color: var(--primary);
+    background: linear-gradient(135deg, #7545DB, #D946A5);
+    color: white;
     display: grid;
     place-items: center;
     font-weight: 800;
+    flex-shrink: 0;
 }
 
 .favorite-item strong {
     font-size: 11px;
+    color: white;
 }
 
 .favorite-item p {
     font-size: 10px;
-    color: var(--muted);
+    color: #93A1BA;
     margin-top: 3px;
 }
 
@@ -608,11 +736,11 @@ body {
 }
 
 .activity-icon {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    background: #EAE7FF;
-    color: var(--primary);
+    width: 35px;
+    height: 35px;
+    border-radius: 11px;
+    background: rgba(139,92,246,.15);
+    color: #C4B5FD;
     display: grid;
     place-items: center;
     flex-shrink: 0;
@@ -625,43 +753,67 @@ body {
 
 .activity-item p {
     font-size: 10px;
-    color: #68687F;
-    line-height: 1.7;
+    color: #CBD5E1;
+    line-height: 1.8;
 }
 
 /* NOTES */
 
 .notes-area {
     width: 100%;
-    min-height: 95px;
+    min-height: 100px;
     resize: vertical;
     padding: 12px;
-    background: #F8F7FF;
+    background: #0B1428;
     border: 1px solid var(--border);
-    border-radius: 10px;
+    color: white;
+    border-radius: 11px;
     outline: none;
     font-size: 11px;
+    line-height: 1.7;
+}
+
+.notes-area::placeholder {
+    color: #71809B;
 }
 
 .notes-area:focus {
     border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(139,92,246,.10);
 }
 
 .save-notes-btn {
     width: 100%;
     margin-top: 10px;
     padding: 11px;
-    background: var(--primary);
+    background: linear-gradient(110deg, #7545DB, #A34CCB);
     color: white;
     border: none;
-    border-radius: 9px;
+    border-radius: 10px;
     font-weight: 700;
     font-size: 11px;
     cursor: pointer;
+    transition: .25s;
 }
 
 .save-notes-btn:hover {
-    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(139,92,246,.22);
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+    width: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: #080D20;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #59419A;
+    border-radius: 10px;
 }
 
 /* RESPONSIVE */
@@ -678,15 +830,32 @@ body {
 
 @media(max-width:650px) {
     .navbar {
-        padding: 0 4%;
+        height: auto;
+        min-height: 70px;
+        padding: 14px 4%;
+        flex-wrap: wrap;
+        gap: 13px;
+    }
+
+    .logo {
+        font-size: 22px;
     }
 
     .nav-links {
-        gap: 10px;
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 7px;
+        overflow-x: auto;
     }
 
     .nav-links a {
         font-size: 10px;
+        white-space: nowrap;
+    }
+
+    .nav-links a.active::after {
+        bottom: -7px;
     }
 
     .container {
@@ -695,11 +864,32 @@ body {
     }
 
     .hero {
-        padding: 28px 22px;
+        padding: 29px 22px;
+        border-radius: 20px;
     }
 
     .hero h1 {
-        font-size: 27px;
+        font-size: 28px;
+    }
+
+    .hero p {
+        font-size: 11px;
+    }
+
+    .insights {
+        gap: 11px;
+    }
+
+    .insight-card {
+        padding: 15px;
+    }
+
+    .insight-card h2 {
+        font-size: 24px;
+    }
+
+    .insight-card p {
+        font-size: 10px;
     }
 
     .connection-list {
@@ -709,6 +899,10 @@ body {
     .connections-panel,
     .side-panel {
         padding: 16px;
+    }
+
+    .card-actions button {
+        font-size: 9px;
     }
 }
 </style>
@@ -733,7 +927,7 @@ body {
 <main class="container">
 
 <section class="hero">
-    <div class="hero-label">YOUR LEARNING NETWORK</div>
+    <div class="hero-label">✦ YOUR LEARNING NETWORK ✦</div>
     <h1>My Connections</h1>
     <p>Connect with inspiring learners, exchange valuable skills<br>
     and achieve more together.</p>
@@ -829,7 +1023,7 @@ body {
     <section class="side-panel">
         <h2><i data-lucide="star"></i> Favorite Connections</h2>
         <div class="favorite-list" id="favoriteList">
-            <p style="font-size:11px;color:#85859B;">
+            <p style="font-size:11px;color:#A3AEC5;">
                 Your favorite members will appear here.
             </p>
         </div>
@@ -850,7 +1044,7 @@ body {
     <section class="side-panel">
         <h2><i data-lucide="notebook-pen"></i> Quick Learning Notes</h2>
 
-        <p style="font-size:10px;color:#85859B;margin-bottom:12px;">
+        <p style="font-size:10px;color:#A3AEC5;margin-bottom:12px;">
             Keep track of your learning journey.
         </p>
 
@@ -864,18 +1058,7 @@ body {
             <i data-lucide="save" style="width:14px;vertical-align:middle;"></i>
             Save Notes
         </button>
-
-        <p id="notesMessage"
-        style="font-size:10px;color:#19B77B;margin-top:9px;">
-        </p>
-    </section>
-
-</aside>
-
-</section>
-</main>
-
-<script>
+        <script>
 const API_BASE_URL = "https://skillswap-backend-app.onrender.com";
 
 let connections = [];
@@ -1114,7 +1297,7 @@ function renderConnections() {
                         class="favorite-btn ${isFavorite ? "active" : ""}"
                         onclick="toggleFavorite('${escapeHTML(userId)}')"
                         title="Favorite">
-                        <i data-lucide="${isFavorite ? "star" : "star"}"
+                        <i data-lucide="star"
                            style="${isFavorite ? "fill:currentColor" : ""}">
                         </i>
                     </button>
@@ -1146,7 +1329,7 @@ function renderConnections() {
                 </div>
 
                 <div style="margin-top:12px;">
-                    <label style="font-size:10px;color:#77778D;">
+                    <label>
                         Update learning progress
                     </label>
 
@@ -1155,7 +1338,6 @@ function renderConnections() {
                         min="0"
                         max="100"
                         value="${percentage}"
-                        style="width:100%;accent-color:#635BFF;margin-top:7px;"
                         onchange="updateProgress('${escapeHTML(userId)}', this.value)">
                 </div>
 
@@ -1219,7 +1401,7 @@ function renderFavorites() {
 
     if (favoriteConnections.length === 0) {
         container.innerHTML = `
-            <p style="font-size:11px;color:#85859B;">
+            <p style="font-size:11px;color:#A3AEC5;">
                 Add members using the star button.
             </p>
         `;
@@ -1324,7 +1506,7 @@ function renderActivity() {
 
             <p>
                 <strong>${escapeHTML(activity.message)}</strong><br>
-                <span style="font-size:9px;color:#999;">
+                <span style="font-size:9px;color:#8490A7;">
                     ${escapeHTML(activity.date)}
                 </span>
             </p>

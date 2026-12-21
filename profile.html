@@ -945,8 +945,7 @@ body {
 
     </section>
     <script>
-const API_BASE_URL = "http://localhost:8080";
-
+const API_BASE_URL = "https://skillswap-backend-app.onrender.com";
 let registeredUser = JSON.parse(
     localStorage.getItem("skillSwapUser") || "null"
 );
@@ -1152,7 +1151,9 @@ async function loadProfile() {
         }
 
         const users = await response.json();
-
+console.log("Logged in user:", registeredUser);
+console.log("Backend users:", users);
+console.log("Selected user ID:", registeredUser.id);
         const user = users.find(
             item => String(item.id) === String(registeredUser.id)
         );

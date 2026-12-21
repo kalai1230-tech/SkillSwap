@@ -3,28 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SkillSwap | My Connections</title>
+<title>SkillSwap | My Profile</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/lucide@latest"></script>
 
 <style>
-:root {
-    --bg: #080D20;
-    --surface: #101A30;
-    --card: #151F35;
-    --card-hover: #202C49;
-    --primary: #8B5CF6;
-    --primary-dark: #7042DB;
-    --pink: #EC4899;
-    --cyan: #06B6D4;
-    --gold: #F59E0B;
-    --green: #10B981;
-    --text: #F8FAFC;
-    --muted: #A3AEC5;
-    --border: rgba(148,163,184,.16);
-}
-
 * {
     margin: 0;
     padding: 0;
@@ -33,1747 +17,1009 @@
 }
 
 body {
-    min-height: 100vh;
-    color: var(--text);
-    background:
-        radial-gradient(ellipse at 8% 8%, rgba(139,92,246,.17), transparent 32%),
-        radial-gradient(ellipse at 95% 35%, rgba(236,72,153,.10), transparent 30%),
-        var(--bg);
+    background: #f5f5ff;
+    color: #252545;
 }
 
 /* NAVBAR */
 
 .navbar {
-    height: 76px;
-    padding: 0 7%;
+    width: 100%;
+    padding: 17px 7%;
+    background: white;
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    background: rgba(11,18,40,.92);
-    border-bottom: 1px solid var(--border);
-    backdrop-filter: blur(18px);
-    position: sticky;
-    top: 0;
-    z-index: 100;
+    align-items: center;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
 }
 
 .logo {
     font-size: 25px;
     font-weight: 800;
-    color: #A78BFA;
-    letter-spacing: -.8px;
+    color: #252545;
 }
 
 .logo span {
-    color: white;
+    color: #635bff;
 }
 
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 27px;
+    gap: 20px;
 }
 
 .nav-links a {
     text-decoration: none;
-    color: #A3AEC5;
-    font-size: 12px;
+    color: #555;
     font-weight: 600;
-    transition: .3s;
+    font-size: 14px;
 }
 
-.nav-links a:hover,
-.nav-links a.active {
-    color: #C4B5FD;
+.nav-links a:hover {
+    color: #635bff;
 }
 
-.nav-links a.active {
-    position: relative;
-}
+/* PAGE HEADER */
 
-.nav-links a.active::after {
-    content: "";
-    position: absolute;
-    height: 3px;
-    width: 18px;
-    border-radius: 5px;
-    background: var(--pink);
-    bottom: -12px;
-    left: 50%;
-    transform: translateX(-50%);
-}
-
-.nav-profile {
-    width: 42px;
-    height: 42px;
-    border-radius: 14px;
-    background: linear-gradient(135deg, var(--primary), var(--pink));
+.page-header {
+    background: linear-gradient(135deg, #635bff, #887dff);
+    padding: 45px 7%;
     color: white;
-    display: grid;
-    place-items: center;
-    font-weight: 800;
-    box-shadow: 0 5px 18px rgba(139,92,246,.3);
+}
+
+.page-header h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    font-size: 14px;
+    opacity: 0.9;
 }
 
 /* MAIN */
 
 .container {
-    width: 86%;
-    max-width: 1250px;
-    margin: 35px auto 60px;
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 25px;
 }
 
-/* HERO */
+/* LEFT PROFILE CARD */
 
-.hero {
-    background:
-        radial-gradient(circle at 85% 20%, rgba(255,255,255,.16), transparent 25%),
-        linear-gradient(115deg, #45208E, #7139C9 48%, #C13C98);
-    border: 1px solid rgba(255,255,255,.13);
-    border-radius: 25px;
-    padding: 43px;
+.profile-sidebar {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 20px;
+    text-align: center;
+    height: fit-content;
+    box-shadow: 0 8px 30px rgba(50,40,120,0.07);
+}
+
+.profile-image-wrapper {
+    width: 125px;
+    height: 125px;
+    margin: 0 auto 15px;
     position: relative;
-    overflow: hidden;
-    margin-bottom: 27px;
-    box-shadow: 0 15px 45px rgba(139,92,246,.2);
 }
 
-.hero::before {
-    content: "";
-    position: absolute;
-    width: 280px;
-    height: 280px;
+.profile-image {
+    width: 125px;
+    height: 125px;
     border-radius: 50%;
-    border: 45px solid rgba(255,255,255,.08);
-    right: 70px;
-    top: -170px;
+    object-fit: cover;
+    background: #eeeaff;
+    border: 5px solid #eeeaff;
 }
 
-.hero::after {
-    content: "";
-    position: absolute;
-    width: 170px;
-    height: 170px;
-    border-radius: 50%;
-    background: rgba(255,255,255,.07);
-    right: -45px;
-    bottom: -95px;
+.profile-sidebar h2 {
+    font-size: 20px;
+    margin-bottom: 5px;
 }
 
-.hero-label {
-    font-size: 10px;
-    letter-spacing: 2.5px;
-    font-weight: 700;
-    color: #E9D5FF;
-    margin-bottom: 13px;
-}
-
-.hero h1 {
-    font-size: 36px;
-    font-weight: 800;
-    margin-bottom: 9px;
-    color: white;
-    letter-spacing: -.8px;
-}
-
-.hero p {
+.profile-sidebar p {
+    color: #888;
     font-size: 13px;
-    line-height: 1.9;
-    color: rgba(255,255,255,.88);
 }
 
-/* INSIGHTS */
-
-.insights {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 17px;
-    margin-bottom: 27px;
+.profile-tag {
+    display: inline-block;
+    background: #efedff;
+    color: #635bff;
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 15px;
 }
 
-.insight-card {
-    background: linear-gradient(145deg, #18243D, #111A30);
-    border: 1px solid var(--border);
-    border-radius: 19px;
-    padding: 21px;
-    box-shadow: 0 8px 25px rgba(0,0,0,.16);
-    transition: .3s ease;
-    position: relative;
-    overflow: hidden;
+/* RIGHT CONTENT */
+
+.profile-content {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
 }
 
-.insight-card::after {
-    content: "";
-    position: absolute;
-    width: 85px;
-    height: 85px;
+.card {
+    background: white;
+    padding: 28px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(50,40,120,0.06);
+}
+
+.card-header {
+    margin-bottom: 25px;
+}
+
+.card-header h2 {
+    font-size: 20px;
+    color: #252545;
+    margin-bottom: 5px;
+}
+
+.card-header p {
+    color: #999;
+    font-size: 13px;
+}
+
+/* PHOTO SECTION */
+
+.photo-section {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.photo-preview {
+    width: 95px;
+    height: 95px;
     border-radius: 50%;
-    right: -35px;
-    bottom: -40px;
-    background: rgba(139,92,246,.08);
+    object-fit: cover;
+    background: #eeeaff;
+    border: 4px solid #eeeaff;
 }
 
-.insight-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(139,92,246,.5);
-    box-shadow: 0 13px 30px rgba(139,92,246,.13);
+.photo-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
-.insight-icon {
-    width: 46px;
-    height: 46px;
-    border-radius: 14px;
-    display: grid;
-    place-items: center;
-    margin-bottom: 15px;
-}
-
-.insight-icon i {
-    width: 22px;
-    height: 22px;
-}
-
-.icon-purple {
-    background: rgba(139,92,246,.18);
-    color: #BFA7FF;
-}
-
-.icon-green {
-    background: rgba(16,185,129,.15);
-    color: #34D399;
-}
-
-.icon-orange {
-    background: rgba(245,158,11,.15);
-    color: #FBBF24;
-}
-
-.icon-blue {
-    background: rgba(6,182,212,.15);
-    color: #67E8F9;
-}
-
-.insight-card h2 {
-    font-size: 28px;
-    font-weight: 800;
-    margin-bottom: 4px;
+.upload-btn {
+    background: #635bff;
     color: white;
+    padding: 10px 16px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: none;
 }
 
-.insight-card p {
-    color: var(--muted);
-    font-size: 11px;
+.remove-btn {
+    background: #fff0f0;
+    color: #e05252;
+    padding: 9px 15px;
+    border-radius: 9px;
+    border: none;
+    cursor: pointer;
+    font-size: 12px;
     font-weight: 600;
 }
 
-/* MAIN LAYOUT */
+.photo-note {
+    font-size: 11px;
+    color: #999;
+}
 
-.content-grid {
+/* AVATARS */
+
+.avatar-heading {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.avatar-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 300px;
-    gap: 22px;
-    align-items: start;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    margin-bottom: 25px;
 }
 
-.connections-panel,
-.side-panel {
-    background: linear-gradient(145deg, #121D34, #0F192D);
-    border: 1px solid var(--border);
-    border-radius: 21px;
-    padding: 23px;
-    box-shadow: 0 8px 25px rgba(0,0,0,.16);
+.avatar-option {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    background: #f0edff;
+    font-size: 27px;
+    cursor: pointer;
+    transition: 0.2s;
 }
 
-.section-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
+.avatar-option:hover {
+    transform: translateY(-4px);
+    background: #e2deff;
+}
+
+.avatar-option.active {
+    border-color: #635bff;
+    background: #e5e1ff;
+    box-shadow: 0 4px 12px rgba(99,91,255,0.2);
+}
+
+/* FORM */
+
+.form-group {
     margin-bottom: 20px;
 }
 
-.section-heading h2,
-.side-panel h2 {
-    font-size: 17px;
-    font-weight: 700;
-    color: white;
-}
-
-.section-heading span {
-    color: #A78BFA;
-    font-size: 11px;
-    font-weight: 600;
-}
-
-/* SEARCH */
-
-.search-box {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    padding: 0 15px;
-    background: #0B1428;
-    border: 1px solid var(--border);
-    border-radius: 13px;
-    margin-bottom: 17px;
-    transition: .25s;
-}
-
-.search-box:focus-within {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(139,92,246,.12);
-}
-
-.search-box i {
-    color: #A78BFA;
-    width: 19px;
-    flex-shrink: 0;
-}
-
-.search-box input {
-    height: 48px;
-    width: 100%;
-    background: transparent;
-    border: none;
-    outline: none;
-    font-size: 12px;
-    color: white;
-}
-
-.search-box input::placeholder {
-    color: #71809B;
-}
-
-/* FILTERS */
-
-.filters {
-    display: flex;
-    gap: 9px;
-    flex-wrap: wrap;
-    margin-bottom: 21px;
-}
-
-.filter-btn {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 9px 14px;
-    background: #17233B;
-    border: 1px solid var(--border);
-    color: #A3AEC5;
-    border-radius: 10px;
-    font-size: 11px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: .25s;
-}
-
-.filter-btn i {
-    width: 14px;
-    height: 14px;
-}
-
-.filter-btn:hover,
-.filter-btn.active {
-    background: linear-gradient(110deg, #7545DB, #A34CCB);
-    color: white;
-    border-color: transparent;
-    box-shadow: 0 5px 15px rgba(139,92,246,.2);
-}
-
-/* CONNECTION CARDS */
-
-.connection-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0,1fr));
-    gap: 15px;
-}
-
-.connection-card {
-    background: linear-gradient(145deg, #1A2741, #131E33);
-    border: 1px solid rgba(148,163,184,.15);
-    border-radius: 18px;
-    padding: 18px;
-    transition: .3s ease;
-    min-width: 0;
-    position: relative;
-    overflow: hidden;
-}
-
-.connection-card::before {
-    content: "";
-    position: absolute;
-    height: 2px;
-    left: 0;
-    right: 0;
-    top: 0;
-    background: linear-gradient(90deg, var(--primary), var(--pink), var(--cyan));
-    opacity: .7;
-}
-
-.connection-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(139,92,246,.48);
-    background: linear-gradient(145deg, #202E4B, #17243C);
-    box-shadow: 0 14px 30px rgba(0,0,0,.22);
-}
-
-.card-top {
-    display: flex;
-    justify-content: space-between;
-    gap: 9px;
-}
-
-.person-info {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    min-width: 0;
-}
-
-.person-avatar {
-    width: 50px;
-    height: 50px;
-    border-radius: 15px;
-    object-fit: cover;
-    display: grid;
-    place-items: center;
-    background: linear-gradient(135deg, #7545DB, #D946A5);
-    color: white;
-    font-size: 18px;
-    font-weight: 800;
-    flex-shrink: 0;
-    border: 2px solid rgba(255,255,255,.12);
-}
-
-.person-details {
-    min-width: 0;
-}
-
-.person-details h3 {
-    font-size: 14px;
-    color: white;
-    overflow-wrap: anywhere;
-}
-
-.person-details p {
-    color: #8E9BB4;
-    font-size: 10px;
-    margin-top: 4px;
-}
-
-.favorite-btn {
-    border: 1px solid rgba(245,158,11,.16);
-    background: rgba(245,158,11,.10);
-    color: #A3AEC5;
-    width: 35px;
-    height: 35px;
-    border-radius: 11px;
-    cursor: pointer;
-    flex-shrink: 0;
-    transition: .25s;
-}
-
-.favorite-btn.active {
-    background: rgba(245,158,11,.18);
-    color: var(--gold);
-    border-color: rgba(245,158,11,.35);
-}
-
-.favorite-btn:hover {
-    transform: scale(1.08);
-}
-
-.favorite-btn i {
-    width: 17px;
-    height: 17px;
-}
-
-/* ONLINE STATUS */
-
-.online-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 14px;
-    color: #34D399;
-    font-size: 10px;
-    font-weight: 700;
-}
-
-.offline-status {
-    color: #8490A7;
-}
-
-.status-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--cyan);
-    box-shadow: 0 0 10px rgba(6,182,212,.65);
-}
-
-.offline-status .status-dot {
-    background: #64748B;
-    box-shadow: none;
-}
-
-/* SKILL TAG */
-
-.skill-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: 13px;
-    padding: 7px 11px;
-    border-radius: 9px;
-    background: rgba(6,182,212,.11);
-    color: #67E8F9;
-    border: 1px solid rgba(6,182,212,.17);
-    font-size: 10px;
-    font-weight: 700;
-}
-
-.skill-tag i {
-    width: 13px;
-    height: 13px;
-}
-
-/* PROGRESS */
-
-.exchange-progress {
-    margin-top: 17px;
-}
-
-.progress-heading {
-    display: flex;
-    justify-content: space-between;
-    font-size: 10px;
-    color: #A3AEC5;
+.form-group label {
+    display: block;
+    font-size: 13px;
     font-weight: 600;
     margin-bottom: 8px;
 }
 
-.progress-heading span:last-child {
-    color: #C4B5FD;
-}
-
-.progress-track {
-    height: 7px;
-    background: #293650;
-    border-radius: 20px;
-    overflow: hidden;
-}
-
-.progress-fill {
-    height: 100%;
-    background: linear-gradient(90deg, #8B5CF6, #EC4899, #06B6D4);
-    border-radius: 20px;
-    box-shadow: 0 0 12px rgba(139,92,246,.3);
-}
-
-.connection-card label {
-    font-size: 10px;
-    color: #A3AEC5;
-}
-
-.connection-card input[type="range"] {
+.form-group input,
+.form-group textarea,
+.form-group select {
     width: 100%;
-    accent-color: #A78BFA;
-    margin-top: 8px;
-    cursor: pointer;
+    padding: 13px 15px;
+    border: 1px solid #e3e3f0;
+    border-radius: 10px;
+    outline: none;
+    background: #fafaff;
+    font-size: 13px;
+    color: #333;
 }
 
-/* ACTION BUTTONS */
-
-.card-actions {
-    display: flex;
-    gap: 7px;
-    margin-top: 17px;
-}
-
-.card-actions button {
-    flex: 1;
-    padding: 9px 4px;
-    border: 1px solid transparent;
-    border-radius: 9px;
-    font-size: 10px;
-    font-weight: 700;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    transition: .25s;
-}
-
-.card-actions button i {
-    width: 13px;
-    height: 13px;
-}
-
-.chat-btn {
-    background: linear-gradient(110deg, #7545DB, #9655E8);
-    color: white;
-}
-
-.profile-btn {
-    background: rgba(6,182,212,.12);
-    color: #67E8F9;
-    border-color: rgba(6,182,212,.16) !important;
-}
-
-.remove-btn {
-    background: rgba(244,63,94,.10);
-    color: #FDA4AF;
-    border-color: rgba(244,63,94,.15) !important;
-}
-
-.card-actions button:hover {
-    transform: translateY(-2px);
-    filter: brightness(1.12);
-}
-
-/* EMPTY STATE */
-
-.empty-state {
-    grid-column: 1 / -1;
-    text-align: center;
-    padding: 45px 15px;
-    color: var(--muted);
-}
-
-.empty-state i {
-    width: 38px;
-    height: 38px;
-    color: #A78BFA;
-}
-
-.empty-state h3 {
-    margin: 12px 0 6px;
-    color: white;
-    font-size: 15px;
-}
-
-.empty-state p {
-    font-size: 11px;
-    color: var(--muted);
-}
-
-/* SIDE PANELS */
-
-.side-panel {
-    margin-bottom: 19px;
-}
-
-.side-panel h2 {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    margin-bottom: 17px;
-}
-
-.side-panel h2 i {
-    width: 19px;
-    height: 19px;
-    color: #BFA7FF;
-}
-
-.favorite-list,
-.activity-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.favorite-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px;
-    background: #18243B;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    transition: .2s;
-}
-
-.favorite-item:hover {
-    border-color: rgba(245,158,11,.3);
-    background: #202C43;
-}
-
-.favorite-item img,
-.favorite-avatar {
-    width: 39px;
-    height: 39px;
-    border-radius: 12px;
-    object-fit: cover;
-    background: linear-gradient(135deg, #7545DB, #D946A5);
-    color: white;
-    display: grid;
-    place-items: center;
-    font-weight: 800;
-    flex-shrink: 0;
-}
-
-.favorite-item strong {
-    font-size: 11px;
-    color: white;
-}
-
-.favorite-item p {
-    font-size: 10px;
-    color: #93A1BA;
-    margin-top: 3px;
-}
-
-/* ACTIVITY */
-
-.activity-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-}
-
-.activity-icon {
-    width: 35px;
-    height: 35px;
-    border-radius: 11px;
-    background: rgba(139,92,246,.15);
-    color: #C4B5FD;
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-}
-
-.activity-icon i {
-    width: 16px;
-    height: 16px;
-}
-
-.activity-item p {
-    font-size: 10px;
-    color: #CBD5E1;
-    line-height: 1.8;
-}
-
-/* NOTES */
-
-.notes-area {
-    width: 100%;
+.form-group textarea {
     min-height: 100px;
     resize: vertical;
-    padding: 12px;
-    background: #0B1428;
-    border: 1px solid var(--border);
-    color: white;
-    border-radius: 11px;
-    outline: none;
-    font-size: 11px;
-    line-height: 1.7;
 }
 
-.notes-area::placeholder {
-    color: #71809B;
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: #635bff;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(99,91,255,0.08);
 }
 
-.notes-area:focus {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(139,92,246,.10);
-}
-
-.save-notes-btn {
+.save-btn {
     width: 100%;
-    margin-top: 10px;
-    padding: 11px;
-    background: linear-gradient(110deg, #7545DB, #A34CCB);
-    color: white;
+    padding: 14px;
     border: none;
     border-radius: 10px;
+    background: linear-gradient(135deg, #635bff, #887dff);
+    color: white;
     font-weight: 700;
-    font-size: 11px;
+    font-size: 14px;
     cursor: pointer;
-    transition: .25s;
+    transition: 0.3s;
 }
 
-.save-notes-btn:hover {
+.save-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 7px 18px rgba(139,92,246,.22);
+    box-shadow: 0 7px 18px rgba(99,91,255,0.25);
 }
 
-/* SCROLLBAR */
+/* PASSWORD */
 
-::-webkit-scrollbar {
-    width: 7px;
+.password-card {
+    margin-top: 0;
 }
 
-::-webkit-scrollbar-track {
-    background: #080D20;
+.password-btn {
+    background: #252545;
+    color: white;
 }
 
-::-webkit-scrollbar-thumb {
-    background: #59419A;
-    border-radius: 10px;
+.password-btn:hover {
+    background: #3c3970;
 }
 
 /* RESPONSIVE */
 
-@media(max-width:1000px) {
-    .content-grid {
+@media(max-width: 800px) {
+    .container {
         grid-template-columns: 1fr;
     }
 
-    .insights {
-        grid-template-columns: repeat(2,1fr);
+    .profile-sidebar {
+        max-width: 100%;
     }
 }
 
-@media(max-width:650px) {
+@media(max-width: 500px) {
     .navbar {
-        height: auto;
-        min-height: 70px;
-        padding: 14px 4%;
-        flex-wrap: wrap;
-        gap: 13px;
+        padding: 15px 5%;
     }
 
-    .logo {
-        font-size: 22px;
+    .page-header {
+        padding: 35px 5%;
     }
 
-    .nav-links {
-        order: 3;
-        width: 100%;
-        justify-content: space-between;
-        gap: 7px;
-        overflow-x: auto;
-    }
-
-    .nav-links a {
-        font-size: 10px;
-        white-space: nowrap;
-    }
-
-    .nav-links a.active::after {
-        bottom: -7px;
-    }
-
-    .container {
-        width: 92%;
-        margin-top: 22px;
-    }
-
-    .hero {
-        padding: 29px 22px;
-        border-radius: 20px;
-    }
-
-    .hero h1 {
-        font-size: 28px;
-    }
-
-    .hero p {
-        font-size: 11px;
-    }
-
-    .insights {
-        gap: 11px;
-    }
-
-    .insight-card {
-        padding: 15px;
-    }
-
-    .insight-card h2 {
+    .page-header h1 {
         font-size: 24px;
     }
 
-    .insight-card p {
-        font-size: 10px;
+    .card {
+        padding: 20px;
     }
 
-    .connection-list {
-        grid-template-columns: 1fr;
+    .avatar-grid {
+        grid-template-columns: repeat(4, 1fr);
     }
-
-    .connections-panel,
-    .side-panel {
-        padding: 16px;
-    }
-
-    .card-actions button {
-        font-size: 9px;
-    }
-}
-/* CURSOR GLOW EFFECT */
-.connection-card {
-    position: relative;
-    overflow: hidden;
-    transform-style: preserve-3d;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.connection-card::before {
-    content: "";
-    position: absolute;
-    width: 220px;
-    height: 220px;
-    border-radius: 50%;
-    background: radial-gradient(
-        circle,
-        rgba(99, 91, 255, 0.20),
-        transparent 70%
-    );
-    left: var(--mouse-x, 50%);
-    top: var(--mouse-y, 50%);
-    transform: translate(-50%, -50%);
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-}
-
-.connection-card:hover::before {
-    opacity: 1;
-}
-
-.connection-card:hover {
-    box-shadow: 0 15px 35px rgba(99, 91, 255, 0.16);
-}
-
-/* BUTTON HOVER */
-.card-actions button {
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.card-actions button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 7px 16px rgba(99, 91, 255, 0.18);
-}
-
-@media (hover: none) {
-    .connection-card {
-        transform: none !important;
-    }
-}
-.connection-card {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-}
-
-.connection-card::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0;
-    background: radial-gradient(
-        250px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        rgba(139, 92, 246, 0.28),
-        transparent 70%
-    );
-    transition: opacity 0.2s ease;
-    z-index: 0;
-}
-
-.connection-card:hover::after {
-    opacity: 1;
-}
-
-.connection-card > * {
-    position: relative;
-    z-index: 1;
 }
 </style>
 </head>
 
 <body>
 
+<!-- NAVBAR -->
+
 <nav class="navbar">
     <div class="logo">Skill<span>Swap.</span></div>
 
     <div class="nav-links">
-        <a href="dashboard.html">Dashboard</a>
-        <a href="explore.html">Explore</a>
-        <a href="matches.html">Matches</a>
-        <a href="requests.html">Requests</a>
-        <a href="connections.html" class="active">Connections</a>
+        <a href="dashboard.html">
+            <i data-lucide="layout-dashboard"></i>
+            Dashboard
+        </a>
     </div>
-
-    <div class="nav-profile" id="navProfile">S</div>
 </nav>
 
-<main class="container">
+<!-- HEADER -->
 
-<section class="hero">
-    <div class="hero-label">✦ YOUR LEARNING NETWORK ✦</div>
-    <h1>My Connections</h1>
-    <p>Connect with inspiring learners, exchange valuable skills<br>
-    and achieve more together.</p>
+<section class="page-header">
+    <h1>My Profile</h1>
+    <p>Manage your personal information and customize your profile.</p>
 </section>
 
-<section class="insights">
+<!-- MAIN CONTAINER -->
 
-    <div class="insight-card">
-        <div class="insight-icon icon-purple">
-            <i data-lucide="users-round"></i>
+<div class="container">
+
+    <!-- PROFILE SIDEBAR -->
+
+    <aside class="profile-sidebar">
+
+        <div class="profile-image-wrapper">
+            <img
+                src="https://placehold.co/150x150/eeeaff/635bff?text=User"
+                id="sidebarPhoto"
+                class="profile-image"
+                alt="Profile Photo"
+            >
         </div>
-        <h2 id="totalConnections">0</h2>
-        <p>Total Connections</p>
-    </div>
 
-    <div class="insight-card">
-        <div class="insight-icon icon-green">
-            <i data-lucide="wifi"></i>
-        </div>
-        <h2 id="onlineConnections">0</h2>
-        <p>Members Online</p>
-    </div>
+        <h2 id="sidebarName">Your Name</h2>
 
-    <div class="insight-card">
-        <div class="insight-icon icon-orange">
-            <i data-lucide="star"></i>
-        </div>
-        <h2 id="favoriteCount">0</h2>
-        <p>Favorite Members</p>
-    </div>
+        <p id="sidebarLevel">SkillSwap Member</p>
 
-    <div class="insight-card">
-        <div class="insight-icon icon-blue">
-            <i data-lucide="graduation-cap"></i>
-        </div>
-        <h2 id="skillsExchanged">0</h2>
-        <p>Skills Exchanged</p>
-    </div>
+        <span class="profile-tag">SkillSwap Member</span>
 
-</section>
+    </aside>
 
-<section class="content-grid">
+    <!-- PROFILE CONTENT -->
 
-<div class="connections-panel">
+    <main class="profile-content">
 
-    <div class="section-heading">
-        <h2>Your Learning Partners</h2>
-        <span id="connectionCountLabel">0 members</span>
-    </div>
+        <!-- PERSONAL INFORMATION -->
 
-    <div class="search-box">
-        <i data-lucide="search"></i>
-        <input type="text" id="searchInput"
-        placeholder="Search by name or skill...">
-    </div>
+        <section class="card">
 
-    <div class="filters">
+            <div class="card-header">
+                <h2>Personal Information</h2>
+                <p>Update your profile details and choose an avatar.</p>
+            </div>
 
-        <button class="filter-btn active"
-        onclick="filterConnections('all', this)">
-            <i data-lucide="users"></i> All
-        </button>
+            <form id="profileForm">
 
-        <button class="filter-btn"
-        onclick="filterConnections('online', this)">
-            <i data-lucide="wifi"></i> Online
-        </button>
+                <!-- PHOTO UPLOAD -->
 
-        <button class="filter-btn"
-        onclick="filterConnections('offline', this)">
-            <i data-lucide="wifi-off"></i> Offline
-        </button>
+                <div class="photo-section">
 
-        <button class="filter-btn"
-        onclick="filterConnections('favorites', this)">
-            <i data-lucide="star"></i> Favorites
-        </button>
+                    <img
+                        src="https://placehold.co/150x150/eeeaff/635bff?text=User"
+                        id="photoPreview"
+                        class="photo-preview"
+                        alt="Photo Preview"
+                    >
 
-    </div>
+                    <div class="photo-actions">
 
-    <div class="connection-list" id="connectionList">
-        <div class="empty-state">
-            <i data-lucide="loader-circle"></i>
-            <h3>Loading connections...</h3>
-            <p>Your learning partners will appear here.</p>
-        </div>
-    </div>
+                        <label for="photoInput" class="upload-btn">
+                            <i data-lucide="upload"></i>
+                            Upload Photo
+                        </label>
+
+                        <input
+                            type="file"
+                            id="photoInput"
+                            accept="image/*"
+                            hidden
+                        >
+
+                        <button
+                            type="button"
+                            class="remove-btn"
+                            id="removePhoto"
+                        >
+                            Remove Photo
+                        </button>
+
+                        <span class="photo-note">
+                            Maximum image size: 1 MB
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <!-- AVATAR SELECTION -->
+
+                <h3 class="avatar-heading">Choose Your Avatar</h3>
+
+                <div class="avatar-grid" id="avatarGrid">
+
+                    <button type="button" class="avatar-option" data-avatar="🦊">🦊</button>
+                    <button type="button" class="avatar-option" data-avatar="🐼">🐼</button>
+                    <button type="button" class="avatar-option" data-avatar="🐱">🐱</button>
+                    <button type="button" class="avatar-option" data-avatar="🦁">🦁</button>
+                    <button type="button" class="avatar-option" data-avatar="🐸">🐸</button>
+                    <button type="button" class="avatar-option" data-avatar="🐧">🐧</button>
+                    <button type="button" class="avatar-option" data-avatar="🦄">🦄</button>
+                    <button type="button" class="avatar-option" data-avatar="🐻">🐻</button>
+                    <button type="button" class="avatar-option" data-avatar="🐯">🐯</button>
+                    <button type="button" class="avatar-option" data-avatar="🐰">🐰</button>
+                    <button type="button" class="avatar-option" data-avatar="🐨">🐨</button>
+                    <button type="button" class="avatar-option" data-avatar="🐙">🐙</button>
+
+                </div>
+
+                <!-- NAME -->
+
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input
+                        type="text"
+                        id="fullName"
+                        placeholder="Enter your full name"
+                        required
+                    >
+                </div>
+
+                <!-- ABOUT -->
+
+                <div class="form-group">
+                    <label for="aboutMe">About Me</label>
+                    <textarea
+                        id="aboutMe"
+                        placeholder="Tell others about yourself..."
+                    ></textarea>
+                </div>
+
+                <!-- TEACH SKILLS -->
+
+                <div class="form-group">
+                    <label for="teachSkills">Skills I Can Teach</label>
+                    <input
+                        type="text"
+                        id="teachSkills"
+                        placeholder="Example: Java, HTML, Python"
+                    >
+                </div>
+
+                <!-- LEARN SKILLS -->
+
+                <div class="form-group">
+                    <label for="learnSkills">Skills I Want to Learn</label>
+                    <input
+                        type="text"
+                        id="learnSkills"
+                        placeholder="Example: React, AI, JavaScript"
+                    >
+                </div>
+
+                <!-- EXPERIENCE -->
+
+                <div class="form-group">
+                    <label for="experienceLevel">Experience Level</label>
+
+                    <select id="experienceLevel">
+                        <option value="Beginner">Beginner</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="Advanced">Advanced</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="save-btn">
+                    <i data-lucide="save"></i>
+                    Save Profile
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- PASSWORD SECTION -->
+
+        <section class="card password-card">
+
+            <div class="card-header">
+                <h2>Security Settings</h2>
+                <p>Change your account password securely.</p>
+            </div>
+
+            <form id="passwordForm">
+
+                <div class="form-group">
+                    <label for="currentPassword">Current Password</label>
+                    <input
+                        type="password"
+                        id="currentPassword"
+                        placeholder="Enter current password"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="newPassword">New Password</label>
+                    <input
+                        type="password"
+                        id="newPassword"
+                        placeholder="Enter new password"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm New Password</label>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Confirm new password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="save-btn password-btn">
+                    <i data-lucide="lock"></i>
+                    Change Password
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
 
 </div>
+<script>
 
-<aside>
+// API CONFIGURATION
+const API_BASE_URL = "http://localhost:8080";
 
-    <section class="side-panel">
-        <h2><i data-lucide="star"></i> Favorite Connections</h2>
-        <div class="favorite-list" id="favoriteList">
-            <p style="font-size:11px;color:#A3AEC5;">
-                Your favorite members will appear here.
-            </p>
-        </div>
-    </section>
+// USER DATA
+let registeredUser = JSON.parse(
+    localStorage.getItem("skillSwapUser")
+);
 
-    <section class="side-panel">
-        <h2><i data-lucide="activity"></i> Recent Activity</h2>
-        <div class="activity-list" id="activityList">
-            <div class="activity-item">
-                <div class="activity-icon">
-                    <i data-lucide="users"></i>
-                </div>
-                <p>Your recent activity will appear here.</p>
-            </div>
-        </div>
-    </section>
+let selectedPhoto = "";
+let selectedAvatar = "";
 
-    <section class="side-panel">
-        <h2><i data-lucide="notebook-pen"></i> Quick Learning Notes</h2>
+// CREATE AVATAR IMAGE
+function createAvatarImage(emoji) {
 
-        <p style="font-size:10px;color:#A3AEC5;margin-bottom:12px;">
-            Keep track of your learning journey.
-        </p>
+    const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200">
+            <defs>
+                <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#635bff"/>
+                    <stop offset="100%" stop-color="#b7aaff"/>
+                </linearGradient>
+            </defs>
+            <circle cx="100" cy="100" r="100" fill="url(#bg)"/>
+            <text x="100" y="125"
+                font-size="105"
+                text-anchor="middle">${emoji}</text>
+        </svg>
+    `;
 
-        <textarea
-            class="notes-area"
-            id="quickNotes"
-            placeholder="Write your learning notes here..."
-        ></textarea>
+    return "data:image/svg+xml;charset=UTF-8," +
+        encodeURIComponent(svg);
+}
 
-        <button class="save-notes-btn" onclick="saveQuickNotes()">
-            <i data-lucide="save" style="width:14px;vertical-align:middle;"></i>
-            Save Notes
-        </button>
-        <script>
-const API_BASE_URL = "https://skillswap-backend-app.onrender.com";
 
-let connections = [];
-let currentFilter = "all";
-let loggedInUser = null;
+// SHOW PROFILE PHOTO
+function showPhoto(photo) {
 
-const FAVORITES_KEY = "skillSwapFavorites";
-const NOTES_KEY = "skillSwapConnectionNotes";
-const ACTIVITY_KEY = "skillSwapConnectionActivity";
-const PROGRESS_KEY = "skillSwapConnectionProgress";
+    const defaultPhoto =
+        "https://placehold.co/150x150/eeeaff/635bff?text=User";
 
-function getLoggedInUser() {
-    try {
-        const user = JSON.parse(
-            localStorage.getItem("skillSwapUser")
-        );
+    const image = photo || defaultPhoto;
 
-        if (!user || !user.id) {
-            alert("Please login first.");
-            window.location.href = "login.html";
-            return null;
-        }
+    document.getElementById("photoPreview").src = image;
+    document.getElementById("sidebarPhoto").src = image;
+}
 
-        return user;
-    } catch (error) {
+
+// UPDATE SIDEBAR NAME
+function updateSidebar() {
+
+    const name =
+        document.getElementById("fullName").value.trim();
+
+    const level =
+        document.getElementById("experienceLevel").value;
+
+    document.getElementById("sidebarName").textContent =
+        name || "Your Name";
+
+    document.getElementById("sidebarLevel").textContent =
+        level;
+}
+
+
+// SELECT AVATAR
+document.querySelectorAll(".avatar-option").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        selectedAvatar = this.dataset.avatar;
+
+        selectedPhoto = createAvatarImage(selectedAvatar);
+
+        document.getElementById("photoInput").value = "";
+
+        document.querySelectorAll(".avatar-option").forEach(option => {
+            option.classList.remove("active");
+        });
+
+        this.classList.add("active");
+
+        showPhoto(selectedPhoto);
+
+    });
+
+});
+
+
+// UPLOAD PHOTO
+document.getElementById("photoInput").addEventListener("change", function(event) {
+
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please select a valid image.");
+        this.value = "";
+        return;
+    }
+
+    if (file.size > 1024 * 1024) {
+        alert("Image size must be less than 1 MB.");
+        this.value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+
+        selectedPhoto = e.target.result;
+        selectedAvatar = "";
+
+        document.querySelectorAll(".avatar-option").forEach(option => {
+            option.classList.remove("active");
+        });
+
+        showPhoto(selectedPhoto);
+
+    };
+
+    reader.readAsDataURL(file);
+
+});
+
+
+// REMOVE PHOTO
+document.getElementById("removePhoto").addEventListener("click", function() {
+
+    selectedPhoto = "";
+    selectedAvatar = "";
+
+    document.getElementById("photoInput").value = "";
+
+    document.querySelectorAll(".avatar-option").forEach(option => {
+        option.classList.remove("active");
+    });
+
+    showPhoto("");
+
+});
+
+
+// LOAD PROFILE DATA
+async function loadProfile() {
+
+    if (!registeredUser || !registeredUser.id) {
+
+        alert("Please login first.");
+
         window.location.href = "login.html";
-        return null;
-    }
-}
 
-function getStoredData(key, fallback = {}) {
-    try {
-        return JSON.parse(localStorage.getItem(key)) || fallback;
-    } catch (error) {
-        return fallback;
-    }
-}
-
-function saveStoredData(key, data) {
-    localStorage.setItem(key, JSON.stringify(data));
-}
-
-function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[char]);
-}
-
-function getInitial(name) {
-    return String(name || "M").charAt(0).toUpperCase();
-}
-
-function refreshIcons() {
-    if (window.lucide) {
-        lucide.createIcons();
-    }
-}
-/* LOAD CONNECTIONS */
-
-async function loadConnections() {
-    try {
-        const [requestResponse, userResponse] = await Promise.all([
-            fetch(`${API_BASE_URL}/api/requests`),
-            fetch(`${API_BASE_URL}/api/users`)
-        ]);
-
-        if (!requestResponse.ok || !userResponse.ok) {
-            throw new Error("Unable to load connection data.");
-        }
-
-        const requests = await requestResponse.json();
-        const users = await userResponse.json();
-
-        const seen = new Set();
-
-        connections = requests
-            .filter(request =>
-                String(request.status).toUpperCase() === "ACCEPTED" &&
-                (
-                    String(request.senderId) === String(loggedInUser.id) ||
-                    String(request.receiverId) === String(loggedInUser.id)
-                )
-            )
-            .map(request => {
-
-                const isSender =
-                    String(request.senderId) === String(loggedInUser.id);
-
-                const partnerId = isSender
-                    ? request.receiverId
-                    : request.senderId;
-
-                const partner = users.find(user =>
-                    String(user.id) === String(partnerId)
-                );
-
-                if (!partner) return null;
-
-                const skillName = request.skillName || "Skill Exchange";
-
-                const uniqueKey = String(partner.id);
-
-                if (seen.has(uniqueKey)) return null;
-
-                seen.add(uniqueKey);
-
-                return {
-                    id: request.id,
-                    userId: partner.id,
-                    name: partner.name || partner.username || "Member",
-                    photo: partner.photo || "",
-                    skill: skillName,
-                    online: partner.online === true
-                };
-            })
-            .filter(Boolean);
-
-        console.log("Accepted requests:", requests);
-        console.log("Loaded connections:", connections);
-
-        updateStatistics();
-        renderConnections();
-        renderFavorites();
-        renderActivity();
-
-    } catch (error) {
-        console.error("Connections loading error:", error);
-
-        document.getElementById("connectionList").innerHTML = `
-            <div class="empty-state">
-                <h3>Unable to load connections</h3>
-                <p>Please try again later.</p>
-            </div>
-        `;
-
-        refreshIcons();
-    }
-}
-
-/* STATISTICS */
-
-function updateStatistics() {
-    const favorites = getStoredData(FAVORITES_KEY, []);
-
-    document.getElementById("totalConnections").textContent =
-        connections.length;
-
-    document.getElementById("onlineConnections").textContent =
-        connections.filter(item => item.online).length;
-
-    document.getElementById("favoriteCount").textContent =
-        favorites.length;
-
-    const uniqueSkills = new Set(
-        connections.map(item => item.skill.toLowerCase().trim())
-    );
-
-    document.getElementById("skillsExchanged").textContent =
-        uniqueSkills.size;
-
-    document.getElementById("connectionCountLabel").textContent =
-        `${connections.length} members`;
-}
-
-/* RENDER CONNECTIONS */
-
-function renderConnections() {
-
-    const searchValue = String(
-        document.getElementById("searchInput").value || ""
-    ).toLowerCase().trim();
-
-    const favorites = getStoredData(FAVORITES_KEY, []);
-    const progress = getStoredData(PROGRESS_KEY, {});
-
-    const filtered = connections.filter(connection => {
-
-        const name = String(connection.name || "").toLowerCase();
-        const skill = String(connection.skill || "").toLowerCase();
-
-        const matchesSearch =
-            name.includes(searchValue) ||
-            skill.includes(searchValue);
-
-        let matchesFilter = true;
-
-        if (currentFilter === "online") {
-            matchesFilter = connection.online === true;
-        }
-
-        if (currentFilter === "offline") {
-            matchesFilter = connection.online !== true;
-        }
-
-        if (currentFilter === "favorites") {
-            matchesFilter = favorites.includes(
-                String(connection.userId)
-            );
-        }
-
-        return matchesSearch && matchesFilter;
-    });
-
-    const container = document.getElementById("connectionList");
-
-    if (filtered.length === 0) {
-        container.innerHTML = `
-            <div class="empty-state">
-                <i data-lucide="users-round"></i>
-                <h3>No connections found</h3>
-                <p>Try another name or skill.</p>
-            </div>
-        `;
-
-        refreshIcons();
         return;
     }
 
-    container.innerHTML = filtered.map(connection => {
-
-        const userId = String(connection.userId);
-        const isFavorite = favorites.includes(userId);
-        const percentage = Math.max(0, Math.min(
-            100,
-            Number(progress[userId] || 0)
-        ));
-
-        const avatar = connection.photo
-            ? `<img class="person-avatar"
-                    src="${escapeHTML(connection.photo)}"
-                    alt="${escapeHTML(connection.name || "User")}">`
-            : `<div class="person-avatar">
-                    ${escapeHTML(getInitial(connection.name || "User"))}
-               </div>`;
-
-        return `
-            <article class="connection-card">
-
-                <div class="card-top">
-                    <div class="person-info">
-                        ${avatar}
-
-                        <div class="person-details">
-                            <h3>${escapeHTML(connection.name || "Unknown User")}</h3>
-                            <p>Connection ID: ${escapeHTML(userId)}</p>
-                        </div>
-                    </div>
-
-                    <button class="favorite-btn ${isFavorite ? "active" : ""}"
-                        onclick="toggleFavorite('${escapeHTML(userId)}')">
-                        <i data-lucide="star"
-                           style="${isFavorite ? "fill:currentColor" : ""}">
-                        </i>
-                    </button>
-                </div>
-
-                <div class="online-status ${connection.online ? "" : "offline-status"}">
-                    <span class="status-dot"></span>
-                    ${connection.online ? "Online" : "Offline"}
-                </div>
-
-                <div>
-                    <span class="skill-tag">
-                        <i data-lucide="book-open"></i>
-                        ${escapeHTML(connection.skill || "Not specified")}
-                    </span>
-                </div>
-
-                <div class="exchange-progress">
-                    <div class="progress-heading">
-                        <span>Learning Progress</span>
-                        <span>${percentage}%</span>
-                    </div>
-
-                    <div class="progress-track">
-                        <div class="progress-fill" style="width:${percentage}%"></div>
-                    </div>
-                </div>
-
-                <div style="margin-top:12px;">
-                    <label>Update learning progress</label>
-                    <input type="range" min="0" max="100"
-                        value="${percentage}"
-                        onchange="updateProgress('${escapeHTML(userId)}', this.value)">
-                </div>
-
-                <div class="card-actions">
-
-                    <button class="chat-btn"
-                        onclick="openChat('${escapeHTML(userId)}')">
-                        <i data-lucide="message-circle"></i>
-                        Chat
-                    </button>
-
-                    <button class="profile-btn"
-                        onclick="viewSenderProfile('${escapeHTML(userId)}')">
-                        <i data-lucide="user-round"></i>
-                        Profile
-                    </button>
-
-                    <button class="remove-btn"
-                        onclick="removeConnection('${escapeHTML(connection.id)}')">
-                        <i data-lucide="trash-2"></i>
-                        Remove
-                    </button>
-
-                </div>
-
-            </article>
-        `;
-
-    }).join("");
-
-    refreshIcons();
-}
-
-/* FAVORITES */
-
-function toggleFavorite(userId) {
-    let favorites = getStoredData(FAVORITES_KEY, []);
-    userId = String(userId);
-
-    if (favorites.includes(userId)) {
-        favorites = favorites.filter(id => id !== userId);
-    } else {
-        favorites.push(userId);
-        addActivity("star", "Added a member to favorites.");
-    }
-
-    saveStoredData(FAVORITES_KEY, favorites);
-
-    updateStatistics();
-    renderConnections();
-    renderFavorites();
-    renderActivity();
-}
-
-function renderFavorites() {
-    const favorites = getStoredData(FAVORITES_KEY, []);
-
-    const favoriteConnections = connections.filter(connection =>
-        favorites.includes(String(connection.userId))
-    );
-
-    const container = document.getElementById("favoriteList");
-
-    if (favoriteConnections.length === 0) {
-        container.innerHTML = `
-            <p style="font-size:11px;color:#A3AEC5;">
-                Add members using the star button.
-            </p>
-        `;
-        return;
-    }
-
-    container.innerHTML = favoriteConnections.map(connection => {
-        const avatar = connection.photo
-            ? `<img src="${escapeHTML(connection.photo)}"
-                    alt="${escapeHTML(connection.name)}">`
-            : `<div class="favorite-avatar">
-                    ${escapeHTML(getInitial(connection.name))}
-               </div>`;
-
-        return `
-            <div class="favorite-item">
-                ${avatar}
-                <div>
-                    <strong>${escapeHTML(connection.name)}</strong>
-                    <p>${escapeHTML(connection.skill)}</p>
-                </div>
-            </div>
-        `;
-    }).join("");
-
-    refreshIcons();
-}
-
-/* LEARNING PROGRESS */
-
-function updateProgress(userId, value) {
-    const progress = getStoredData(PROGRESS_KEY, {});
-
-    progress[String(userId)] = Number(value);
-
-    saveStoredData(PROGRESS_KEY, progress);
-
-    addActivity("chart-no-axes-combined", "Updated learning progress.");
-
-    renderConnections();
-    renderActivity();
-}
-
-/* QUICK NOTES */
-
-function loadQuickNotes() {
-    const notes = getStoredData(NOTES_KEY, {});
-
-    document.getElementById("quickNotes").value =
-        notes[String(loggedInUser.id)] || "";
-}
-
-function saveQuickNotes() {
-    const notes = getStoredData(NOTES_KEY, {});
-
-    notes[String(loggedInUser.id)] =
-        document.getElementById("quickNotes").value;
-
-    saveStoredData(NOTES_KEY, notes);
-
-    document.getElementById("notesMessage").textContent =
-        "Notes saved successfully!";
-}
-
-/* ACTIVITY */
-
-function addActivity(icon, message) {
-    const activities = getStoredData(ACTIVITY_KEY, []);
-
-    activities.unshift({
-        icon,
-        message,
-        date: new Date().toLocaleString()
-    });
-
-    saveStoredData(ACTIVITY_KEY, activities.slice(0, 8));
-}
-
-function renderActivity() {
-    const activities = getStoredData(ACTIVITY_KEY, []);
-    const container = document.getElementById("activityList");
-
-    if (activities.length === 0) {
-        container.innerHTML = `
-            <div class="activity-item">
-                <div class="activity-icon">
-                    <i data-lucide="activity"></i>
-                </div>
-                <p>Your recent activity will appear here.</p>
-            </div>
-        `;
-
-        refreshIcons();
-        return;
-    }
-
-    container.innerHTML = activities.slice(0, 5).map(activity => `
-        <div class="activity-item">
-            <div class="activity-icon">
-                <i data-lucide="${escapeHTML(activity.icon)}"></i>
-            </div>
-
-            <p>
-                <strong>${escapeHTML(activity.message)}</strong><br>
-                <span style="font-size:9px;color:#8490A7;">
-                    ${escapeHTML(activity.date)}
-                </span>
-            </p>
-        </div>
-    `).join("");
-
-    refreshIcons();
-}
-
-/* FILTERS */
-
-function filterConnections(filter, button) {
-    currentFilter = filter;
-
-    document.querySelectorAll(".filter-btn").forEach(btn => {
-        btn.classList.remove("active");
-    });
-
-    button.classList.add("active");
-
-    renderConnections();
-}
-
-document.getElementById("searchInput")
-    .addEventListener("input", renderConnections);
-
-/* CHAT */
-
-function openChat(userId) {
-    window.location.href =
-        `chat.html?receiverId=${encodeURIComponent(userId)}`;
-}
-
-/* PROFILE */
-
-function viewSenderProfile(userId) {
-    window.location.href =
-        `view-profile.html?id=${encodeURIComponent(userId)}`;
-}
-
-/* REMOVE CONNECTION */
-
-async function removeConnection(requestId) {
-    const confirmed = confirm(
-        "Are you sure you want to remove this connection?"
-    );
-
-    if (!confirmed) return;
-
     try {
-        const response = await fetch(
-            `${API_BASE_URL}/api/requests/${encodeURIComponent(requestId)}`,
-            {
-                method: "DELETE"
-            }
-        );
+
+        const response = await fetch(`${API_BASE_URL}/api/users`);
 
         if (!response.ok) {
-            throw new Error("Unable to remove connection.");
+            throw new Error("Unable to load users");
         }
 
-        addActivity("user-minus", "Removed a connection.");
+        const users = await response.json();
 
-        await loadConnections();
-
-        alert("Connection removed successfully.");
-
-    } catch (error) {
-        console.error("Remove connection error:", error);
-        alert("Unable to remove connection. Please try again.");
-    }
-}
-
-/* UNREAD MESSAGE COUNT */
-
-async function loadUnreadCount() {
-    try {
-        const response = await fetch(
-            `${API_BASE_URL}/api/messages/unread-count?userId=${encodeURIComponent(loggedInUser.id)}`
+        const user = users.find(
+            item => String(item.id) === String(registeredUser.id)
         );
 
-        if (!response.ok) return;
+        if (!user) {
+            alert("User not found.");
+            return;
+        }
 
-        const count = await response.json();
+        document.getElementById("fullName").value =
+            user.name || "";
 
-        console.log("Unread messages:", count);
+        document.getElementById("aboutMe").value =
+            user.aboutMe || "";
+
+        document.getElementById("teachSkills").value =
+            user.teachSkills || "";
+
+        document.getElementById("learnSkills").value =
+            user.learnSkills || "";
+
+        document.getElementById("experienceLevel").value =
+            user.experienceLevel || "Beginner";
+
+        const savedProfile = JSON.parse(
+            localStorage.getItem(`skillSwapProfile_${registeredUser.id}`) || "{}"
+        );
+
+        selectedAvatar = savedProfile.avatar || "";
+
+        if (selectedAvatar) {
+
+            selectedPhoto = createAvatarImage(selectedAvatar);
+
+            document.querySelectorAll(".avatar-option").forEach(option => {
+
+                if (option.dataset.avatar === selectedAvatar) {
+                    option.classList.add("active");
+                }
+
+            });
+
+        } else {
+
+            selectedPhoto = user.photo || "";
+
+        }
+
+        showPhoto(selectedPhoto);
+
+        updateSidebar();
 
     } catch (error) {
-        console.error("Unread count error:", error);
+
+        console.error("Profile loading error:", error);
+
+        alert("Unable to load profile. Check whether your backend is running.");
+
     }
+
 }
 
-/* NAVBAR PROFILE */
 
-function loadNavigationProfile() {
-    document.getElementById("navProfile").textContent =
-        getInitial(loggedInUser.name || loggedInUser.username);
-}
+// UPDATE SIDEBAR WHEN NAME OR LEVEL CHANGES
+document.getElementById("fullName").addEventListener(
+    "input",
+    updateSidebar
+);
 
-/* INITIALIZE */
+document.getElementById("experienceLevel").addEventListener(
+    "change",
+    updateSidebar
+);
 
-loggedInUser = getLoggedInUser();
 
-if (loggedInUser) {
-    loadNavigationProfile();
-    loadQuickNotes();
-    loadConnections();
-    loadUnreadCount();
+// SAVE PROFILE
+document.getElementById("profileForm").addEventListener(
+    "submit",
+    async function(event) {
 
-    setInterval(() => {
-        loadConnections();
-        loadUnreadCount();
-    }, 15000);
-}
-/* DYNAMIC CURSOR FOLLOW + 3D TILT */
+        event.preventDefault();
 
-document.getElementById("connectionList")
-.addEventListener("mousemove", function(e) {
+        const name =
+            document.getElementById("fullName").value.trim();
 
-    const card = e.target.closest(".connection-card");
+        const aboutMe =
+            document.getElementById("aboutMe").value.trim();
 
-    if (!card) return;
+        const teachSkills =
+            document.getElementById("teachSkills").value.trim();
 
-    const rect = card.getBoundingClientRect();
+        const learnSkills =
+            document.getElementById("learnSkills").value.trim();
 
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+        const level =
+            document.getElementById("experienceLevel").value;
 
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
+        if (!name) {
+            alert("Please enter your name.");
+            return;
+        }
 
-    const rotateX = (centerY - y) / 35;
-    const rotateY = (x - centerX) / 35;
+        try {
 
-    card.style.setProperty("--mouse-x", x + "px");
-    card.style.setProperty("--mouse-y", y + "px");
+            const response = await fetch(
+                `${API_BASE_URL}/api/users/${registeredUser.id}`,
+                {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        name: name,
+                        aboutMe: aboutMe,
+                        teachSkills: teachSkills,
+                        learnSkills: learnSkills,
+                        experienceLevel: level,
+                        photo: selectedPhoto
+                    })
+                }
+            );
 
-    card.style.transform =
-        `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
+            if (!response.ok) {
+                throw new Error("Failed to update profile");
+            }
+
+            const updatedUser = await response.json();
+
+            registeredUser.name = updatedUser.name;
+            registeredUser.photo = updatedUser.photo;
+
+            localStorage.setItem(
+                "skillSwapUser",
+                JSON.stringify(registeredUser)
+            );
+
+            localStorage.setItem(
+                `skillSwapProfile_${registeredUser.id}`,
+                JSON.stringify({
+                    name: updatedUser.name,
+                    aboutMe: updatedUser.aboutMe,
+                    teachSkills: updatedUser.teachSkills,
+                    learnSkills: updatedUser.learnSkills,
+                    experienceLevel: updatedUser.experienceLevel,
+                    photo: updatedUser.photo,
+                    avatar: selectedAvatar
+                })
+            );
+
+            showPhoto(updatedUser.photo);
+
+            updateSidebar();
+
+            alert("Profile updated successfully!");
+
+        } catch (error) {
+
+            console.error("Profile update error:", error);
+
+            alert("Unable to update profile. Check your backend connection.");
+
+        }
+
+    }
+);
+
+
+// CHANGE PASSWORD
+document.getElementById("passwordForm").addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+        const currentPassword =
+            document.getElementById("currentPassword").value;
+
+        const newPassword =
+            document.getElementById("newPassword").value;
+
+        const confirmPassword =
+            document.getElementById("confirmPassword").value;
+
+        if (newPassword !== confirmPassword) {
+
+            alert("New password and confirm password do not match.");
+
+            return;
+        }
+
+        if (newPassword.length < 6) {
+
+            alert("Password must contain at least 6 characters.");
+
+            return;
+        }
+
+        try {
+
+            const response = await fetch(
+                `${API_BASE_URL}/api/users/${registeredUser.id}/change-password`,
+                {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        currentPassword: currentPassword,
+                        newPassword: newPassword
+                    })
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Password change failed");
+            }
+
+            alert("Password changed successfully!");
+
+            document.getElementById("passwordForm").reset();
+
+        } catch (error) {
+
+            console.error("Password error:", error);
+
+            alert("Unable to change password. Check your current password.");
+
+        }
+
+    }
+);
+
+
+// INITIALIZE PAGE
+document.addEventListener("DOMContentLoaded", function() {
+
+    if (typeof lucide !== "undefined") {
+        lucide.createIcons();
+    }
+
+    loadProfile();
 
 });
-
-document.getElementById("connectionList")
-.addEventListener("mouseleave", function(e) {
-
-    const cards = document.querySelectorAll(".connection-card");
-
-    cards.forEach(card => {
-        card.style.transform = "";
-    });
-
-});
-const connectionList = document.getElementById("connectionList");
-
-connectionList.addEventListener("mousemove", function(e) {
-    const card = e.target.closest(".connection-card");
-
-    if (!card) return;
-
-    const rect = card.getBoundingClientRect();
-
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-
-    card.style.setProperty("--mouse-x", `${x}px`);
-    card.style.setProperty("--mouse-y", `${y}px`);
-});
-
-connectionList.addEventListener("mouseleave", function() {
-    document.querySelectorAll(".connection-card").forEach(card => {
-        card.style.removeProperty("--mouse-x");
-        card.style.removeProperty("--mouse-y");
-    });
-});
-</script>
-
-<script>
-lucide.createIcons();
 
 </script>
 

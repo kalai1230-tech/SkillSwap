@@ -7,11 +7,9 @@
 <title>SkillSwap | My Profile</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
 <script src="https://unpkg.com/lucide@latest"></script>
 
 <style>
-
 * {
     margin: 0;
     padding: 0;
@@ -30,7 +28,6 @@ body {
 }
 
 /* NAVBAR */
-
 .navbar {
     min-height: 72px;
     padding: 12px 4%;
@@ -38,7 +35,7 @@ body {
     justify-content: space-between;
     align-items: center;
     background: #0d112d;
-    border-bottom: 1px solid rgba(160,130,255,0.2);
+    border-bottom: 1px solid rgba(160,130,255,.2);
 }
 
 .logo {
@@ -71,7 +68,6 @@ body {
 }
 
 /* PAGE LAYOUT */
-
 .page-wrapper {
     max-width: 1500px;
     margin: auto;
@@ -85,7 +81,6 @@ body {
 }
 
 /* SIDEBAR */
-
 .sidebar {
     background: linear-gradient(160deg,#1b2050,#111632);
     border: 1px solid rgba(151,117,255,.25);
@@ -122,6 +117,7 @@ body {
 .profile-top h2 {
     font-size: 22px;
     margin-bottom: 10px;
+    overflow-wrap: anywhere;
 }
 
 .level-pill {
@@ -137,7 +133,6 @@ body {
 }
 
 /* PROFILE COMPLETION */
-
 .completion-card {
     background: rgba(255,255,255,.045);
     border: 1px solid rgba(255,255,255,.1);
@@ -170,7 +165,6 @@ body {
 }
 
 /* SIDEBAR MENU */
-
 .side-menu {
     display: flex;
     flex-direction: column;
@@ -216,7 +210,6 @@ body {
 }
 
 /* MAIN CONTENT */
-
 .main-content {
     min-width: 0;
 }
@@ -250,7 +243,6 @@ body {
 }
 
 /* CARDS */
-
 .card {
     background: linear-gradient(145deg,#171d43,#111630);
     border: 1px solid rgba(151,125,255,.22);
@@ -277,6 +269,7 @@ body {
     border-radius: 12px;
     background: rgba(157,91,255,.18);
     color: #c28aff;
+    flex-shrink: 0;
 }
 
 .card-heading h2 {
@@ -289,179 +282,7 @@ body {
     margin-top: 3px;
 }
 
-/* RESPONSIVE */
-
-@media(max-width:1050px) {
-    .layout {
-        grid-template-columns: 260px minmax(0,1fr);
-    }
-}
-
-@media(max-width:800px) {
-    .layout {
-        grid-template-columns: 1fr;
-    }
-
-    .sidebar {
-        min-height: auto;
-    }
-
-    .nav-links {
-        display: none;
-    }
-}
-
-@media(max-width:550px) {
-    .page-wrapper {
-        padding: 12px;
-    }
-
-    .hero {
-        padding: 22px;
-    }
-
-    .hero h1 {
-        font-size: 24px;
-    }
-
-    .hero-tagline {
-        display: none;
-    }
-
-    .card {
-        padding: 17px;
-    }
-}
-
-</style>
-</head>
-
-<body>
-
-<nav class="navbar">
-
-    <div class="logo">Skill<span>Swap.</span></div>
-
-    <div class="nav-links">
-        <a href="dashboard.html">
-            <i data-lucide="house"></i>
-            Dashboard
-        </a>
-
-        <a href="explore.html">
-            <i data-lucide="compass"></i>
-            Explore
-        </a>
-
-        <a href="connections.html">
-            <i data-lucide="users"></i>
-            Connections
-        </a>
-
-        <a href="requests.html">
-            <i data-lucide="mail"></i>
-            Requests
-        </a>
-    </div>
-
-</nav>
-
-<div class="page-wrapper">
-
-<div class="layout">
-
-<aside class="sidebar">
-
-    <div class="profile-top">
-
-        <div class="profile-pic-wrap">
-            <img
-                id="sidebarPhoto"
-                class="profile-pic"
-                src="https://i.pravatar.cc/300?img=47"
-                alt="Profile">
-        </div>
-
-        <h2 id="sidebarName">My Profile</h2>
-
-        <span class="level-pill">
-            <i data-lucide="graduation-cap"></i>
-            <span id="sidebarLevel">Beginner</span>
-        </span>
-
-    </div>
-
-    <div class="completion-card">
-
-        <div class="completion-info">
-            <span>Profile Completion</span>
-            <span id="completionPercent">0%</span>
-        </div>
-
-        <div class="progress-track">
-            <div class="progress-fill" id="completionBar"></div>
-        </div>
-
-    </div>
-
-    <div class="side-menu">
-
-        <a href="#personalInfo"
-           class="active"
-           data-target="personalInfo">
-
-            <i data-lucide="user-round"></i>
-            Edit Profile
-
-        </a>
-
-        <a href="#securitySettings"
-           data-target="securitySettings">
-
-            <i data-lucide="shield-check"></i>
-            Security Settings
-
-        </a>
-
-        <a href="connections.html">
-            <i data-lucide="users"></i>
-            My Connections
-        </a>
-
-        <a href="chat.html">
-            <i data-lucide="message-circle"></i>
-            Messages
-        </a>
-
-    </div>
-
-    <a href="dashboard.html" class="back-link">
-        <i data-lucide="arrow-left"></i>
-        Back to Dashboard
-    </a>
-
-</aside>
-
-<main class="main-content">
-
-    <section class="hero">
-
-        <div>
-            <h1>My Profile</h1>
-
-            <p>
-                Show your personality, share your skills
-                and grow together!
-            </p>
-        </div>
-
-        <div class="hero-tagline">
-            Learn · Share · Connect
-        </div>
-
-    </section>
-    /* AVATAR GALLERY AND PROFILE FORM */
-
+/* AVATAR GALLERY */
 .avatar-area {
     display: grid;
     grid-template-columns: 380px minmax(0,1fr);
@@ -590,6 +411,7 @@ body {
     display: grid;
 }
 
+/* FORM */
 .form-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -668,13 +490,68 @@ body {
     box-shadow: 0 8px 22px rgba(150,68,244,.3);
 }
 
+/* SECURITY */
+.security-note {
+    color: #aaa9ce;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 45px;
+}
+
+/* RESPONSIVE */
 @media(max-width:1050px) {
+    .layout {
+        grid-template-columns: 260px minmax(0,1fr);
+    }
+
     .avatar-area {
         grid-template-columns: 1fr;
     }
 }
 
+@media(max-width:800px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        min-height: auto;
+    }
+
+    .nav-links {
+        display: none;
+    }
+}
+
 @media(max-width:550px) {
+    .page-wrapper {
+        padding: 12px;
+    }
+
+    .hero {
+        padding: 22px;
+    }
+
+    .hero h1 {
+        font-size: 24px;
+    }
+
+    .hero-tagline {
+        display: none;
+    }
+
+    .card {
+        padding: 17px;
+    }
+
     .form-grid {
         grid-template-columns: 1fr;
     }
@@ -693,11 +570,385 @@ body {
         height: 115px;
     }
 }
-<script>
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">Skill<span>Swap.</span></div>
+
+    <div class="nav-links">
+        <a href="dashboard.html">
+            <i data-lucide="house"></i> Dashboard
+        </a>
+
+        <a href="explore.html">
+            <i data-lucide="compass"></i> Explore
+        </a>
+
+        <a href="connections.html">
+            <i data-lucide="users"></i> Connections
+        </a>
+
+        <a href="requests.html">
+            <i data-lucide="mail"></i> Requests
+        </a>
+    </div>
+</nav>
+
+<div class="page-wrapper">
+<div class="layout">
+
+<aside class="sidebar">
+
+    <div class="profile-top">
+        <div class="profile-pic-wrap">
+            <img
+                id="sidebarPhoto"
+                class="profile-pic"
+                src="https://i.pravatar.cc/300?img=47"
+                alt="Profile">
+        </div>
+
+        <h2 id="sidebarName">My Profile</h2>
+
+        <span class="level-pill">
+            <i data-lucide="graduation-cap"></i>
+            <span id="sidebarLevel">Beginner</span>
+        </span>
+    </div>
+
+    <div class="completion-card">
+        <div class="completion-info">
+            <span>Profile Completion</span>
+            <span id="completionPercent">0%</span>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="completionBar"></div>
+        </div>
+    </div>
+
+    <div class="side-menu">
+        <a href="#personalInfo" class="active" data-target="personalInfo">
+            <i data-lucide="user-round"></i>
+            Edit Profile
+        </a>
+
+        <a href="#securitySettings" data-target="securitySettings">
+            <i data-lucide="shield-check"></i>
+            Security Settings
+        </a>
+
+        <a href="connections.html">
+            <i data-lucide="users"></i>
+            My Connections
+        </a>
+
+        <a href="chat.html">
+            <i data-lucide="message-circle"></i>
+            Messages
+        </a>
+    </div>
+
+    <a href="dashboard.html" class="back-link">
+        <i data-lucide="arrow-left"></i>
+        Back to Dashboard
+    </a>
+
+</aside>
+
+<main class="main-content">
+
+    <section class="hero">
+        <div>
+            <h1>My Profile</h1>
+            <p>Show your personality, share your skills and grow together!</p>
+        </div>
+
+        <div class="hero-tagline">
+            Learn · Share · Connect
+        </div>
+    </section>
+    <!-- PERSONAL INFORMATION -->
+
+    <section class="card" id="personalInfo">
+
+        <div class="card-heading">
+            <div class="heading-icon">
+                <i data-lucide="user-round"></i>
+            </div>
+
+            <div>
+                <h2>Personal Information</h2>
+                <p>Manage your profile details and profile picture.</p>
+            </div>
+        </div>
+
+        <!-- PHOTO AND AVATAR GALLERY -->
+
+        <div class="avatar-area">
+
+            <div class="photo-tools">
+
+                <img
+                    id="largePreview"
+                    class="large-preview"
+                    src="https://i.pravatar.cc/300?img=47"
+                    alt="Profile Preview">
+
+                <div class="photo-buttons">
+
+                    <label for="photoUpload" class="upload-btn">
+                        <i data-lucide="upload"></i>
+                        Upload Photo
+                    </label>
+
+                    <input
+                        type="file"
+                        id="photoUpload"
+                        accept="image/*"
+                        hidden>
+
+                    <button
+                        type="button"
+                        class="remove-btn"
+                        id="removePhoto">
+                        <i data-lucide="trash-2"></i>
+                        Remove Photo
+                    </button>
+
+                    <p class="photo-note">
+                        JPG, PNG or WEBP. Maximum size 1 MB.
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="avatar-gallery">
+
+                <div class="gallery-title">
+                    <i data-lucide="users"></i>
+                    Choose Your Avatar
+                </div>
+
+                <div class="avatar-grid">
+
+                    <button type="button"
+                        class="avatar-option"
+                        data-avatar="girl1"
+                        data-src="https://i.pravatar.cc/300?img=47">
+                        <img src="https://i.pravatar.cc/300?img=47" alt="Avatar 1">
+                        <span class="avatar-check">
+                            <i data-lucide="check"></i>
+                        </span>
+                    </button>
+
+                    <button type="button"
+                        class="avatar-option"
+                        data-avatar="boy1"
+                        data-src="https://i.pravatar.cc/300?img=12">
+                        <img src="https://i.pravatar.cc/300?img=12" alt="Avatar 2">
+                        <span class="avatar-check">
+                            <i data-lucide="check"></i>
+                        </span>
+                    </button>
+
+                    <button type="button"
+                        class="avatar-option"
+                        data-avatar="girl2"
+                        data-src="https://i.pravatar.cc/300?img=44">
+                        <img src="https://i.pravatar.cc/300?img=44" alt="Avatar 3">
+                        <span class="avatar-check">
+                            <i data-lucide="check"></i>
+                        </span>
+                    </button>
+
+                    <button type="button"
+                        class="avatar-option"
+                        data-avatar="boy2"
+                        data-src="https://i.pravatar.cc/300?img=13">
+                        <img src="https://i.pravatar.cc/300?img=13" alt="Avatar 4">
+                        <span class="avatar-check">
+                            <i data-lucide="check"></i>
+                        </span>
+                    </button>
+
+                    <button type="button"
+                        class="avatar-option"
+                        data-avatar="girl3"
+                        data-src="https://i.pravatar.cc/300?img=49">
+                        <img src="https://i.pravatar.cc/300?img=49" alt="Avatar 5">
+                        <span class="avatar-check">
+                            <i data-lucide="check"></i>
+                        </span>
+                    </button>
+
+                    <button type="button"
+                        class="avatar-option"
+                        data-avatar="boy3"
+                        data-src="https://i.pravatar.cc/300?img=14">
+                        <img src="https://i.pravatar.cc/300?img=14" alt="Avatar 6">
+                        <span class="avatar-check">
+                            <i data-lucide="check"></i>
+                        </span>
+                    </button>
+
+                    <button type="button"
+                        class="avatar-option"
+                        data-avatar="girl4"
+                        data-src="https://i.pravatar.cc/300?img=45">
+                        <img src="https://i.pravatar.cc/300?img=45" alt="Avatar 7">
+                        <span class="avatar-check">
+                            <i data-lucide="check"></i>
+                        </span>
+                    </button>
+
+                    <button type="button"
+                        class="avatar-option"
+                        data-avatar="boy4"
+                        data-src="https://i.pravatar.cc/300?img=15">
+                        <img src="https://i.pravatar.cc/300?img=15" alt="Avatar 8">
+                        <span class="avatar-check">
+                            <i data-lucide="check"></i>
+                        </span>
+                    </button>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- PROFILE FORM -->
+
+        <form id="profileForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input
+                        type="text"
+                        id="fullName"
+                        placeholder="Enter your full name"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="experienceLevel">Experience Level</label>
+
+                    <select id="experienceLevel" required>
+                        <option value="Beginner">Beginner</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="Advanced">Advanced</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="aboutMe">About Me</label>
+                    <textarea
+                        id="aboutMe"
+                        placeholder="Tell others about yourself..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="teachSkills">Skills I Can Teach</label>
+                    <textarea
+                        id="teachSkills"
+                        placeholder="Example: Java, HTML, CSS"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="learnSkills">Skills I Want To Learn</label>
+                    <textarea
+                        id="learnSkills"
+                        placeholder="Example: Python, React, SQL"></textarea>
+                </div>
+
+            </div>
+
+            <button type="submit" class="save-btn">
+                <i data-lucide="save"></i>
+                Save Profile Changes
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- SECURITY SETTINGS -->
+
+    <section class="card" id="securitySettings">
+
+        <div class="card-heading">
+
+            <div class="heading-icon">
+                <i data-lucide="shield-check"></i>
+            </div>
+
+            <div>
+                <h2>Security Settings</h2>
+                <p>Keep your account safe by updating your password.</p>
+            </div>
+
+        </div>
+
+        <p class="security-note">
+            Choose a strong password with at least 6 characters.
+            Do not share your password with anyone.
+        </p>
+
+        <form id="passwordForm">
+
+            <div class="form-grid">
+
+                <div class="form-group full-width">
+                    <label for="currentPassword">Current Password</label>
+                    <input
+                        type="password"
+                        id="currentPassword"
+                        placeholder="Enter current password"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="newPassword">New Password</label>
+                    <input
+                        type="password"
+                        id="newPassword"
+                        placeholder="Enter new password"
+                        minlength="6"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm New Password</label>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Confirm new password"
+                        minlength="6"
+                        required>
+                </div>
+
+            </div>
+
+            <button type="submit" class="save-btn">
+                <i data-lucide="lock"></i>
+                Update Password
+            </button>
+
+        </form>
+
+    </section>
+    <script>
 const API_BASE_URL = "http://localhost:8080";
 
 let registeredUser = JSON.parse(
-    localStorage.getItem("skillSwapUser")
+    localStorage.getItem("skillSwapUser") || "null"
 );
 
 let selectedPhoto = "";
@@ -706,9 +957,10 @@ let selectedAvatar = "";
 const DEFAULT_PHOTO = "https://i.pravatar.cc/300?img=47";
 
 
-/* SHOW PROFILE PHOTO */
+/* SHOW PHOTO */
 
 function showPhoto(photo) {
+
     const preview = document.getElementById("largePreview");
     const sidebarPhoto = document.getElementById("sidebarPhoto");
 
@@ -725,54 +977,51 @@ function showPhoto(photo) {
 /* UPDATE SIDEBAR */
 
 function updateSidebar() {
+
     if (!registeredUser) return;
 
-    const name = document.getElementById("sidebarName");
-    const level = document.getElementById("sidebarLevel");
+    document.getElementById("sidebarName").textContent =
+        registeredUser.name || "Your Name";
 
-    if (name) {
-        name.textContent = registeredUser.name || "Your Name";
-    }
-
-    if (level) {
-        level.textContent = registeredUser.experienceLevel || "Beginner";
-    }
+    document.getElementById("sidebarLevel").textContent =
+        registeredUser.experienceLevel || "Beginner";
 }
 
 
 /* PROFILE COMPLETION */
 
 function updateCompletion() {
+
     const fields = [
-        document.getElementById("fullName")?.value.trim(),
-        document.getElementById("aboutMe")?.value.trim(),
-        document.getElementById("teachSkills")?.value.trim(),
-        document.getElementById("learnSkills")?.value.trim(),
-        document.getElementById("experienceLevel")?.value,
+        document.getElementById("fullName").value.trim(),
+        document.getElementById("aboutMe").value.trim(),
+        document.getElementById("teachSkills").value.trim(),
+        document.getElementById("learnSkills").value.trim(),
+        document.getElementById("experienceLevel").value,
         selectedPhoto
     ];
 
     const completed = fields.filter(Boolean).length;
-    const percentage = Math.round((completed / fields.length) * 100);
 
-    const progressText = document.getElementById("completionPercent");
-    const progressBar = document.getElementById("completionBar");
+    const percentage = Math.round(
+        (completed / fields.length) * 100
+    );
 
-    if (progressText) {
-        progressText.textContent = percentage + "%";
-    }
+    document.getElementById("completionPercent").textContent =
+        percentage + "%";
 
-    if (progressBar) {
-        progressBar.style.width = percentage + "%";
-    }
+    document.getElementById("completionBar").style.width =
+        percentage + "%";
 }
 
 
-/* EDIT PROFILE MENU */
+/* SIDEBAR MENU NAVIGATION */
 
 document.querySelectorAll(".side-menu a[data-target]")
 .forEach(link => {
+
     link.addEventListener("click", function(event) {
+
         event.preventDefault();
 
         document.querySelectorAll(".side-menu a")
@@ -791,7 +1040,11 @@ document.querySelectorAll(".side-menu a[data-target]")
             });
         }
 
-        history.replaceState(null, "", this.getAttribute("href"));
+        history.replaceState(
+            null,
+            "",
+            this.getAttribute("href")
+        );
     });
 });
 
@@ -800,6 +1053,7 @@ document.querySelectorAll(".side-menu a[data-target]")
 
 document.querySelectorAll(".avatar-option")
 .forEach(avatar => {
+
     avatar.addEventListener("click", function() {
 
         document.querySelectorAll(".avatar-option")
@@ -810,11 +1064,7 @@ document.querySelectorAll(".avatar-option")
         selectedAvatar = this.dataset.avatar;
         selectedPhoto = this.dataset.src;
 
-        const fileInput = document.getElementById("photoUpload");
-
-        if (fileInput) {
-            fileInput.value = "";
-        }
+        document.getElementById("photoUpload").value = "";
 
         showPhoto(selectedPhoto);
         updateCompletion();
@@ -826,65 +1076,58 @@ document.querySelectorAll(".avatar-option")
 
 const photoUpload = document.getElementById("photoUpload");
 
-if (photoUpload) {
-    photoUpload.addEventListener("change", function() {
+photoUpload.addEventListener("change", function() {
 
-        const file = this.files[0];
+    const file = this.files[0];
 
-        if (!file) return;
+    if (!file) return;
 
-        if (!file.type.startsWith("image/")) {
-            alert("Please select an image file.");
-            this.value = "";
-            return;
-        }
+    if (!file.type.startsWith("image/")) {
+        alert("Please select an image file.");
+        this.value = "";
+        return;
+    }
 
-        if (file.size > 1024 * 1024) {
-            alert("Please select an image below 1 MB.");
-            this.value = "";
-            return;
-        }
+    if (file.size > 1024 * 1024) {
+        alert("Please select an image below 1 MB.");
+        this.value = "";
+        return;
+    }
 
-        const reader = new FileReader();
+    const reader = new FileReader();
 
-        reader.onload = function(event) {
+    reader.onload = function(event) {
 
-            selectedPhoto = event.target.result;
-            selectedAvatar = "";
-
-            document.querySelectorAll(".avatar-option")
-            .forEach(item => item.classList.remove("selected"));
-
-            showPhoto(selectedPhoto);
-            updateCompletion();
-        };
-
-        reader.readAsDataURL(file);
-    });
-}
-
-
-/* REMOVE PHOTO */
-
-const removePhotoBtn = document.getElementById("removePhoto");
-
-if (removePhotoBtn) {
-    removePhotoBtn.addEventListener("click", function() {
-
-        selectedPhoto = "";
+        selectedPhoto = event.target.result;
         selectedAvatar = "";
-
-        if (photoUpload) {
-            photoUpload.value = "";
-        }
 
         document.querySelectorAll(".avatar-option")
         .forEach(item => item.classList.remove("selected"));
 
-        showPhoto("");
+        showPhoto(selectedPhoto);
         updateCompletion();
-    });
-}
+    };
+
+    reader.readAsDataURL(file);
+});
+
+
+/* REMOVE PHOTO */
+
+document.getElementById("removePhoto")
+.addEventListener("click", function() {
+
+    selectedPhoto = "";
+    selectedAvatar = "";
+
+    photoUpload.value = "";
+
+    document.querySelectorAll(".avatar-option")
+    .forEach(item => item.classList.remove("selected"));
+
+    showPhoto("");
+    updateCompletion();
+});
 
 
 /* LOAD PROFILE */
@@ -892,6 +1135,7 @@ if (removePhotoBtn) {
 async function loadProfile() {
 
     if (!registeredUser || !registeredUser.id) {
+
         alert("Please login first.");
         window.location.href = "login.html";
         return;
@@ -899,7 +1143,9 @@ async function loadProfile() {
 
     try {
 
-        const response = await fetch(`${API_BASE_URL}/api/users`);
+        const response = await fetch(
+            `${API_BASE_URL}/api/users`
+        );
 
         if (!response.ok) {
             throw new Error("Unable to load users.");
@@ -933,11 +1179,15 @@ async function loadProfile() {
 
 
         const savedProfile = JSON.parse(
-            localStorage.getItem(`skillSwapProfile_${user.id}`) || "{}"
+            localStorage.getItem(
+                `skillSwapProfile_${user.id}`
+            ) || "{}"
         );
 
         selectedPhoto = user.photo || savedProfile.photo || "";
+
         selectedAvatar = savedProfile.avatar || "";
+
 
         document.querySelectorAll(".avatar-option")
         .forEach(avatar => {
@@ -952,8 +1202,11 @@ async function loadProfile() {
             }
         });
 
+
         registeredUser.name = user.name;
         registeredUser.photo = user.photo || "";
+        registeredUser.experienceLevel =
+            user.experienceLevel || "Beginner";
 
         localStorage.setItem(
             "skillSwapUser",
@@ -967,12 +1220,15 @@ async function loadProfile() {
     } catch (error) {
 
         console.error(error);
-        alert("Unable to load profile. Check your backend.");
+
+        alert(
+            "Unable to load profile. Please check whether backend is running."
+        );
     }
 }
 
 
-/* PROFILE FORM INPUT EVENTS */
+/* PROFILE INPUT EVENTS */
 
 [
     "fullName",
@@ -984,161 +1240,178 @@ async function loadProfile() {
 
     const element = document.getElementById(id);
 
-    if (element) {
-        element.addEventListener("input", updateCompletion);
-        element.addEventListener("change", updateCompletion);
-    }
+    element.addEventListener("input", updateCompletion);
+    element.addEventListener("change", updateCompletion);
 });
 
 
 /* SAVE PROFILE */
 
-const profileForm = document.getElementById("profileForm");
+document.getElementById("profileForm")
+.addEventListener("submit", async function(event) {
 
-if (profileForm) {
+    event.preventDefault();
 
-    profileForm.addEventListener("submit", async function(event) {
+    if (!registeredUser || !registeredUser.id) {
+        alert("Please login first.");
+        return;
+    }
 
-        event.preventDefault();
+    const profileData = {
 
-        if (!registeredUser || !registeredUser.id) {
-            alert("Please login first.");
-            return;
+        name: document.getElementById("fullName").value.trim(),
+
+        aboutMe: document.getElementById("aboutMe").value.trim(),
+
+        teachSkills: document.getElementById("teachSkills").value.trim(),
+
+        learnSkills: document.getElementById("learnSkills").value.trim(),
+
+        experienceLevel:
+            document.getElementById("experienceLevel").value,
+
+        photo: selectedPhoto
+    };
+
+
+    if (!profileData.name) {
+        alert("Please enter your name.");
+        return;
+    }
+
+
+    try {
+
+        const response = await fetch(
+            `${API_BASE_URL}/api/users/${registeredUser.id}`,
+            {
+                method: "PUT",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify(profileData)
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Profile update failed.");
         }
 
-        const name = document.getElementById("fullName").value.trim();
+        const updatedUser = await response.json().catch(() => ({}));
 
-        if (!name) {
-            alert("Please enter your name.");
-            return;
-        }
+        registeredUser.name =
+            updatedUser.name || profileData.name;
 
-        const profileData = {
-            name: name,
-            aboutMe: document.getElementById("aboutMe").value.trim(),
-            teachSkills: document.getElementById("teachSkills").value.trim(),
-            learnSkills: document.getElementById("learnSkills").value.trim(),
-            experienceLevel: document.getElementById("experienceLevel").value,
-            photo: selectedPhoto
+        registeredUser.photo =
+            updatedUser.photo ?? profileData.photo;
+
+        registeredUser.experienceLevel =
+            updatedUser.experienceLevel || profileData.experienceLevel;
+
+
+        localStorage.setItem(
+            "skillSwapUser",
+            JSON.stringify(registeredUser)
+        );
+
+
+        const savedProfile = {
+            ...profileData,
+            photo: registeredUser.photo,
+            avatar: selectedAvatar
         };
 
-        try {
+        localStorage.setItem(
+            `skillSwapProfile_${registeredUser.id}`,
+            JSON.stringify(savedProfile)
+        );
 
-            const response = await fetch(
-                `${API_BASE_URL}/api/users/${registeredUser.id}`,
-                {
-                    method: "PUT",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify(profileData)
-                }
-            );
 
-            if (!response.ok) {
-                throw new Error("Profile update failed.");
-            }
+        selectedPhoto = registeredUser.photo;
 
-            const updatedUser = await response.json().catch(() => ({}));
+        showPhoto(selectedPhoto);
+        updateSidebar();
+        updateCompletion();
 
-            registeredUser.name = updatedUser.name || profileData.name;
-            registeredUser.photo = updatedUser.photo || profileData.photo;
-            registeredUser.experienceLevel =
-                updatedUser.experienceLevel || profileData.experienceLevel;
+        alert("Profile updated successfully!");
 
-            localStorage.setItem(
-                "skillSwapUser",
-                JSON.stringify(registeredUser)
-            );
+    } catch (error) {
 
-            const savedProfile = {
-                ...profileData,
-                photo: registeredUser.photo,
-                avatar: selectedAvatar
-            };
+        console.error(error);
 
-            localStorage.setItem(
-                `skillSwapProfile_${registeredUser.id}`,
-                JSON.stringify(savedProfile)
-            );
-
-            selectedPhoto = registeredUser.photo;
-
-            showPhoto(selectedPhoto);
-            updateSidebar();
-            updateCompletion();
-
-            alert("Profile updated successfully!");
-
-        } catch (error) {
-
-            console.error(error);
-            alert("Unable to save profile. Check your backend.");
-        }
-    });
-}
+        alert("Unable to save profile. Please check your backend.");
+    }
+});
 
 
 /* CHANGE PASSWORD */
 
-const passwordForm = document.getElementById("passwordForm");
+document.getElementById("passwordForm")
+.addEventListener("submit", async function(event) {
 
-if (passwordForm) {
+    event.preventDefault();
 
-    passwordForm.addEventListener("submit", async function(event) {
+    if (!registeredUser || !registeredUser.id) {
+        alert("Please login first.");
+        return;
+    }
 
-        event.preventDefault();
+    const currentPassword =
+        document.getElementById("currentPassword").value;
 
-        const currentPassword =
-            document.getElementById("currentPassword").value;
+    const newPassword =
+        document.getElementById("newPassword").value;
 
-        const newPassword =
-            document.getElementById("newPassword").value;
+    const confirmPassword =
+        document.getElementById("confirmPassword").value;
 
-        const confirmPassword =
-            document.getElementById("confirmPassword").value;
 
-        if (newPassword.length < 6) {
-            alert("New password must contain at least 6 characters.");
-            return;
-        }
+    if (newPassword.length < 6) {
+        alert("New password must contain at least 6 characters.");
+        return;
+    }
 
-        if (newPassword !== confirmPassword) {
-            alert("New password and confirm password do not match.");
-            return;
-        }
+    if (newPassword !== confirmPassword) {
+        alert("New password and confirm password do not match.");
+        return;
+    }
 
-        try {
 
-            const response = await fetch(
-                `${API_BASE_URL}/api/users/${registeredUser.id}/change-password`,
-                {
-                    method: "PUT",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        currentPassword: currentPassword,
-                        newPassword: newPassword
-                    })
-                }
-            );
+    try {
 
-            if (!response.ok) {
-                throw new Error("Password change failed.");
+        const response = await fetch(
+            `${API_BASE_URL}/api/users/${registeredUser.id}/change-password`,
+            {
+                method: "PUT",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    currentPassword: currentPassword,
+                    newPassword: newPassword
+                })
             }
+        );
 
-            alert("Password changed successfully!");
-
-            passwordForm.reset();
-
-        } catch (error) {
-
-            console.error(error);
-            alert("Unable to change password. Check your current password.");
+        if (!response.ok) {
+            throw new Error("Password change failed.");
         }
-    });
-}
+
+        alert("Password changed successfully!");
+
+        this.reset();
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Unable to change password. Check your current password.");
+    }
+});
 
 
 /* PAGE INITIALIZATION */
@@ -1153,6 +1426,10 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 
 </script>
+
+</main>
+</div>
+</div>
 
 </body>
 </html>

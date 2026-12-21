@@ -563,7 +563,10 @@ body {
 
         <p class="sidebar-label">MESSAGING</p>
 
-        <button class="back-btn" onclick="history.back()">
+        <button class="back-btn" onclick="window.location.href='connections.html'">
+    <i data-lucide="arrow-left"></i>
+    Back to Connections
+</button>
             <i data-lucide="arrow-left"></i>
             Back to Connections
         </button>
@@ -695,7 +698,6 @@ body {
 // =====================================
 
 const API_BASE = "https://skillswap-backend-app.onrender.com";
-
 const loggedInUser = JSON.parse(
     localStorage.getItem("skillSwapUser") || "null"
 );

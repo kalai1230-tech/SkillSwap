@@ -3,230 +3,586 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SkillSwap - My Profile</title>
+<title>SkillSwap | My Profile</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
 
 <style>
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
+    font-family: 'Poppins', sans-serif;
 }
 
 body {
-    background: #f5f6ff;
-    color: #252545;
-    min-height: 100vh;
+    background: #090d25;
+    color: #f5f3ff;
 }
 
+/* NAVBAR */
+
 .navbar {
-    background: white;
-    padding: 18px 7%;
+    min-height: 76px;
+    padding: 12px 4%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+    background: #0d112d;
+    border-bottom: 1px solid rgba(160,130,255,0.2);
+    gap: 20px;
 }
 
 .logo {
-    color: #635bff;
-    font-size: 25px;
-    font-weight: bold;
-}
-
-.navbar a {
-    text-decoration: none;
-    color: #635bff;
-    font-weight: bold;
-}
-
-.container {
-    max-width: 950px;
-    margin: 35px auto;
-    padding: 0 15px;
-}
-
-.header {
-    background: linear-gradient(135deg, #635bff, #928cff);
+    font-size: 27px;
+    font-weight: 800;
     color: white;
-    padding: 35px;
-    border-radius: 20px;
-    margin-bottom: 25px;
+    white-space: nowrap;
 }
 
-.header h1 {
-    font-size: 30px;
-    margin-bottom: 10px;
+.logo span {
+    color: #a45cff;
 }
 
-.header p {
-    opacity: 0.9;
-    line-height: 1.6;
+.nav-links {
+    display: flex;
+    gap: 28px;
+    align-items: center;
 }
 
-.profile-card, .password-card {
-    background: white;
-    padding: 30px;
-    border-radius: 18px;
-    box-shadow: 0 5px 25px rgba(0,0,0,0.05);
-    margin-bottom: 25px;
-}
-
-.section-title {
-    color: #635bff;
-    font-size: 21px;
-    margin-bottom: 22px;
-}
-
-.photo-section {
-    text-align: center;
-    padding: 10px 0 25px;
-    border-bottom: 1px solid #eee;
-    margin-bottom: 20px;
-}
-
-#photoPreview {
-    width: 125px;
-    height: 125px;
-    border-radius: 50%;
-    object-fit: cover;
-    display: none;
-    margin: 15px auto;
-    border: 4px solid #635bff;
-}
-
-.photo-placeholder {
-    width: 125px;
-    height: 125px;
-    border-radius: 50%;
-    background: #eeedff;
-    color: #635bff;
+.nav-links a {
+    color: #d5ceff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
     display: flex;
     align-items: center;
-    justify-content: center;
-    font-size: 42px;
-    font-weight: bold;
-    margin: 15px auto;
+    gap: 8px;
+    transition: 0.2s;
 }
 
-.photo-section p {
-    color: #777;
+.nav-links a:hover {
+    color: #b66aff;
+}
+
+.nav-links i {
+    width: 18px;
+}
+
+/* PAGE */
+
+.page-wrapper {
+    max-width: 1500px;
+    margin: auto;
+    padding: 22px;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 18px;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    background: linear-gradient(160deg, #1b2050, #111632);
+    border: 1px solid rgba(151,117,255,0.25);
+    border-radius: 23px;
+    padding: 28px 20px;
+    min-height: 700px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+}
+
+.profile-top {
+    text-align: center;
+    padding-bottom: 25px;
+}
+
+.profile-pic-wrap {
+    width: 145px;
+    height: 145px;
+    margin: 0 auto 17px;
+    border-radius: 50%;
+    padding: 5px;
+    background: linear-gradient(135deg,#8b5cff,#d36bff);
+    box-shadow: 0 0 25px rgba(157,83,255,0.4);
+}
+
+.profile-pic {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #27234e;
+    border: 3px solid #171b40;
+}
+
+.profile-top h2 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.level-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 17px;
+    border-radius: 25px;
+    background: rgba(139,92,255,0.2);
+    border: 1px solid rgba(167,130,255,0.35);
+    color: #d9c7ff;
+    font-size: 12px;
+}
+
+/* COMPLETION */
+
+.completion-card {
+    background: rgba(255,255,255,0.045);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 15px;
+    padding: 17px;
+    margin-bottom: 25px;
+}
+
+.completion-info {
+    display: flex;
+    justify-content: space-between;
     font-size: 13px;
+    font-weight: 600;
     margin-bottom: 12px;
 }
 
-input, textarea, select {
+.progress-track {
     width: 100%;
-    padding: 14px;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    outline: none;
-    font-size: 14px;
-    background: #fff;
-    transition: 0.2s;
+    height: 9px;
+    border-radius: 20px;
+    background: #282d55;
+    overflow: hidden;
 }
 
-input:focus, textarea:focus, select:focus {
-    border-color: #635bff;
-    box-shadow: 0 0 0 3px rgba(99,91,255,0.1);
+.progress-fill {
+    width: 70%;
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg,#7445ff,#d15cff);
 }
 
-textarea {
-    min-height: 100px;
-    resize: vertical;
+/* SIDEBAR MENU */
+
+.side-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
 }
 
-label {
-    display: block;
-    font-weight: bold;
-    margin: 20px 0 9px;
-    color: #333;
-    font-size: 14px;
+.side-menu a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    color: #c8c5e8;
+    text-decoration: none;
+    font-size: 13px;
+    border-radius: 11px;
+    transition: 0.25s;
 }
 
-.file-input {
-    max-width: 300px;
-    margin: auto;
-}
-
-button {
-    border: none;
-    border-radius: 10px;
-    padding: 14px 20px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.primary-btn {
-    background: #635bff;
+.side-menu a:hover,
+.side-menu a.active {
     color: white;
-    width: 100%;
-    margin-top: 25px;
+    background: linear-gradient(100deg,#6131df,#963ff1);
+    box-shadow: 0 5px 18px rgba(117,57,235,0.25);
 }
 
-.primary-btn:hover {
-    background: #5148e5;
-}
-
-.remove-btn {
-    background: #fff0f0;
-    color: #e53935;
-    padding: 10px 18px;
-    margin-top: 5px;
-}
-
-.remove-btn:hover {
-    background: #ffe0e0;
-}
-
-button:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-
-.divider {
-    border: none;
-    border-top: 1px solid #eee;
-    margin: 25px 0;
-}
-
-.password-card p {
-    color: #777;
-    font-size: 14px;
-    line-height: 1.6;
-    margin-bottom: 15px;
+.side-menu i {
+    width: 19px;
 }
 
 .back-link {
-    display: block;
-    text-align: center;
-    margin: 25px 0;
-    color: #635bff;
+    margin-top: 35px;
+    border: 1px solid rgba(156,117,255,0.4);
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    color: #ddd2ff;
     text-decoration: none;
-    font-weight: bold;
+    font-size: 12px;
 }
 
-@media(max-width:600px) {
-    .navbar {
-        padding: 16px 5%;
+/* MAIN CONTENT */
+
+.main-content {
+    min-width: 0;
+}
+
+.hero {
+    min-height: 125px;
+    padding: 25px 32px;
+    border-radius: 22px;
+    background: linear-gradient(110deg,#5225c9,#8b39ed,#bd58f7);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    box-shadow: 0 8px 25px rgba(105,48,220,0.2);
+}
+
+.hero h1 {
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.hero p {
+    color: #f0e6ff;
+    font-size: 13px;
+}
+
+.hero-tagline {
+    font-size: 17px;
+    font-style: italic;
+    color: #f4eaff;
+    text-align: right;
+}
+
+/* CARDS */
+
+.card {
+    background: linear-gradient(145deg,#171d43,#111630);
+    border: 1px solid rgba(151,125,255,0.22);
+    border-radius: 21px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.14);
+}
+
+.card-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding-bottom: 19px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 22px;
+}
+
+.heading-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: rgba(157,91,255,0.18);
+    color: #c28aff;
+}
+
+.card-heading h2 {
+    font-size: 19px;
+}
+
+.card-heading p {
+    color: #aaa9ce;
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+/* AVATAR AREA */
+
+.avatar-area {
+    display: grid;
+    grid-template-columns: 380px minmax(0,1fr);
+    gap: 25px;
+    align-items: center;
+    padding-bottom: 23px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 22px;
+}
+
+.photo-tools {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.large-preview {
+    width: 145px;
+    height: 145px;
+    object-fit: cover;
+    border-radius: 50%;
+    padding: 4px;
+    border: 3px solid #a45cff;
+    background: #25234c;
+    box-shadow: 0 0 20px rgba(155,80,255,0.25);
+}
+
+.photo-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.upload-btn,
+.remove-btn {
+    border: none;
+    border-radius: 11px;
+    padding: 12px 15px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.upload-btn {
+    color: white;
+    background: linear-gradient(110deg,#7139ed,#a54cf5);
+}
+
+.remove-btn {
+    color: #ff8ba3;
+    background: rgba(255,65,105,0.1);
+    border: 1px solid rgba(255,85,120,0.35);
+}
+
+.photo-note {
+    color: #9c9cbd;
+    font-size: 10px;
+}
+
+/* AVATAR GALLERY */
+
+.gallery-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.gallery-title i {
+    color: #c36cff;
+}
+
+.avatar-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 10px;
+}
+
+.avatar-option {
+    position: relative;
+    border: 2px solid transparent;
+    background: #24254d;
+    padding: 3px;
+    border-radius: 15px;
+    cursor: pointer;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    transition: 0.25s;
+}
+
+.avatar-option img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 11px;
+    display: block;
+}
+
+.avatar-option:hover {
+    transform: translateY(-3px);
+    border-color: #a45cff;
+}
+
+.avatar-option.selected {
+    border-color: #bd69ff;
+    box-shadow: 0 0 16px rgba(174,91,255,0.45);
+}
+
+.avatar-check {
+    position: absolute;
+    right: 7px;
+    top: 7px;
+    width: 21px;
+    height: 21px;
+    display: none;
+    place-items: center;
+    background: #963df2;
+    color: white;
+    border-radius: 50%;
+    font-size: 12px;
+}
+
+.avatar-option.selected .avatar-check {
+    display: grid;
+}
+
+/* FORM GRID */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    display: block;
+    color: #e4ddff;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 13px 14px;
+    background: #20264e;
+    border: 1px solid #414674;
+    border-radius: 11px;
+    color: white;
+    outline: none;
+    font-size: 12px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: #a15cff;
+    box-shadow: 0 0 0 3px rgba(161,92,255,0.12);
+}
+
+.form-group textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.form-group select option {
+    background: #171d43;
+    color: white;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #9294b5;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+/* BUTTONS */
+
+.save-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    background: linear-gradient(100deg,#6630ed,#a449f2,#ca5cf5);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: 0.25s;
+}
+
+.save-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(150,68,244,0.3);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1050px) {
+    .nav-links {
+        gap: 13px;
     }
 
-    .container {
-        margin-top: 20px;
+    .avatar-area {
+        grid-template-columns: 1fr;
     }
 
-    .header {
-        padding: 25px;
+    .avatar-grid {
+        grid-template-columns: repeat(6,minmax(0,1fr));
+    }
+}
+
+@media(max-width:800px) {
+    .layout {
+        grid-template-columns: 1fr;
     }
 
-    .header h1 {
-        font-size: 25px;
+    .sidebar {
+        min-height: auto;
     }
 
-    .profile-card, .password-card {
-        padding: 22px 17px;
+    .side-menu {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .nav-links {
+        display: none;
+    }
+}
+
+@media(max-width:550px) {
+    .page-wrapper {
+        padding: 12px;
+    }
+
+    .hero {
+        padding: 22px;
+    }
+
+    .hero h1 {
+        font-size: 24px;
+    }
+
+    .hero-tagline {
+        display: none;
+    }
+
+    .card {
+        padding: 17px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .photo-tools {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .avatar-grid {
+        grid-template-columns: repeat(4,minmax(0,1fr));
+    }
+
+    .large-preview {
+        width: 115px;
+        height: 115px;
     }
 }
 </style>
@@ -234,240 +590,640 @@ button:disabled {
 
 <body>
 
+<!-- NAVBAR -->
+
 <nav class="navbar">
-    <div class="logo">SkillSwap.</div>
-    <a href="dashboard.html">Dashboard</a>
+    <div class="logo">Skill<span>Swap.</span></div>
+
+    <div class="nav-links">
+        <a href="dashboard.html"><i data-lucide="house"></i>Dashboard</a>
+        <a href="explore.html"><i data-lucide="compass"></i>Explore</a>
+        <a href="connections.html"><i data-lucide="users"></i>Connections</a>
+        <a href="requests.html"><i data-lucide="mail"></i>Requests</a>
+    </div>
+
+    <a href="profile.html" style="color:#c7a4ff">
+        <i data-lucide="user-round"></i>
+    </a>
 </nav>
 
-<div class="container">
+<div class="page-wrapper">
 
-    <div class="header">
-        <h1>My Profile</h1>
-        <p>Build your profile, share your skills and connect with learners.</p>
-    </div>
+<div class="layout">
 
-    <div class="profile-card">
+    <!-- SIDEBAR -->
 
-        <h2 class="section-title">Personal Information</h2>
+    <aside class="sidebar">
 
-        <form id="profileForm">
+        <div class="profile-top">
 
-            <div class="photo-section">
-
-                <div class="photo-placeholder" id="photoPlaceholder">U</div>
-
-                <img id="photoPreview" alt="Profile Photo">
-
-                <p>Upload a profile photo (Maximum 1 MB)</p>
-
-                <input type="file" id="photoInput"
-                       class="file-input" accept="image/*">
-
-                <button type="button" class="remove-btn"
-                        id="removePhotoBtn" style="display:none;">
-                    Remove Photo
-                </button>
-
+            <div class="profile-pic-wrap">
+                <img
+                    id="sidebarPhoto"
+                    class="profile-pic"
+                    src="https://i.pravatar.cc/300?img=47"
+                    alt="Profile"
+                >
             </div>
 
-            <label>Full Name</label>
-            <input type="text" id="fullName"
-                   placeholder="Enter your full name" required>
+            <h2 id="sidebarName">My Profile</h2>
 
-            <label>About Me</label>
-            <textarea id="aboutMe"
-                      placeholder="Tell us about yourself" required></textarea>
+            <span class="level-pill">
+                <i data-lucide="graduation-cap"></i>
+                <span id="sidebarLevel">Beginner</span>
+            </span>
 
-            <label>Skills I Can Teach</label>
-            <input type="text" id="teachSkills"
-                   placeholder="Example: Java, Python" required>
+        </div>
 
-            <label>Skills I Want to Learn</label>
-            <input type="text" id="learnSkills"
-                   placeholder="Example: React, UI Design" required>
+        <div class="completion-card">
+            <div class="completion-info">
+                <span>Profile Completion</span>
+                <span id="completionPercent">70%</span>
+            </div>
 
-            <label>Experience Level</label>
-            <select id="experienceLevel" required>
-                <option value="">Select your level</option>
-                <option>Beginner</option>
-                <option>Intermediate</option>
-                <option>Advanced</option>
-            </select>
+            <div class="progress-track">
+                <div class="progress-fill" id="completionBar"></div>
+            </div>
+        </div>
 
-            <button type="submit" class="primary-btn" id="saveBtn">
-                Save Profile
-            </button>
+        <div class="side-menu">
 
-        </form>
+            <a href="#personalInfo" class="active">
+                <i data-lucide="user-round"></i>
+                Edit Profile
+            </a>
 
-    </div>
+            <a href="#securitySettings">
+                <i data-lucide="lock"></i>
+                Security Settings
+            </a>
 
-    <div class="password-card">
+            <a href="connections.html">
+                <i data-lucide="users"></i>
+                My Connections
+            </a>
 
-        <h2 class="section-title">Security Settings</h2>
+            <a href="chat.html">
+                <i data-lucide="message-circle"></i>
+                Messages
+            </a>
 
-        <p>Update your account password to keep your account secure.</p>
+        </div>
 
-        <label>Current Password</label>
-        <input type="password" id="currentPassword"
-               placeholder="Enter current password">
+        <a href="dashboard.html" class="back-link">
+            <i data-lucide="arrow-left"></i>
+            Back to Dashboard
+        </a>
 
-        <label>New Password</label>
-        <input type="password" id="newPassword"
-               placeholder="Enter new password">
+    </aside>
 
-        <label>Confirm New Password</label>
-        <input type="password" id="confirmPassword"
-               placeholder="Confirm new password">
+    <!-- MAIN CONTENT -->
 
-        <button type="button" class="primary-btn"
-                id="changePasswordBtn">
-            Change Password
-        </button>
+    <main class="main-content">
 
-    </div>
+        <section class="hero">
+            <div>
+                <h1>My Profile</h1>
+                <p>Show your personality, share your skills and grow together!</p>
+            </div>
 
-    <a href="dashboard.html" class="back-link">
-        ← Back to Dashboard
-    </a>
+            <div class="hero-tagline">
+                Learn · Share · Connect
+            </div>
+        </section>
 
-</div>
+        <!-- PERSONAL INFORMATION -->
 
-<script>
-const API_BASE_URL = "https://skillswap-backend-app.onrender.com";
+        <section class="card" id="personalInfo">
 
-let selectedPhoto = "";
+            <div class="card-heading">
+                <div class="heading-icon">
+                    <i data-lucide="user-round"></i>
+                </div>
 
-const profileForm = document.getElementById("profileForm");
-const photoInput = document.getElementById("photoInput");
-const photoPreview = document.getElementById("photoPreview");
-const photoPlaceholder = document.getElementById("photoPlaceholder");
-const removePhotoBtn = document.getElementById("removePhotoBtn");
-const saveBtn = document.getElementById("saveBtn");
+                <div>
+                    <h2>Personal Information</h2>
+                    <p>Update your profile details and choose an avatar.</p>
+                </div>
+            </div>
 
-const registeredUser = JSON.parse(
-    localStorage.getItem("skillSwapUser") || "null"
+            <form id="profileForm">
+
+                <!-- PHOTO AND AVATAR AREA -->
+
+                <div class="avatar-area">
+
+                    <div class="photo-tools">
+
+                        <img
+                            id="photoPreview"
+                            class="large-preview"
+                            src="https://i.pravatar.cc/300?img=47"
+                            alt="Profile Preview"
+                        >
+
+                        <div class="photo-buttons">
+
+                            <label for="photoInput" class="upload-btn">
+                                <i data-lucide="upload"></i>
+                                Upload Photo
+                            </label>
+
+                            <input
+                                type="file"
+                                id="photoInput"
+                                accept="image/*"
+                                hidden
+                            >
+
+                            <button type="button" class="remove-btn" id="removePhoto">
+                                <i data-lucide="trash-2"></i>
+                                Remove Photo
+                            </button>
+
+                            <span class="photo-note">Maximum size: 1 MB</span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="gallery-section">
+
+                        <div class="gallery-title">
+                            <i data-lucide="sparkles"></i>
+                            Choose Your Avatar
+                        </div>
+
+                        <div class="avatar-grid" id="avatarGrid">
+
+                            <!-- GIRL REALISTIC -->
+                            <button type="button" class="avatar-option"
+                                data-avatar="girl-real-1"
+                                data-src="https://i.pravatar.cc/300?img=47">
+                                <img src="https://i.pravatar.cc/300?img=47" alt="Girl avatar">
+                                <span class="avatar-check">✓</span>
+                            </button>
+
+                            <button type="button" class="avatar-option"
+                                data-avatar="girl-real-2"
+                                data-src="https://i.pravatar.cc/300?img=44">
+                                <img src="https://i.pravatar.cc/300?img=44" alt="Girl avatar">
+                                <span class="avatar-check">✓</span>
+                            </button>
+
+                            <button type="button" class="avatar-option"
+                                data-avatar="girl-real-3"
+                                data-src="https://i.pravatar.cc/300?img=49">
+                                <img src="https://i.pravatar.cc/300?img=49" alt="Girl avatar">
+                                <span class="avatar-check">✓</span>
+                            </button>
+
+                            <!-- BOY REALISTIC -->
+                            <button type="button" class="avatar-option"
+                                data-avatar="boy-real-1"
+                                data-src="https://i.pravatar.cc/300?img=12">
+                                <img src="https://i.pravatar.cc/300?img=12" alt="Boy avatar">
+                                <span class="avatar-check">✓</span>
+                            </button>
+
+                            <button type="button" class="avatar-option"
+                                data-avatar="boy-real-2"
+                                data-src="https://i.pravatar.cc/300?img=13">
+                                <img src="https://i.pravatar.cc/300?img=13" alt="Boy avatar">
+                                <span class="avatar-check">✓</span>
+                            </button>
+
+                            <button type="button" class="avatar-option"
+                                data-avatar="boy-real-3"
+                                data-src="https://i.pravatar.cc/300?img=14">
+                                <img src="https://i.pravatar.cc/300?img=14" alt="Boy avatar">
+                                <span class="avatar-check">✓</span>
+                            </button>
+
+                            <!-- ILLUSTRATED GIRL -->
+                            <button type="button" class="avatar-option"
+                                data-avatar="girl-art-1"
+                                data-src="https://api.dicebear.com/9.x/lorelei/png?seed=KalaiGirl">
+                                <img src="https://api.dicebear.com/9.x/lorelei/png?seed=KalaiGirl" alt="Illustrated girl avatar">
+                                <span class="avatar-check">✓</span>
+                            </button>
+
+                            <button type="button" class="avatar-option"
+                                data-avatar="girl-art-2"
+                                data-src="https://api.dicebear.com/9.x/lorelei/png?seed=Ananya">
+                                <img src="https://api.dicebear.com/9.x/lorelei/png?seed=Ananya" alt="Illustrated girl avatar">
+                                <span class="avatar-check">✓</span>
+                            </button>
+
+                            <button type="button" class="avatar-option"
+                                data-avatar="girl-art-3"
+                                data-src="https://api.dicebear.com/9.x/lorelei/png?seed=Meera">
+                                <img src="https://api.dicebear.com/9.x/lorelei/png?seed=Meera" alt="Illustrated girl avatar">
+                                <span class="avatar-check">✓</span>
+                            </button>
+
+                            <!-- ILLUSTRATED BOY -->
+                            <button type="button" class="avatar-option"
+                                data-avatar="boy-art-1"
+                                data-src="https://api.dicebear.com/9.x/adventurer/png?seed=Arun">
+                                <img src="https://api.dicebear.com/9.x/adventurer/png?seed=Arun" alt="Illustrated boy avatar">
+                                <span class="avatar-check">✓</span>
+                            </button>
+
+                            <button type="button" class="avatar-option"
+                                data-avatar="boy-art-2"
+                                data-src="https://api.dicebear.com/9.x/adventurer/png?seed=Hari">
+                                <img src="https://api.dicebear.com/9.x/adventurer/png?seed=Hari" alt="Illustrated boy avatar">
+                                <span class="avatar-check">✓</span>
+                            </button>
+
+                            <button type="button" class="avatar-option"
+                                data-avatar="boy-art-3"
+                                data-src="https://api.dicebear.com/9.x/adventurer/png?seed=Kiran">
+                                <script>
+
+// API CONFIGURATION
+const API_BASE_URL = "http://localhost:8080";
+
+// USER
+let registeredUser = JSON.parse(
+    localStorage.getItem("skillSwapUser")
 );
 
-if (!registeredUser) {
-    alert("Please login first!");
-    window.location.href = "login.html";
-} else {
+let selectedPhoto = "";
+let selectedAvatar = "";
 
-    const profileKey = "skillSwapProfile_" + registeredUser.id;
 
-    const savedProfile = JSON.parse(
-        localStorage.getItem(profileKey) || "null"
+// DEFAULT IMAGE
+const DEFAULT_PHOTO = "https://i.pravatar.cc/300?img=47";
+
+
+// SHOW PHOTO
+function showPhoto(photo) {
+
+    const image = photo || DEFAULT_PHOTO;
+
+    document.getElementById("photoPreview").src = image;
+    document.getElementById("sidebarPhoto").src = image;
+}
+
+
+// UPDATE SIDEBAR
+function updateSidebar() {
+
+    const name =
+        document.getElementById("fullName").value.trim();
+
+    const level =
+        document.getElementById("experienceLevel").value;
+
+    document.getElementById("sidebarName").textContent =
+        name || "My Profile";
+
+    document.getElementById("sidebarLevel").textContent =
+        level;
+}
+
+
+// PROFILE COMPLETION
+function updateCompletion() {
+
+    const fields = [
+        document.getElementById("fullName").value.trim(),
+        document.getElementById("aboutMe").value.trim(),
+        document.getElementById("teachSkills").value.trim(),
+        document.getElementById("learnSkills").value.trim(),
+        document.getElementById("experienceLevel").value,
+        selectedPhoto
+    ];
+
+    const completed = fields.filter(value => value).length;
+
+    const percentage = Math.round(
+        (completed / fields.length) * 100
     );
 
-    document.getElementById("fullName").value =
-        savedProfile?.fullName || registeredUser.name || "";
+    document.getElementById("completionPercent").textContent =
+        percentage + "%";
 
-    if (savedProfile) {
-        document.getElementById("aboutMe").value =
-            savedProfile.aboutMe || "";
+    document.getElementById("completionBar").style.width =
+        percentage + "%";
+}
 
-        document.getElementById("teachSkills").value =
-            savedProfile.teachSkills || "";
 
-        document.getElementById("learnSkills").value =
-            savedProfile.learnSkills || "";
+// AVATAR SELECTION
+document.querySelectorAll(".avatar-option").forEach(button => {
 
-        document.getElementById("experienceLevel").value =
-            savedProfile.experienceLevel || "";
-    }
+    button.addEventListener("click", function() {
 
-    function showPhoto(photo) {
-        if (photo) {
-            photoPreview.src = photo;
-            photoPreview.style.display = "block";
-            photoPlaceholder.style.display = "none";
-            removePhotoBtn.style.display = "inline-block";
-        } else {
-            photoPreview.src = "";
-            photoPreview.style.display = "none";
-            photoPlaceholder.style.display = "flex";
-            photoPlaceholder.innerText =
-                (document.getElementById("fullName").value.trim()[0] || "U").toUpperCase();
-            removePhotoBtn.style.display = "none";
-        }
-    }
+        selectedAvatar = this.dataset.avatar;
+        selectedPhoto = this.dataset.src;
 
-    async function loadProfilePhoto() {
-        try {
-            const response = await fetch(`${API_BASE_URL}/api/users`);
+        // Remove previous selection
+        document.querySelectorAll(".avatar-option").forEach(option => {
+            option.classList.remove("selected");
+        });
 
-            if (!response.ok) {
-                throw new Error("Unable to load profile");
-            }
+        // Highlight selected avatar
+        this.classList.add("selected");
 
-            const users = await response.json();
+        // Clear uploaded file
+        document.getElementById("photoInput").value = "";
 
-            const user = users.find(
-                item => Number(item.id) === Number(registeredUser.id)
-            );
+        showPhoto(selectedPhoto);
+        updateCompletion();
 
-            if (user && user.photo) {
-                selectedPhoto = user.photo;
-                showPhoto(selectedPhoto);
-            } else {
-                showPhoto("");
-            }
+    });
 
-        } catch (error) {
-            console.error(error);
-            showPhoto("");
-        }
-    }
+});
 
-    loadProfilePhoto();
 
-    photoInput.addEventListener("change", function() {
-        const file = this.files[0];
+// PHOTO UPLOAD
+document.getElementById("photoInput").addEventListener(
+    "change",
+    function(event) {
+
+        const file = event.target.files[0];
 
         if (!file) return;
 
         if (!file.type.startsWith("image/")) {
-            alert("Please select an image file!");
+            alert("Please select a valid image.");
             this.value = "";
             return;
         }
 
         if (file.size > 1024 * 1024) {
-            alert("Please select an image smaller than 1 MB!");
+            alert("Image size must be less than 1 MB.");
             this.value = "";
             return;
         }
 
         const reader = new FileReader();
 
-        reader.onload = function(event) {
-            selectedPhoto = event.target.result;
+        reader.onload = function(e) {
+
+            selectedPhoto = e.target.result;
+            selectedAvatar = "";
+
+            document.querySelectorAll(".avatar-option").forEach(option => {
+                option.classList.remove("selected");
+            });
+
             showPhoto(selectedPhoto);
+            updateCompletion();
+
         };
 
         reader.readAsDataURL(file);
-    });
 
-    removePhotoBtn.addEventListener("click", function() {
-        if (confirm("Are you sure you want to remove your profile photo?")) {
-            selectedPhoto = "";
-            photoInput.value = "";
-            showPhoto("");
+    }
+);
+
+
+// REMOVE PHOTO
+document.getElementById("removePhoto").addEventListener(
+    "click",
+    function() {
+
+        selectedPhoto = "";
+        selectedAvatar = "";
+
+        document.getElementById("photoInput").value = "";
+
+        document.querySelectorAll(".avatar-option").forEach(option => {
+            option.classList.remove("selected");
+        });
+
+        showPhoto("");
+        updateCompletion();
+
+    }
+);
+
+
+// LOAD PROFILE
+async function loadProfile() {
+
+    if (!registeredUser || !registeredUser.id) {
+
+        alert("Please login first.");
+        window.location.href = "login.html";
+        return;
+
+    }
+
+    try {
+
+        const response = await fetch(
+            `${API_BASE_URL}/api/users`
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to load profile");
         }
-    });
 
-    document.getElementById("fullName").addEventListener("input", function() {
-        if (!selectedPhoto) {
-            photoPlaceholder.innerText =
-                (this.value.trim()[0] || "U").toUpperCase();
+        const users = await response.json();
+
+        const user = users.find(
+            item => String(item.id) === String(registeredUser.id)
+        );
+
+        if (!user) {
+            alert("User not found.");
+            return;
         }
-    });
 
-    const changePasswordBtn =
-        document.getElementById("changePasswordBtn");
+        // Fill form fields
+        document.getElementById("fullName").value =
+            user.name || "";
 
-    changePasswordBtn.addEventListener("click", async function() {
+        document.getElementById("aboutMe").value =
+            user.aboutMe || "";
+
+        document.getElementById("teachSkills").value =
+            user.teachSkills || "";
+
+        document.getElementById("learnSkills").value =
+            user.learnSkills || "";
+
+        document.getElementById("experienceLevel").value =
+            user.experienceLevel || "Beginner";
+
+        // Restore selected avatar
+        const savedProfile = JSON.parse(
+            localStorage.getItem(
+                `skillSwapProfile_${registeredUser.id}`
+            ) || "{}"
+        );
+
+        selectedAvatar = savedProfile.avatar || "";
+        selectedPhoto = user.photo || "";
+
+        document.querySelectorAll(".avatar-option").forEach(option => {
+
+            if (
+                selectedAvatar &&
+                option.dataset.avatar === selectedAvatar
+            ) {
+                option.classList.add("selected");
+            }
+
+        });
+
+        showPhoto(selectedPhoto);
+
+        updateSidebar();
+        updateCompletion();
+
+    } catch (error) {
+
+        console.error("Profile loading error:", error);
+
+        alert(
+            "Unable to load profile. Please check your backend connection."
+        );
+
+    }
+
+}
+
+
+// UPDATE SIDEBAR WHEN NAME CHANGES
+document.getElementById("fullName").addEventListener(
+    "input",
+    function() {
+        updateSidebar();
+        updateCompletion();
+    }
+);
+
+
+// UPDATE LEVEL
+document.getElementById("experienceLevel").addEventListener(
+    "change",
+    function() {
+        updateSidebar();
+        updateCompletion();
+    }
+);
+
+
+// UPDATE COMPLETION WHEN OTHER FIELDS CHANGE
+["aboutMe", "teachSkills", "learnSkills"].forEach(id => {
+
+    document.getElementById(id).addEventListener(
+        "input",
+        updateCompletion
+    );
+
+});
+
+
+// SAVE PROFILE
+document.getElementById("profileForm").addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+        const name =
+            document.getElementById("fullName").value.trim();
+
+        const aboutMe =
+            document.getElementById("aboutMe").value.trim();
+
+        const teachSkills =
+            document.getElementById("teachSkills").value.trim();
+
+        const learnSkills =
+            document.getElementById("learnSkills").value.trim();
+
+        const level =
+            document.getElementById("experienceLevel").value;
+
+        if (!name) {
+            alert("Please enter your name.");
+            return;
+        }
+
+        try {
+
+            const response = await fetch(
+                `${API_BASE_URL}/api/users/${registeredUser.id}`,
+                {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        name: name,
+                        aboutMe: aboutMe,
+                        teachSkills: teachSkills,
+                        learnSkills: learnSkills,
+                        experienceLevel: level,
+                        photo: selectedPhoto
+                    })
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Profile update failed");
+            }
+
+            const updatedUser = await response.json();
+
+            // Update logged-in user
+            registeredUser.name = updatedUser.name;
+            registeredUser.photo = updatedUser.photo;
+
+            localStorage.setItem(
+                "skillSwapUser",
+                JSON.stringify(registeredUser)
+            );
+
+            // Save profile details locally
+            localStorage.setItem(
+                `skillSwapProfile_${registeredUser.id}`,
+                JSON.stringify({
+                    name: updatedUser.name,
+                    aboutMe: updatedUser.aboutMe,
+                    teachSkills: updatedUser.teachSkills,
+                    learnSkills: updatedUser.learnSkills,
+                    experienceLevel: updatedUser.experienceLevel,
+                    photo: updatedUser.photo,
+                    avatar: selectedAvatar
+                })
+            );
+
+            selectedPhoto = updatedUser.photo || "";
+
+            showPhoto(selectedPhoto);
+            updateSidebar();
+            updateCompletion();
+
+            alert("Profile updated successfully!");
+
+        } catch (error) {
+
+            console.error("Profile update error:", error);
+
+            alert(
+                "Unable to update profile. Check your backend connection."
+            );
+
+        }
+
+    }
+);
+
+
+// CHANGE PASSWORD
+document.getElementById("passwordForm").addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
 
         const currentPassword =
             document.getElementById("currentPassword").value;
@@ -478,25 +1234,22 @@ if (!registeredUser) {
         const confirmPassword =
             document.getElementById("confirmPassword").value;
 
-        if (!currentPassword || !newPassword || !confirmPassword) {
-            alert("Please fill all password fields!");
-            return;
-        }
-
-        if (newPassword.length < 8) {
-            alert("New password must contain at least 8 characters!");
-            return;
-        }
-
         if (newPassword !== confirmPassword) {
-            alert("New password and Confirm Password do not match!");
+
+            alert("New password and confirm password do not match.");
             return;
+
         }
 
-        changePasswordBtn.disabled = true;
-        changePasswordBtn.innerText = "Updating...";
+        if (newPassword.length < 6) {
+
+            alert("Password must contain at least 6 characters.");
+            return;
+
+        }
 
         try {
+
             const response = await fetch(
                 `${API_BASE_URL}/api/users/${registeredUser.id}/change-password`,
                 {
@@ -511,97 +1264,37 @@ if (!registeredUser) {
                 }
             );
 
-            const result = await response.text();
-
-            alert(result);
-
-            if (response.ok && result === "Password changed successfully!") {
-                document.getElementById("currentPassword").value = "";
-                document.getElementById("newPassword").value = "";
-                document.getElementById("confirmPassword").value = "";
-            }
-
-        } catch (error) {
-            alert("Password update failed!");
-            console.error(error);
-        } finally {
-            changePasswordBtn.disabled = false;
-            changePasswordBtn.innerText = "Change Password";
-        }
-    });
-
-    profileForm.addEventListener("submit", async function(event) {
-        event.preventDefault();
-
-        const name = document.getElementById("fullName").value.trim();
-        const about = document.getElementById("aboutMe").value.trim();
-        const teach = document.getElementById("teachSkills").value.trim();
-        const learn = document.getElementById("learnSkills").value.trim();
-        const experience = document.getElementById("experienceLevel").value;
-
-        if (!name || !about || !teach || !learn || !experience) {
-            alert("Please fill all profile fields!");
-            return;
-        }
-
-        saveBtn.disabled = true;
-        saveBtn.innerText = "Saving...";
-
-        const profile = {
-            name: name,
-            aboutMe: about,
-            teachSkills: teach,
-            learnSkills: learn,
-            experienceLevel: experience,
-            photo: selectedPhoto
-        };
-
-        try {
-            const response = await fetch(
-                `${API_BASE_URL}/api/users/${registeredUser.id}`,
-                {
-                    method: "PUT",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify(profile)
-                }
-            );
-
             if (!response.ok) {
-                throw new Error("Profile update failed");
+                throw new Error("Password change failed");
             }
 
-            localStorage.setItem(
-                profileKey,
-                JSON.stringify({
-                    userId: registeredUser.id,
-                    fullName: profile.name,
-                    aboutMe: profile.aboutMe,
-                    teachSkills: profile.teachSkills,
-                    learnSkills: profile.learnSkills,
-                    experienceLevel: profile.experienceLevel
-                })
-            );
+            alert("Password changed successfully!");
 
-            registeredUser.name = profile.name;
-
-            localStorage.setItem(
-                "skillSwapUser",
-                JSON.stringify(registeredUser)
-            );
-
-            alert("Profile saved successfully!");
+            document.getElementById("passwordForm").reset();
 
         } catch (error) {
-            console.error(error);
-            alert("Profile save failed! Please check backend connection.");
-        } finally {
-            saveBtn.disabled = false;
-            saveBtn.innerText = "Save Profile";
+
+            console.error("Password error:", error);
+
+            alert(
+                "Unable to change password. Check your current password."
+            );
+
         }
-    });
-}
+
+    }
+);
+
+
+// INITIALIZE
+document.addEventListener("DOMContentLoaded", function() {
+
+    lucide.createIcons();
+
+    loadProfile();
+
+});
+
 </script>
 
 </body>
